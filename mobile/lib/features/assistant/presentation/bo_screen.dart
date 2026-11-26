@@ -85,7 +85,7 @@ class _BoScreenState extends ConsumerState<BoScreen> {
               Expanded(
                 child: chat.messages.isEmpty
                     ? _Welcome(isTraveler: isTraveler, onAsk: _send, onLogin: () => context.go('/account'))
-                    : _Conversation(chat: chat, scroll: _scroll, onOffer: (o) => context.push('/accommodations/${o.id}'), onLogin: () => context.go('/account')),
+                    : _Conversation(chat: chat, scroll: _scroll, onOffer: (o) => context.push((o.bookingLink != null ? boLinkToRoute(o.bookingLink!) : null) ?? '/accommodations/${o.id}'), onLogin: () => context.go('/account')),
               ),
               _Composer(controller: _input, busy: chat.loading, onSend: _send),
             ]),
@@ -238,7 +238,7 @@ class _Bubble extends StatelessWidget {
         borderRadius: BorderRadius.only(topLeft: const Radius.circular(20), topRight: const Radius.circular(20), bottomLeft: Radius.circular(user ? 20 : 6), bottomRight: Radius.circular(user ? 6 : 20)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-        Text(message.text, style: theme.textTheme.bodyMedium?.copyWith(color: user ? Colors.white : (message.local ? const Color(0xFF78350F) : Brand.black), height: 1.4)),
+        _BoText(text: message.text, style: theme.textTheme.bodyMedium?.copyWith(color: user ? Colors.white : (message.local ? const Color(0xFF78350F) : Brand.black), height: 1.4), plain: user || message.local),
         if (message.loginRequired) ...[
           const SizedBox(height: 8),
           FilledButton(onPressed: onLogin, style: FilledButton.styleFrom(minimumSize: const Size(0, 38), padding: const EdgeInsets.symmetric(horizontal: 18)), child: Text(l10n.boLogin)),
@@ -252,6 +252,51 @@ class _Bubble extends StatelessWidget {
       const Padding(padding: EdgeInsets.only(right: 8, bottom: 4), child: BoOrb(size: 24)),
       Flexible(child: bubble),
     ]);
+  }
+}
+
+/// Texte de Bo : le **gras**, un bouton « Réserver » pour un lien de réservation et « voir la fiche » pour une fiche, comme sur le site.
+class _BoText extends StatelessWidget {
+  const _BoText({required this.text, required this.style, required this.plain});
+
+  final String text;
+  final TextStyle? style;
+  final bool plain;
+
+  static final _tokens = RegExp(r'(/bookings/new\?[\w=&%.\-]+|/accommodations/\d+|\*\*[^*\n]+\*\*)');
+
+  @override
+  Widget build(BuildContext context) {
+    if (plain) return Text(text, style: style);
+    final l10n = AppLocalizations.of(context);
+    final spans = <InlineSpan>[];
+    var last = 0;
+    for (final m in _tokens.allMatches(text)) {
+      if (m.start > last) spans.add(TextSpan(text: text.substring(last, m.start)));
+      final part = m[0]!;
+      final route = part.startsWith('**') ? null : boLinkToRoute(part);
+      if (part.startsWith('**')) {
+        spans.add(TextSpan(text: part.substring(2, part.length - 2), style: const TextStyle(fontWeight: FontWeight.w700)));
+      } else if (route != null) {
+        final booking = part.startsWith('/bookings/');
+        spans.add(WidgetSpan(
+          alignment: PlaceholderAlignment.middle,
+          child: GestureDetector(
+            key: Key('bo-link-$route'),
+            onTap: () => context.push(route),
+            child: booking
+                ? Container(margin: const EdgeInsets.symmetric(vertical: 2), padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4), decoration: BoxDecoration(color: Brand.red, borderRadius: BorderRadius.circular(20)), child: Text(l10n.detailBook, style: const TextStyle(fontFamily: Brand.fontText, color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w700)))
+                : Text(l10n.boViewListing, style: const TextStyle(fontFamily: Brand.fontText, color: Brand.red, fontWeight: FontWeight.w600, decoration: TextDecoration.underline)),
+          ),
+        ));
+      } else {
+        spans.add(TextSpan(text: part));
+      }
+      last = m.end;
+    }
+    if (last < text.length) spans.add(TextSpan(text: text.substring(last)));
+
+    return Text.rich(TextSpan(style: style, children: spans));
   }
 }
 
@@ -385,7 +430,7 @@ class _OfferCard extends ConsumerWidget {
               Row(children: [
                 const Icon(Icons.place_outlined, size: 14, color: Brand.red),
                 const SizedBox(width: 3),
-                Expanded(child: Text([o.city, accommodationTypeLabel(l10n, o.type)].whereType<String>().join(' · '), maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall)),
+                Expanded(child: Text([o.city, o.type].whereType<String>().join(' · '), maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall)),
                 if (o.rating != null && o.rating! > 0) ...[const Icon(Icons.star_rounded, size: 14, color: Color(0xFFF5A623)), Text(formatRating(o.rating!, lang), style: theme.textTheme.bodySmall)],
               ]),
               const SizedBox(height: 8),
@@ -398,7 +443,7 @@ class _OfferCard extends ConsumerWidget {
                 FilledButton(
                   onPressed: onOpen,
                   style: FilledButton.styleFrom(minimumSize: const Size(0, 34), padding: const EdgeInsets.symmetric(horizontal: 14), textStyle: const TextStyle(fontFamily: Brand.fontText, fontSize: 12.5, fontWeight: FontWeight.w700)),
-                  child: Text(l10n.boView),
+                  child: Text(o.bookingLink != null ? l10n.detailBook : l10n.boView),
                 ),
               ]),
             ]),

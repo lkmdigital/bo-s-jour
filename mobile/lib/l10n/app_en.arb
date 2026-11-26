@@ -630,5 +630,6 @@
   "payLinkMissing": "The payment link is unavailable. Please try again.",
   "payUnsupported": "This payment method isn't available in the app yet. Please choose another.",
   "payAlreadyPaid": "This booking is already paid.",
-  "payNotYet": "The host hasn't confirmed your request yet: you'll be able to pay as soon as they accept."
+  "payNotYet": "The host hasn't confirmed your request yet: you'll be able to pay as soon as they accept.",
+  "boViewListing": "view listing"
 }

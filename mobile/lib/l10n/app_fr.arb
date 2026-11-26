@@ -630,5 +630,6 @@
   "payLinkMissing": "Le lien de paiement est indisponible. Veuillez réessayer.",
   "payUnsupported": "Ce moyen de paiement n'est pas encore disponible dans l'appli. Choisissez-en un autre.",
   "payAlreadyPaid": "Cette réservation est déjà payée.",
-  "payNotYet": "L'hôte n'a pas encore confirmé votre demande : vous pourrez payer dès qu'il l'aura acceptée."
+  "payNotYet": "L'hôte n'a pas encore confirmé votre demande : vous pourrez payer dès qu'il l'aura acceptée.",
+  "boViewListing": "voir la fiche"
 }

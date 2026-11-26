@@ -3,7 +3,7 @@ import '../../accommodations/domain/accommodation.dart';
 
 /// Hébergement proposé par Bo (champ `offers` de la réponse de POST /assistant/ask).
 class BoOffer {
-  const BoOffer({required this.id, required this.name, required this.type, this.city, this.rating, this.photo, this.pricePerNight, this.total, this.nights, this.room});
+  const BoOffer({required this.id, required this.name, required this.type, this.city, this.rating, this.photo, this.pricePerNight, this.total, this.nights, this.room, this.bookingLink});
 
   final int id;
   final String name;
@@ -16,6 +16,9 @@ class BoOffer {
   final int? nights;
   final String? room;
 
+  /// Formulaire de réservation prérempli (dates, chambre, voyageurs) quand Bo a vérifié la disponibilité.
+  final String? bookingLink;
+
   factory BoOffer.fromJson(Map<String, dynamic> json) => BoOffer(
         id: (json['id'] as num).toInt(),
         name: json['name'] as String? ?? '',
@@ -27,6 +30,7 @@ class BoOffer {
         total: toNum(json['total_fcfa']),
         nights: toInt(json['nights']),
         room: toText(json['room']),
+        bookingLink: toText(json['booking_link']),
       );
 }
 
@@ -70,4 +74,21 @@ class AiSettings {
   final bool guestsAllowed;
 
   factory AiSettings.fromJson(Map<String, dynamic> json) => AiSettings(enabled: toBool(json['ai_enabled']), guestsAllowed: toBool(json['ai_guest_enabled']));
+}
+
+/// Traduit un lien donné par Bo (« /bookings/new?accommodation=16&room=5&check_in=… » ou « /accommodations/16 ») en écran de l'appli.
+/// Un lien inconnu donne `null` : il n'est jamais ouvert.
+String? boLinkToRoute(String link) {
+  final uri = Uri.tryParse(link.replaceFirst(RegExp(r'[.&]+$'), ''));
+  if (uri == null) return null;
+  if (RegExp(r'^/accommodations/\d+$').hasMatch(uri.path)) return uri.path;
+  if (uri.path == '/bookings/new') {
+    final id = int.tryParse(uri.queryParameters['accommodation'] ?? '');
+    if (id == null) return null;
+    final rest = {...uri.queryParameters}..remove('accommodation');
+
+    return Uri(path: '/accommodations/$id/book', queryParameters: rest.isEmpty ? null : rest).toString();
+  }
+
+  return null;
 }

@@ -1095,4 +1095,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get payNotYet =>
       'L\'hôte n\'a pas encore confirmé votre demande : vous pourrez payer dès qu\'il l\'aura acceptée.';
+
+  @override
+  String get boViewListing => 'voir la fiche';
 }

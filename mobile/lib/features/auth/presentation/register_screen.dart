@@ -179,7 +179,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               keyboardType: TextInputType.phone,
               autofillHints: const [AutofillHints.telephoneNumber],
               textInputAction: TextInputAction.next,
-              decoration: InputDecoration(prefixText: '+225  ', prefixStyle: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w700), hintText: l10n.registerPhoneHint),
+              decoration: InputDecoration(
+                prefixIcon: Padding(padding: const EdgeInsets.only(left: 16, right: 10), child: Text('+225', style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w700))),
+                prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
+                hintText: l10n.registerPhoneHint,
+              ),
               validator: (v) => phoneDigits(v ?? '') < 8 ? l10n.registerPhoneInvalid : null,
             ),
           ),

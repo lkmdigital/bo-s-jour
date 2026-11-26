@@ -127,6 +127,27 @@ void main() {
     });
   });
 
+  group('Liens de Bo', () {
+    test('un lien de réservation de Bo devient la réservation de l\'appli, avec dates, chambre et voyageurs', () {
+      expect(boLinkToRoute('/bookings/new?accommodation=16&room=5&check_in=2026-12-12&check_out=2026-12-14&guests=2'), '/accommodations/16/book?room=5&check_in=2026-12-12&check_out=2026-12-14&guests=2');
+      expect(boLinkToRoute('/bookings/new?accommodation=16&room=5.'), '/accommodations/16/book?room=5', reason: 'le point de fin de phrase est écarté');
+    });
+
+    test('une fiche reste une fiche ; un lien inconnu n\'est jamais ouvert', () {
+      expect(boLinkToRoute('/accommodations/16'), '/accommodations/16');
+      expect(boLinkToRoute('/dashboard/admin'), isNull);
+      expect(boLinkToRoute('https://exemple.com/x'), isNull);
+      expect(boLinkToRoute('/bookings/new?room=5'), isNull, reason: 'sans établissement, rien à ouvrir');
+    });
+
+    test('la carte garde le lien de réservation et le type déjà traduit par le serveur', () {
+      final o = BoOffer.fromJson({..._offer, 'type': 'Hôtel'});
+
+      expect(o.type, 'Hôtel');
+      expect(o.bookingLink, '/bookings/new?accommodation=16');
+    });
+  });
+
   group('Écran de Bo', () {
     const enabled = AiSettings(enabled: true, guestsAllowed: true);
 
@@ -188,16 +209,26 @@ void main() {
       expect(find.text('Un week-end à Grand-Bassam avec piscine'), findsOneWidget);
     });
 
-    testWidgets('le bouton Voir ouvre la fiche de l\'établissement proposé', (tester) async {
+    testWidgets('la carte de Bo affiche le type tel que le serveur le donne, et un bouton Réserver quand le lien est prérempli', (tester) async {
+      await open(tester);
+      await tester.tap(find.text('Un hôtel à Abidjan'));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.textContaining('Abidjan · hotel'), findsOneWidget);
+      expect(find.text('Réserver'), findsOneWidget);
+    });
+
+    testWidgets('le bouton de la carte quitte la conversation pour la réservation préremplie', (tester) async {
       final bo = await open(tester);
       await tester.tap(find.text('Un hôtel à Abidjan'));
       await tester.pump(const Duration(milliseconds: 400));
       expect(bo.asked, isNotEmpty);
 
-      await tester.tap(find.text('Voir'));
+      await tester.tap(find.text('Réserver'));
       await tester.pump(const Duration(milliseconds: 600));
 
-      expect(find.byKey(const Key('bo-input')), findsNothing, reason: 'la fiche couvre la conversation');
+      expect(find.byKey(const Key('bo-input')), findsNothing, reason: 'la réservation couvre la conversation');
     });
 
     testWidgets('fermé aux visiteurs : Bo invite à se connecter', (tester) async {

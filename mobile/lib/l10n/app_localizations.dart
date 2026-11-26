@@ -1915,6 +1915,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'L\'hôte n\'a pas encore confirmé votre demande : vous pourrez payer dès qu\'il l\'aura acceptée.'**
   String get payNotYet;
+
+  /// No description provided for @boViewListing.
+  ///
+  /// In fr, this message translates to:
+  /// **'voir la fiche'**
+  String get boViewListing;
 }
 
 class _AppLocalizationsDelegate

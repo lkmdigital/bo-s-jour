@@ -1087,4 +1087,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get payNotYet =>
       'The host hasn\'t confirmed your request yet: you\'ll be able to pay as soon as they accept.';
+
+  @override
+  String get boViewListing => 'view listing';
 }
