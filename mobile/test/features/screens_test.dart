@@ -159,8 +159,11 @@ void main() {
       expect(find.text('Awa Koné'), findsOneWidget);
       expect(find.text('awa@example.com'), findsOneWidget);
       expect(find.text('Voyageur'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Version 1.0.0+1'), 300, scrollable: find.byType(Scrollable).last);
       expect(find.text('Version 1.0.0+1'), findsOneWidget);
 
+      await tester.ensureVisible(find.byKey(const Key('logout')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('logout')));
       await tester.pumpAndSettle();
       expect(auth.logouts, 1);

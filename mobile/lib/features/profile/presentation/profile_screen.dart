@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../../../shared/widgets/page.dart';
+import '../../notifications/notifications.dart';
 
 import '../../../core/config/app_config.dart';
 import '../../../core/network/providers.dart';
@@ -73,6 +77,32 @@ class _Account extends ConsumerWidget {
         const SizedBox(height: 16),
         Card(
           child: Column(children: [
+            _Tile(icon: Icons.badge_outlined, label: l10n.profileTitle, onTap: () => context.push('/me/profile')),
+            const Divider(),
+            _Tile(key: const Key('menu-loyalty'), icon: Icons.workspace_premium_outlined, label: l10n.loyaltyTitle, onTap: () => context.push('/me/loyalty')),
+            const Divider(),
+            _Tile(icon: Icons.favorite_border_rounded, label: l10n.favoritesTitle, onTap: () => context.push('/favorites')),
+            const Divider(),
+            _Tile(icon: Icons.forum_outlined, label: l10n.messagesTitle, onTap: () => context.push('/messages')),
+            const Divider(),
+            _Tile(key: const Key('menu-notifications'), icon: Icons.notifications_none_rounded, label: l10n.notificationsTitle, badge: ref.watch(notificationsProvider).value?.$2 ?? 0, onTap: () => context.push('/notifications')),
+            const Divider(),
+            _Tile(icon: Icons.reviews_outlined, label: l10n.reviewsTitle, onTap: () => context.push('/me/reviews')),
+            const Divider(),
+            _Tile(icon: Icons.receipt_long_outlined, label: l10n.walletTitle, onTap: () => context.push('/me/wallet')),
+          ]),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Column(children: [
+            _Tile(icon: Icons.verified_user_outlined, label: l10n.identityTitle, onTap: () => context.push('/me/identity')),
+            const Divider(),
+            _Tile(icon: Icons.lock_outline_rounded, label: l10n.passwordTitle, onTap: () => context.push('/me/password')),
+          ]),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Column(children: [
             _Tile(icon: Icons.help_outline_rounded, label: l10n.accountHelp, onTap: () => open('/aide')),
             const Divider(),
             _Tile(icon: Icons.description_outlined, label: l10n.accountTerms, onTap: () => open('/conditions-generales')),
@@ -87,7 +117,8 @@ class _Account extends ConsumerWidget {
           label: Text(l10n.accountLogout),
           onPressed: () => ref.read(authControllerProvider.notifier).logout(),
         ),
-        const SizedBox(height: 18),
+        TextButton(key: const Key('delete-account'), onPressed: () => context.push('/me/delete'), child: Text(l10n.deleteTitle, style: const TextStyle(color: Color(0xFFB42318)))),
+        const SizedBox(height: 8),
         Center(child: Text(l10n.accountVersion(version), style: theme.textTheme.bodySmall)),
       ],
     );
@@ -95,8 +126,9 @@ class _Account extends ConsumerWidget {
 }
 
 class _Tile extends StatelessWidget {
-  const _Tile({required this.icon, required this.label, required this.onTap});
+  const _Tile({super.key, required this.icon, required this.label, required this.onTap, this.badge = 0});
 
+  final int badge;
   final IconData icon;
   final String label;
   final VoidCallback onTap;
@@ -105,7 +137,10 @@ class _Tile extends StatelessWidget {
   Widget build(BuildContext context) => ListTile(
         leading: Icon(icon, color: Brand.grayGreen),
         title: Text(label, style: Theme.of(context).textTheme.bodyLarge),
-        trailing: const Icon(Icons.chevron_right_rounded, color: Brand.textMuted),
+        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+          if (badge > 0) Pill('$badge', background: Brand.red, color: Colors.white),
+          const Icon(Icons.chevron_right_rounded, color: Brand.textMuted),
+        ]),
         onTap: onTap,
       );
 }

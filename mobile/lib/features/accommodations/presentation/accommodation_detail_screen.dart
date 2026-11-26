@@ -11,6 +11,7 @@ import '../../../core/network/api_exception.dart';
 import '../../../core/theme/brand.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/common.dart';
+import '../../favorites/favorites.dart';
 import '../data/accommodation_repository.dart';
 import '../domain/accommodation_detail.dart';
 import 'accommodation_card.dart';
@@ -159,6 +160,7 @@ class _DetailViewState extends State<_DetailView> {
               ),
             ),
             Positioned(top: top + 4, left: 8, child: const _BackButton()),
+            Positioned(top: top + 6, right: 12, child: FavoriteButton(accommodationId: a.id)),
           ],
         ),
         bottomNavigationBar: _BookBar(a: a),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../core/format.dart';
 import '../../../core/theme/brand.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../favorites/favorites.dart';
 import '../domain/accommodation.dart';
 
 String accommodationTypeLabel(AppLocalizations l10n, String type) => switch (type) {
@@ -50,7 +51,10 @@ class AccommodationCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AspectRatio(aspectRatio: 16 / 10, child: RemoteImage(url: a.imageUrl)),
+            Stack(children: [
+              AspectRatio(aspectRatio: 16 / 10, child: RemoteImage(url: a.imageUrl)),
+              Positioned(top: 8, right: 8, child: FavoriteButton(accommodationId: a.id)),
+            ]),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
               child: Column(

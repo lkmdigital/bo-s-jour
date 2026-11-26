@@ -631,5 +631,185 @@
   "payUnsupported": "Ce moyen de paiement n'est pas encore disponible dans l'appli. Choisissez-en un autre.",
   "payAlreadyPaid": "Cette réservation est déjà payée.",
   "payNotYet": "L'hôte n'a pas encore confirmé votre demande : vous pourrez payer dès qu'il l'aura acceptée.",
-  "boViewListing": "voir la fiche"
+  "boViewListing": "voir la fiche",
+  "save": "Enregistrer",
+  "saving": "Envoi en cours…",
+  "profileTitle": "Mes informations",
+  "profileSaved": "Profil mis à jour.",
+  "profileChangePhoto": "Changer la photo",
+  "profilePhotoSaved": "Photo de profil mise à jour.",
+  "profileFirstName": "Prénom",
+  "profileLastName": "Nom",
+  "profilePhone": "Téléphone",
+  "profileCity": "Ville de résidence",
+  "profileCountry": "Pays de résidence",
+  "profileContactBy": "Me contacter par",
+  "photoCamera": "Prendre une photo",
+  "photoGallery": "Choisir dans mes photos",
+  "photoDenied": "Impossible d'accéder à la photo. Autorisez l'accès dans les réglages du téléphone.",
+  "passwordTitle": "Mot de passe",
+  "passwordCurrent": "Mot de passe actuel",
+  "passwordNew": "Nouveau mot de passe (8 caractères minimum)",
+  "passwordTooShort": "Le nouveau mot de passe doit faire au moins 8 caractères.",
+  "passwordChanged": "Mot de passe modifié.",
+  "deleteTitle": "Supprimer mon compte",
+  "deleteExplain": "La suppression est définitive : votre profil, vos favoris, vos pièces d'identité et vos accès sont effacés. Elle est impossible tant qu'un séjour est en cours ou à venir.",
+  "deleteKept": "Les factures et paiements passés sont conservés sans vos informations personnelles de compte, comme la loi l'exige.",
+  "deleteTypeWord": "Tapez SUPPRIMER pour confirmer",
+  "deleteNeedPassword": "Saisissez votre mot de passe pour confirmer.",
+  "deleteConfirmTitle": "Supprimer définitivement ?",
+  "deleteConfirmText": "Cette action ne peut pas être annulée.",
+  "deleteAction": "Supprimer mon compte",
+  "deleteDone": "Votre compte a été supprimé.",
+  "keepAccount": "Garder mon compte",
+  "identityTitle": "Pièce d'identité",
+  "identityIntro": "Votre pièce est conservée dans un espace privé et vérifiée par notre équipe.",
+  "identityPassport": "Passeport",
+  "identityLicence": "Permis",
+  "identityNumber": "Numéro de la pièce",
+  "identityFront": "Recto",
+  "identityBack": "Verso",
+  "identityPage": "Page avec la photo",
+  "identityAddPhoto": "Ajouter la photo",
+  "identityIncomplete": "Indiquez le numéro et ajoutez les photos demandées.",
+  "identitySend": "Envoyer pour vérification",
+  "identitySent": "Pièce envoyée. Elle sera vérifiée par notre équipe.",
+  "identityPending": "Pièce reçue, en cours de vérification.",
+  "identityVerified": "Pièce vérifiée.",
+  "identityReplace": "Remplacer la pièce",
+  "loyaltyTitle": "Programme Membre",
+  "loyaltyMember": "Membre boséjour",
+  "loyaltyPoints": "{nPoints} points",
+  "@loyaltyPoints": {
+    "placeholders": {
+      "nPoints": {
+        "type": "int"
+      }
+    }
+  },
+  "loyaltyTopTier": "Vous avez atteint le niveau le plus élevé.",
+  "loyaltyNext": "Encore {nPoints} points pour le niveau {level}",
+  "@loyaltyNext": {
+    "placeholders": {
+      "nPoints": {
+        "type": "int"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "loyaltyWelcome": "Remise de {nPercent} % sur votre première réservation, offerte par {name}",
+  "@loyaltyWelcome": {
+    "placeholders": {
+      "nPercent": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loyaltyRewards": "Échanger mes points",
+  "loyaltyVouchers": "Mes bons",
+  "loyaltyDiscount": "Bon de −{nPercent} %",
+  "@loyaltyDiscount": {
+    "placeholders": {
+      "nPercent": {
+        "type": "int"
+      }
+    }
+  },
+  "loyaltyClaim": "Obtenir",
+  "loyaltyClaimed": "Bon ajouté à « Mes bons ».",
+  "voucherAvailable": "Disponible",
+  "voucherUsed": "Utilisé",
+  "voucherExpired": "Expiré",
+  "voucherUntil": "Jusqu'au {date}",
+  "@voucherUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "codeCopied": "Code copié.",
+  "copyLink": "Copier le lien",
+  "linkCopied": "Lien copié.",
+  "referralTitle": "Parrainez vos proches",
+  "referralText": "Vous gagnez {nSponsor} points et votre filleul {nGodchild} points.",
+  "@referralText": {
+    "placeholders": {
+      "nSponsor": {
+        "type": "int"
+      },
+      "nGodchild": {
+        "type": "int"
+      }
+    }
+  },
+  "referralQr": "QR code d'invitation",
+  "referralShare": "Rejoignez boséjour avec mon code {code} :",
+  "@referralShare": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "ambassadorTitle": "Espace ambassadeur",
+  "ambassadorInvite": "Invitation de {name}",
+  "@ambassadorInvite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ambassadorClicks": "visiteurs",
+  "ambassadorSignups": "inscrits",
+  "ambassadorBookings": "réservations",
+  "ambassadorPoints": "points",
+  "walletTitle": "Paiements et avoirs",
+  "walletCredit": "Avoir disponible",
+  "walletCreditHelp": "Utilisable sur une prochaine réservation.",
+  "walletEmpty": "Aucun paiement pour le moment.",
+  "walletPayment": "Paiement",
+  "paymentDone": "Payé",
+  "paymentFailed": "Échoué",
+  "paymentRefunded": "Remboursé",
+  "paymentPending": "En attente",
+  "notificationsTitle": "Notifications",
+  "notificationsReadAll": "Tout lire",
+  "notificationsEmpty": "Aucune notification pour le moment.",
+  "favoritesTitle": "Mes favoris",
+  "favoritesEmpty": "Touchez le cœur d'un hébergement pour le retrouver ici.",
+  "favoritesExplore": "Explorer les hébergements",
+  "favoriteAdd": "Ajouter aux favoris",
+  "favoriteRemove": "Retirer des favoris",
+  "favoriteLogin": "Connectez-vous pour enregistrer des favoris.",
+  "messagesTitle": "Messages",
+  "messagesEmpty": "Vos échanges avec les établissements apparaîtront ici.",
+  "messagesBooking": "Réservation n° {nBooking}",
+  "@messagesBooking": {
+    "placeholders": {
+      "nBooking": {
+        "type": "int"
+      }
+    }
+  },
+  "messagesStart": "Écrivez votre premier message.",
+  "messagesHint": "Votre message",
+  "messagesSend": "Envoyer",
+  "bookingMessage": "Messages de la réservation",
+  "reviewsTitle": "Mes avis",
+  "reviewsEmpty": "Vous pourrez donner votre avis après un séjour.",
+  "reviewsPending": "Séjours à noter",
+  "reviewsMine": "Avis publiés",
+  "reviewsWrite": "Noter",
+  "reviewsHostReply": "Réponse de l'établissement :",
+  "reviewsIncomplete": "Donnez une note et écrivez un commentaire.",
+  "reviewsHint": "Racontez votre séjour",
+  "reviewsSend": "Publier mon avis",
+  "reviewsThanks": "Merci pour votre avis."
 }

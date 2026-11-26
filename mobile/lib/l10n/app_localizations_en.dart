@@ -1090,4 +1090,352 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boViewListing => 'view listing';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get saving => 'Sending…';
+
+  @override
+  String get profileTitle => 'My details';
+
+  @override
+  String get profileSaved => 'Profile updated.';
+
+  @override
+  String get profileChangePhoto => 'Change photo';
+
+  @override
+  String get profilePhotoSaved => 'Profile photo updated.';
+
+  @override
+  String get profileFirstName => 'First name';
+
+  @override
+  String get profileLastName => 'Last name';
+
+  @override
+  String get profilePhone => 'Phone';
+
+  @override
+  String get profileCity => 'City of residence';
+
+  @override
+  String get profileCountry => 'Country of residence';
+
+  @override
+  String get profileContactBy => 'Contact me by';
+
+  @override
+  String get photoCamera => 'Take a photo';
+
+  @override
+  String get photoGallery => 'Choose from my photos';
+
+  @override
+  String get photoDenied =>
+      'Cannot access the photo. Allow access in your phone settings.';
+
+  @override
+  String get passwordTitle => 'Password';
+
+  @override
+  String get passwordCurrent => 'Current password';
+
+  @override
+  String get passwordNew => 'New password (at least 8 characters)';
+
+  @override
+  String get passwordTooShort =>
+      'The new password must be at least 8 characters.';
+
+  @override
+  String get passwordChanged => 'Password changed.';
+
+  @override
+  String get deleteTitle => 'Delete my account';
+
+  @override
+  String get deleteExplain =>
+      'Deletion is permanent: your profile, favourites, identity documents and access are erased. It is not possible while a stay is ongoing or upcoming.';
+
+  @override
+  String get deleteKept =>
+      'Past invoices and payments are kept without your account details, as required by law.';
+
+  @override
+  String get deleteTypeWord => 'Type DELETE to confirm';
+
+  @override
+  String get deleteNeedPassword => 'Enter your password to confirm.';
+
+  @override
+  String get deleteConfirmTitle => 'Delete permanently?';
+
+  @override
+  String get deleteConfirmText => 'This cannot be undone.';
+
+  @override
+  String get deleteAction => 'Delete my account';
+
+  @override
+  String get deleteDone => 'Your account has been deleted.';
+
+  @override
+  String get keepAccount => 'Keep my account';
+
+  @override
+  String get identityTitle => 'Identity document';
+
+  @override
+  String get identityIntro =>
+      'Your document is stored privately and checked by our team.';
+
+  @override
+  String get identityPassport => 'Passport';
+
+  @override
+  String get identityLicence => 'Licence';
+
+  @override
+  String get identityNumber => 'Document number';
+
+  @override
+  String get identityFront => 'Front';
+
+  @override
+  String get identityBack => 'Back';
+
+  @override
+  String get identityPage => 'Photo page';
+
+  @override
+  String get identityAddPhoto => 'Add photo';
+
+  @override
+  String get identityIncomplete =>
+      'Enter the number and add the requested photos.';
+
+  @override
+  String get identitySend => 'Send for review';
+
+  @override
+  String get identitySent => 'Document sent. Our team will check it.';
+
+  @override
+  String get identityPending => 'Document received, under review.';
+
+  @override
+  String get identityVerified => 'Document verified.';
+
+  @override
+  String get identityReplace => 'Replace document';
+
+  @override
+  String get loyaltyTitle => 'Membership';
+
+  @override
+  String get loyaltyMember => 'boséjour member';
+
+  @override
+  String loyaltyPoints(int nPoints) {
+    return '$nPoints points';
+  }
+
+  @override
+  String get loyaltyTopTier => 'You reached the highest level.';
+
+  @override
+  String loyaltyNext(int nPoints, String level) {
+    return '$nPoints points to reach $level';
+  }
+
+  @override
+  String loyaltyWelcome(int nPercent, String name) {
+    return '$nPercent% off your first booking, from $name';
+  }
+
+  @override
+  String get loyaltyRewards => 'Redeem points';
+
+  @override
+  String get loyaltyVouchers => 'My vouchers';
+
+  @override
+  String loyaltyDiscount(int nPercent) {
+    return '$nPercent% voucher';
+  }
+
+  @override
+  String get loyaltyClaim => 'Get';
+
+  @override
+  String get loyaltyClaimed => 'Voucher added.';
+
+  @override
+  String get voucherAvailable => 'Available';
+
+  @override
+  String get voucherUsed => 'Used';
+
+  @override
+  String get voucherExpired => 'Expired';
+
+  @override
+  String voucherUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get codeCopied => 'Code copied.';
+
+  @override
+  String get copyLink => 'Copy link';
+
+  @override
+  String get linkCopied => 'Link copied.';
+
+  @override
+  String get referralTitle => 'Invite your friends';
+
+  @override
+  String referralText(int nSponsor, int nGodchild) {
+    return 'You earn $nSponsor points and your friend earns $nGodchild.';
+  }
+
+  @override
+  String get referralQr => 'Invitation QR code';
+
+  @override
+  String referralShare(String code) {
+    return 'Join boséjour with my code $code:';
+  }
+
+  @override
+  String get ambassadorTitle => 'Ambassador area';
+
+  @override
+  String ambassadorInvite(String name) {
+    return 'Invitation from $name';
+  }
+
+  @override
+  String get ambassadorClicks => 'visitors';
+
+  @override
+  String get ambassadorSignups => 'sign-ups';
+
+  @override
+  String get ambassadorBookings => 'bookings';
+
+  @override
+  String get ambassadorPoints => 'points';
+
+  @override
+  String get walletTitle => 'Payments and credit';
+
+  @override
+  String get walletCredit => 'Available credit';
+
+  @override
+  String get walletCreditHelp => 'Usable on a future booking.';
+
+  @override
+  String get walletEmpty => 'No payment yet.';
+
+  @override
+  String get walletPayment => 'Payment';
+
+  @override
+  String get paymentDone => 'Paid';
+
+  @override
+  String get paymentFailed => 'Failed';
+
+  @override
+  String get paymentRefunded => 'Refunded';
+
+  @override
+  String get paymentPending => 'Pending';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsReadAll => 'Mark all read';
+
+  @override
+  String get notificationsEmpty => 'No notifications yet.';
+
+  @override
+  String get favoritesTitle => 'Favourites';
+
+  @override
+  String get favoritesEmpty => 'Tap the heart on a place to find it here.';
+
+  @override
+  String get favoritesExplore => 'Explore places';
+
+  @override
+  String get favoriteAdd => 'Add to favourites';
+
+  @override
+  String get favoriteRemove => 'Remove from favourites';
+
+  @override
+  String get favoriteLogin => 'Sign in to save favourites.';
+
+  @override
+  String get messagesTitle => 'Messages';
+
+  @override
+  String get messagesEmpty => 'Your conversations with hosts will appear here.';
+
+  @override
+  String messagesBooking(int nBooking) {
+    return 'Booking #$nBooking';
+  }
+
+  @override
+  String get messagesStart => 'Write your first message.';
+
+  @override
+  String get messagesHint => 'Your message';
+
+  @override
+  String get messagesSend => 'Send';
+
+  @override
+  String get bookingMessage => 'Booking messages';
+
+  @override
+  String get reviewsTitle => 'My reviews';
+
+  @override
+  String get reviewsEmpty => 'You can leave a review after a stay.';
+
+  @override
+  String get reviewsPending => 'Stays to review';
+
+  @override
+  String get reviewsMine => 'Published reviews';
+
+  @override
+  String get reviewsWrite => 'Review';
+
+  @override
+  String get reviewsHostReply => 'Reply from the host:';
+
+  @override
+  String get reviewsIncomplete => 'Give a rating and write a comment.';
+
+  @override
+  String get reviewsHint => 'Tell us about your stay';
+
+  @override
+  String get reviewsSend => 'Publish review';
+
+  @override
+  String get reviewsThanks => 'Thanks for your review.';
 }

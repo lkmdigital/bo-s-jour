@@ -7,6 +7,8 @@ import '../../../core/format.dart';
 import '../../../core/theme/brand.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/common.dart';
+import '../../auth/presentation/auth_controller.dart';
+import '../../notifications/notifications.dart';
 import '../data/accommodation_repository.dart';
 import '../domain/accommodation.dart';
 import 'accommodation_card.dart';
@@ -35,7 +37,17 @@ class HomeScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
           children: [
-            const Align(alignment: Alignment.centerLeft, child: BoSejourLogo()),
+            Row(children: [
+              const BoSejourLogo(),
+              const Spacer(),
+              if (ref.watch(authControllerProvider).value != null)
+                IconButton(
+                  key: const Key('home-notifications'),
+                  tooltip: l10n.notificationsTitle,
+                  onPressed: () => context.push('/notifications'),
+                  icon: Badge(isLabelVisible: (ref.watch(notificationsProvider).value?.$2 ?? 0) > 0, label: Text('${ref.watch(notificationsProvider).value?.$2 ?? 0}'), child: const Icon(Icons.notifications_none_rounded)),
+                ),
+            ]),
             const SizedBox(height: 22),
             Text(l10n.slogan, style: const TextStyle(fontFamily: Brand.fontSlogan, fontSize: 20, color: Brand.red)),
             const SizedBox(height: 2),

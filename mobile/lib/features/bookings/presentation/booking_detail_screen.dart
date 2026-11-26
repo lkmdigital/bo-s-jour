@@ -111,6 +111,10 @@ class _Content extends ConsumerWidget {
         const SizedBox(height: 18),
         FilledButton(key: const Key('booking-pay'), onPressed: () => context.push('/bookings/${b.id}/pay'), child: Text(l10n.bookingPay)),
       ],
+      if (b.status != BookingStatus.cancelled) ...[
+        const SizedBox(height: 10),
+        OutlinedButton.icon(key: const Key('booking-message'), icon: const Icon(Icons.forum_outlined, size: 18), onPressed: () => context.push('/messages/booking/${b.id}'), label: Text(l10n.bookingMessage)),
+      ],
       if (b.canCancel(now)) ...[
         const SizedBox(height: 10),
         OutlinedButton(

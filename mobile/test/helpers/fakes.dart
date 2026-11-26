@@ -2,6 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:bosejour/app.dart';
+import 'package:bosejour/features/account/data/account_repository.dart';
+import 'package:bosejour/features/account/domain/account_models.dart';
+import 'package:bosejour/features/favorites/favorites.dart';
+import 'package:bosejour/features/messages/messages.dart';
+import 'package:bosejour/features/notifications/notifications.dart';
+import 'package:bosejour/features/reviews/reviews.dart';
+import 'package:bosejour/shared/media/image_pick.dart';
 import 'package:bosejour/core/network/providers.dart';
 import 'package:bosejour/core/storage/token_storage.dart';
 import 'package:bosejour/features/accommodations/data/accommodation_repository.dart';
@@ -23,6 +30,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 /// Faux serveur : répond selon « MÉTHODE /chemin » sans aucun réseau.
@@ -245,6 +253,12 @@ Future<ProviderContainer> pumpApp(
   FakeAssistantRepository? assistant,
   FakeBookingRepository? bookings,
   FakePaymentRepository? payments,
+  FakeAccountRepository? account,
+  FakeNotificationRepository? notifications,
+  FakeFavoriteRepository? favorites,
+  FakeMessageRepository? messages,
+  FakeReviewRepository? reviews,
+  List<Override> extra = const [],
   Size size = const Size(390, 844),
 }) async {
   await loadBrandFonts();
@@ -258,6 +272,13 @@ Future<ProviderContainer> pumpApp(
     assistantRepositoryProvider.overrideWithValue(assistant ?? FakeAssistantRepository()),
     bookingRepositoryProvider.overrideWithValue(bookings ?? FakeBookingRepository()),
     paymentRepositoryProvider.overrideWithValue(payments ?? FakePaymentRepository()),
+    accountRepositoryProvider.overrideWithValue(account ?? FakeAccountRepository()),
+    notificationRepositoryProvider.overrideWithValue(notifications ?? FakeNotificationRepository()),
+    favoriteRepositoryProvider.overrideWithValue(favorites ?? FakeFavoriteRepository()),
+    messageRepositoryProvider.overrideWithValue(messages ?? FakeMessageRepository()),
+    reviewRepositoryProvider.overrideWithValue(reviews ?? FakeReviewRepository()),
+    photoPickerProvider.overrideWithValue(({required bool camera}) async => const PickedPhoto(bytes: [1, 2, 3], name: 'piece.jpg')),
+    ...extra,
     urlOpenerProvider.overrideWithValue((uri) async {
       openedUrls.add(uri);
 
@@ -412,3 +433,149 @@ const defaultMethods = [
   PaymentMethodInfo(slug: 'orange-ci', name: 'Orange CI'),
   PaymentMethodInfo(slug: 'mtn-ci', name: 'MTN MoMo'),
 ];
+
+/// Doublures du compte : elles notent ce qui part vers le serveur.
+class FakeAccountRepository implements AccountRepository {
+  FakeAccountRepository({this.data = const {'first_name': 'Awa', 'last_name': 'Koné', 'phone': '+2250700000000'}, this.loyaltyResult = const Loyalty(), this.walletResult = const Wallet(), this.identityResult = const IdentityStatus(), this.error});
+
+  final Map<String, dynamic> data;
+  Loyalty loyaltyResult;
+  Wallet walletResult;
+  IdentityStatus identityResult;
+  Object? error;
+  final List<Map<String, dynamic>> updates = [];
+  final List<(String, String)> passwords = [];
+  final List<(String?, String?)> deletions = [];
+  final List<(String, String, bool)> identities = [];
+  final List<int> claims = [];
+  int avatars = 0;
+
+  void _fail() {
+    if (error != null) throw error!;
+  }
+
+  @override
+  Future<Map<String, dynamic>> profile() async => data;
+
+  @override
+  Future<void> updateProfile(Map<String, dynamic> d) async {
+    _fail();
+    updates.add(d);
+  }
+
+  @override
+  Future<void> uploadAvatar(PickedPhoto photo) async => avatars++;
+
+  @override
+  Future<void> changePassword(String current, String next) async {
+    _fail();
+    passwords.add((current, next));
+  }
+
+  @override
+  Future<void> deleteAccount({String? password, String? confirmation}) async {
+    _fail();
+    deletions.add((password, confirmation));
+  }
+
+  @override
+  Future<IdentityStatus> identity() async => identityResult;
+
+  @override
+  Future<IdentityStatus> uploadIdentity({required String type, required String number, required PickedPhoto recto, PickedPhoto? verso}) async {
+    _fail();
+    identities.add((type, number, verso != null));
+
+    return identityResult = IdentityStatus(type: type, number: number, submitted: true);
+  }
+
+  @override
+  Future<Loyalty> loyalty() async => loyaltyResult;
+
+  @override
+  Future<void> claimVoucher(int rewardTierId) async {
+    _fail();
+    claims.add(rewardTierId);
+  }
+
+  @override
+  Future<Wallet> wallet() async => walletResult;
+}
+
+class FakeNotificationRepository implements NotificationRepository {
+  FakeNotificationRepository([this.items = const []]);
+
+  List<AppNotification> items;
+  final List<String> read = [];
+  bool allRead = false;
+
+  @override
+  Future<(List<AppNotification>, int)> list() async => (items, allRead ? 0 : items.where((n) => !n.read && !read.contains(n.id)).length);
+
+  @override
+  Future<void> markRead(String id) async => read.add(id);
+
+  @override
+  Future<void> markAllRead() async => allRead = true;
+}
+
+class FakeFavoriteRepository implements FavoriteRepository {
+  FakeFavoriteRepository({this.items = const [], this.error});
+
+  final List<Favorite> items;
+  Object? error;
+  final List<(int, bool)> changes = [];
+
+  @override
+  Future<List<Favorite>> list() async => items;
+
+  @override
+  Future<Set<int>> ids() async => items.map((f) => f.id).toSet();
+
+  @override
+  Future<void> set(int accommodationId, bool favorite) async {
+    if (error != null) throw error!;
+    changes.add((accommodationId, favorite));
+  }
+}
+
+class FakeMessageRepository implements MessageRepository {
+  FakeMessageRepository({this.roots = const [], this.thread = const []});
+
+  final List<Map<String, dynamic>> roots;
+  List<ChatMessage> thread;
+  final List<(int, String)> sentToBooking = [];
+  final List<(int, String)> replies = [];
+  final List<int> read = [];
+
+  @override
+  Future<List<Map<String, dynamic>>> inbox({required bool host}) async => roots;
+
+  @override
+  Future<List<ChatMessage>> bookingThread(int bookingId) async => thread;
+
+  @override
+  Future<void> sendToBooking(int bookingId, String body) async {
+    sentToBooking.add((bookingId, body));
+    thread = [...thread, ChatMessage(id: 900 + sentToBooking.length, body: body, senderId: 1)];
+  }
+
+  @override
+  Future<void> reply(int rootId, String body, {required bool host}) async => replies.add((rootId, body));
+
+  @override
+  Future<void> markRead(int id, {required bool host}) async => read.add(id);
+}
+
+class FakeReviewRepository implements ReviewRepository {
+  FakeReviewRepository([this.result = const MyReviews()]);
+
+  final MyReviews result;
+  final List<(int, int, String)> sent = [];
+
+  @override
+  Future<MyReviews> mine() async => result;
+
+  @override
+  Future<void> submit(int accommodationId, int rating, String comment) async => sent.add((accommodationId, rating, comment));
+}

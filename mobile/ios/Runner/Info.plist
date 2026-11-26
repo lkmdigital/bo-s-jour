@@ -6,6 +6,17 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>fr</string>
+		<string>en</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>boséjour utilise l'appareil photo pour ajouter votre photo de profil ou votre pièce d'identité.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>boséjour accède à la photo que vous choisissez pour votre profil, votre pièce d'identité ou votre établissement.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>CFBundleDisplayName</key>
 	<string>boséjour</string>
 	<key>CFBundleExecutable</key>

@@ -7,6 +7,7 @@ import '../../features/accommodations/presentation/explore_screen.dart';
 import '../../features/accommodations/presentation/home_screen.dart';
 import '../../features/assistant/presentation/bo_screen.dart';
 import '../../features/auth/presentation/auth_args.dart';
+import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/otp_screen.dart';
@@ -20,6 +21,15 @@ import '../../features/payments/presentation/payment_flow_screen.dart';
 import '../../features/bookings/presentation/bookings_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../l10n/app_localizations.dart';
+import '../../features/account/presentation/identity_screen.dart';
+import '../../features/account/presentation/loyalty_screen.dart';
+import '../../features/account/presentation/profile_edit_screen.dart';
+import '../../features/account/presentation/security_screens.dart';
+import '../../features/account/presentation/wallet_screen.dart';
+import '../../features/favorites/favorites_screen.dart';
+import '../../features/messages/messages_screens.dart';
+import '../../features/notifications/notifications_screen.dart';
+import '../../features/reviews/reviews_screen.dart';
 
 /// Les quatre onglets de l'appli. Chaque onglet garde son propre état quand on passe de l'un à l'autre.
 final routerProvider = Provider<GoRouter>((ref) => GoRouter(
@@ -46,6 +56,22 @@ final routerProvider = Provider<GoRouter>((ref) => GoRouter(
         GoRoute(path: '/bookings/:id/pay', builder: (_, state) => PaymentFlowScreen(bookingId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0)),
         GoRoute(path: '/bookings/:id/cancel', builder: (_, state) => CancelBookingScreen(id: int.tryParse(state.pathParameters['id'] ?? '') ?? 0)),
         GoRoute(path: '/bo', builder: (_, _) => const BoScreen()),
+        // Pages du compte : réservées à une session ouverte (un visiteur revient au formulaire de connexion).
+        for (final (path, page) in <(String, Widget Function(GoRouterState))>[
+          ('/me/profile', (_) => const ProfileEditScreen()),
+          ('/me/password', (_) => const PasswordScreen()),
+          ('/me/delete', (_) => const DeleteAccountScreen()),
+          ('/me/identity', (_) => const IdentityScreen()),
+          ('/me/loyalty', (_) => const LoyaltyScreen()),
+          ('/me/wallet', (_) => const WalletScreen()),
+          ('/me/reviews', (_) => const ReviewsScreen()),
+          ('/favorites', (_) => const FavoritesScreen()),
+          ('/notifications', (_) => const NotificationsScreen()),
+          ('/messages', (_) => const InboxScreen()),
+          ('/messages/booking/:id', (s) => ThreadScreen(bookingId: int.tryParse(s.pathParameters['id'] ?? '') ?? 0)),
+          ('/messages/thread/:id', (s) => ThreadScreen(rootId: int.tryParse(s.pathParameters['id'] ?? '') ?? 0)),
+        ])
+          GoRoute(path: path, redirect: (_, _) => ref.read(authControllerProvider).value == null ? '/account' : null, builder: (_, state) => page(state)),
         GoRoute(path: '/auth/register', builder: (_, state) => RegisterScreen(referral: state.uri.queryParameters['ref'], next: state.uri.queryParameters['next'])),
         GoRoute(path: '/auth/login', builder: (_, state) => LoginScreen(next: state.uri.queryParameters['next'])),
         // Les écrans suivants n'ont de sens qu'avec les données de l'étape précédente : sans elles (retour à froid), on revient au compte.

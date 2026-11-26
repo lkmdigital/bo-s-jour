@@ -1921,6 +1921,654 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'voir la fiche'**
   String get boViewListing;
+
+  /// No description provided for @save.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get save;
+
+  /// No description provided for @saving.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi en cours…'**
+  String get saving;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes informations'**
+  String get profileTitle;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil mis à jour.'**
+  String get profileSaved;
+
+  /// No description provided for @profileChangePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer la photo'**
+  String get profileChangePhoto;
+
+  /// No description provided for @profilePhotoSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo de profil mise à jour.'**
+  String get profilePhotoSaved;
+
+  /// No description provided for @profileFirstName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prénom'**
+  String get profileFirstName;
+
+  /// No description provided for @profileLastName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get profileLastName;
+
+  /// No description provided for @profilePhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone'**
+  String get profilePhone;
+
+  /// No description provided for @profileCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville de résidence'**
+  String get profileCity;
+
+  /// No description provided for @profileCountry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays de résidence'**
+  String get profileCountry;
+
+  /// No description provided for @profileContactBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Me contacter par'**
+  String get profileContactBy;
+
+  /// No description provided for @photoCamera.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre une photo'**
+  String get photoCamera;
+
+  /// No description provided for @photoGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir dans mes photos'**
+  String get photoGallery;
+
+  /// No description provided for @photoDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'accéder à la photo. Autorisez l\'accès dans les réglages du téléphone.'**
+  String get photoDenied;
+
+  /// No description provided for @passwordTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get passwordTitle;
+
+  /// No description provided for @passwordCurrent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe actuel'**
+  String get passwordCurrent;
+
+  /// No description provided for @passwordNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau mot de passe (8 caractères minimum)'**
+  String get passwordNew;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nouveau mot de passe doit faire au moins 8 caractères.'**
+  String get passwordTooShort;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe modifié.'**
+  String get passwordChanged;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer mon compte'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteExplain.
+  ///
+  /// In fr, this message translates to:
+  /// **'La suppression est définitive : votre profil, vos favoris, vos pièces d\'identité et vos accès sont effacés. Elle est impossible tant qu\'un séjour est en cours ou à venir.'**
+  String get deleteExplain;
+
+  /// No description provided for @deleteKept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les factures et paiements passés sont conservés sans vos informations personnelles de compte, comme la loi l\'exige.'**
+  String get deleteKept;
+
+  /// No description provided for @deleteTypeWord.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tapez SUPPRIMER pour confirmer'**
+  String get deleteTypeWord;
+
+  /// No description provided for @deleteNeedPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez votre mot de passe pour confirmer.'**
+  String get deleteNeedPassword;
+
+  /// No description provided for @deleteConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer définitivement ?'**
+  String get deleteConfirmTitle;
+
+  /// No description provided for @deleteConfirmText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette action ne peut pas être annulée.'**
+  String get deleteConfirmText;
+
+  /// No description provided for @deleteAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer mon compte'**
+  String get deleteAction;
+
+  /// No description provided for @deleteDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte a été supprimé.'**
+  String get deleteDone;
+
+  /// No description provided for @keepAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garder mon compte'**
+  String get keepAccount;
+
+  /// No description provided for @identityTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièce d\'identité'**
+  String get identityTitle;
+
+  /// No description provided for @identityIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre pièce est conservée dans un espace privé et vérifiée par notre équipe.'**
+  String get identityIntro;
+
+  /// No description provided for @identityPassport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passeport'**
+  String get identityPassport;
+
+  /// No description provided for @identityLicence.
+  ///
+  /// In fr, this message translates to:
+  /// **'Permis'**
+  String get identityLicence;
+
+  /// No description provided for @identityNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro de la pièce'**
+  String get identityNumber;
+
+  /// No description provided for @identityFront.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recto'**
+  String get identityFront;
+
+  /// No description provided for @identityBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verso'**
+  String get identityBack;
+
+  /// No description provided for @identityPage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Page avec la photo'**
+  String get identityPage;
+
+  /// No description provided for @identityAddPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter la photo'**
+  String get identityAddPhoto;
+
+  /// No description provided for @identityIncomplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez le numéro et ajoutez les photos demandées.'**
+  String get identityIncomplete;
+
+  /// No description provided for @identitySend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer pour vérification'**
+  String get identitySend;
+
+  /// No description provided for @identitySent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièce envoyée. Elle sera vérifiée par notre équipe.'**
+  String get identitySent;
+
+  /// No description provided for @identityPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièce reçue, en cours de vérification.'**
+  String get identityPending;
+
+  /// No description provided for @identityVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièce vérifiée.'**
+  String get identityVerified;
+
+  /// No description provided for @identityReplace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remplacer la pièce'**
+  String get identityReplace;
+
+  /// No description provided for @loyaltyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programme Membre'**
+  String get loyaltyTitle;
+
+  /// No description provided for @loyaltyMember.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membre boséjour'**
+  String get loyaltyMember;
+
+  /// No description provided for @loyaltyPoints.
+  ///
+  /// In fr, this message translates to:
+  /// **'{nPoints} points'**
+  String loyaltyPoints(int nPoints);
+
+  /// No description provided for @loyaltyTopTier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez atteint le niveau le plus élevé.'**
+  String get loyaltyTopTier;
+
+  /// No description provided for @loyaltyNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Encore {nPoints} points pour le niveau {level}'**
+  String loyaltyNext(int nPoints, String level);
+
+  /// No description provided for @loyaltyWelcome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remise de {nPercent} % sur votre première réservation, offerte par {name}'**
+  String loyaltyWelcome(int nPercent, String name);
+
+  /// No description provided for @loyaltyRewards.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échanger mes points'**
+  String get loyaltyRewards;
+
+  /// No description provided for @loyaltyVouchers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes bons'**
+  String get loyaltyVouchers;
+
+  /// No description provided for @loyaltyDiscount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bon de −{nPercent} %'**
+  String loyaltyDiscount(int nPercent);
+
+  /// No description provided for @loyaltyClaim.
+  ///
+  /// In fr, this message translates to:
+  /// **'Obtenir'**
+  String get loyaltyClaim;
+
+  /// No description provided for @loyaltyClaimed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bon ajouté à « Mes bons ».'**
+  String get loyaltyClaimed;
+
+  /// No description provided for @voucherAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible'**
+  String get voucherAvailable;
+
+  /// No description provided for @voucherUsed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisé'**
+  String get voucherUsed;
+
+  /// No description provided for @voucherExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expiré'**
+  String get voucherExpired;
+
+  /// No description provided for @voucherUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jusqu\'au {date}'**
+  String voucherUntil(String date);
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code copié.'**
+  String get codeCopied;
+
+  /// No description provided for @copyLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le lien'**
+  String get copyLink;
+
+  /// No description provided for @linkCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien copié.'**
+  String get linkCopied;
+
+  /// No description provided for @referralTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parrainez vos proches'**
+  String get referralTitle;
+
+  /// No description provided for @referralText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous gagnez {nSponsor} points et votre filleul {nGodchild} points.'**
+  String referralText(int nSponsor, int nGodchild);
+
+  /// No description provided for @referralQr.
+  ///
+  /// In fr, this message translates to:
+  /// **'QR code d\'invitation'**
+  String get referralQr;
+
+  /// No description provided for @referralShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoignez boséjour avec mon code {code} :'**
+  String referralShare(String code);
+
+  /// No description provided for @ambassadorTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace ambassadeur'**
+  String get ambassadorTitle;
+
+  /// No description provided for @ambassadorInvite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation de {name}'**
+  String ambassadorInvite(String name);
+
+  /// No description provided for @ambassadorClicks.
+  ///
+  /// In fr, this message translates to:
+  /// **'visiteurs'**
+  String get ambassadorClicks;
+
+  /// No description provided for @ambassadorSignups.
+  ///
+  /// In fr, this message translates to:
+  /// **'inscrits'**
+  String get ambassadorSignups;
+
+  /// No description provided for @ambassadorBookings.
+  ///
+  /// In fr, this message translates to:
+  /// **'réservations'**
+  String get ambassadorBookings;
+
+  /// No description provided for @ambassadorPoints.
+  ///
+  /// In fr, this message translates to:
+  /// **'points'**
+  String get ambassadorPoints;
+
+  /// No description provided for @walletTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiements et avoirs'**
+  String get walletTitle;
+
+  /// No description provided for @walletCredit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avoir disponible'**
+  String get walletCredit;
+
+  /// No description provided for @walletCreditHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisable sur une prochaine réservation.'**
+  String get walletCreditHelp;
+
+  /// No description provided for @walletEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun paiement pour le moment.'**
+  String get walletEmpty;
+
+  /// No description provided for @walletPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement'**
+  String get walletPayment;
+
+  /// No description provided for @paymentDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé'**
+  String get paymentDone;
+
+  /// No description provided for @paymentFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échoué'**
+  String get paymentFailed;
+
+  /// No description provided for @paymentRefunded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remboursé'**
+  String get paymentRefunded;
+
+  /// No description provided for @paymentPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get paymentPending;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsReadAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout lire'**
+  String get notificationsReadAll;
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune notification pour le moment.'**
+  String get notificationsEmpty;
+
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes favoris'**
+  String get favoritesTitle;
+
+  /// No description provided for @favoritesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez le cœur d\'un hébergement pour le retrouver ici.'**
+  String get favoritesEmpty;
+
+  /// No description provided for @favoritesExplore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Explorer les hébergements'**
+  String get favoritesExplore;
+
+  /// No description provided for @favoriteAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter aux favoris'**
+  String get favoriteAdd;
+
+  /// No description provided for @favoriteRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des favoris'**
+  String get favoriteRemove;
+
+  /// No description provided for @favoriteLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous pour enregistrer des favoris.'**
+  String get favoriteLogin;
+
+  /// No description provided for @messagesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages'**
+  String get messagesTitle;
+
+  /// No description provided for @messagesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos échanges avec les établissements apparaîtront ici.'**
+  String get messagesEmpty;
+
+  /// No description provided for @messagesBooking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation n° {nBooking}'**
+  String messagesBooking(int nBooking);
+
+  /// No description provided for @messagesStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez votre premier message.'**
+  String get messagesStart;
+
+  /// No description provided for @messagesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre message'**
+  String get messagesHint;
+
+  /// No description provided for @messagesSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get messagesSend;
+
+  /// No description provided for @bookingMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages de la réservation'**
+  String get bookingMessage;
+
+  /// No description provided for @reviewsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes avis'**
+  String get reviewsTitle;
+
+  /// No description provided for @reviewsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pourrez donner votre avis après un séjour.'**
+  String get reviewsEmpty;
+
+  /// No description provided for @reviewsPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séjours à noter'**
+  String get reviewsPending;
+
+  /// No description provided for @reviewsMine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avis publiés'**
+  String get reviewsMine;
+
+  /// No description provided for @reviewsWrite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter'**
+  String get reviewsWrite;
+
+  /// No description provided for @reviewsHostReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse de l\'établissement :'**
+  String get reviewsHostReply;
+
+  /// No description provided for @reviewsIncomplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez une note et écrivez un commentaire.'**
+  String get reviewsIncomplete;
+
+  /// No description provided for @reviewsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Racontez votre séjour'**
+  String get reviewsHint;
+
+  /// No description provided for @reviewsSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier mon avis'**
+  String get reviewsSend;
+
+  /// No description provided for @reviewsThanks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci pour votre avis.'**
+  String get reviewsThanks;
 }
 
 class _AppLocalizationsDelegate
