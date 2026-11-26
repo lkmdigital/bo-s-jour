@@ -39,9 +39,18 @@ flutter gen-l10n         # après avoir modifié lib/l10n/*.arb (les fichiers g�
 - **Erreurs** : les messages du serveur adressés au voyageur sont repris, les pannes techniques ne montrent jamais de détail.
 - Identifiant d'application : `ci.bosejour.app`.
 
-## État
+## État (2026-11-26)
 
-- **Phase 0 (terminée)** : thème, réseau, connexion (e-mail + mot de passe), navigation à quatre onglets, accueil et recherche.
-- **Phase 1 (en cours)** : **fiche établissement** faite (photos, infos clés, équipements, chambres, garantie et annulation, avis, barre « Réserver »).
-  Le bouton « Réserver » ouvre pour l'instant la page de l'établissement sur le site, en attendant le parcours de réservation dans l'appli.
-  À venir : réservation, paiement, mes réservations, inscription, code e-mail et double authentification, assistant Bo, notifications.
+**Voyageur** : recherche avec filtres, fiche, réservation, paiement MaliaPay, mes réservations et annulation, inscription / code
+e-mail / double authentification, assistant Bo, profil, pièce d'identité, programme Membre et parrainage (QR, ambassadeur),
+paiements et avoirs, favoris, messages, avis, notifications (liste), aide, retrouver une réservation, suppression de compte.
+
+**Partenaire** (mêmes onglets, selon le rôle) : tableau de bord, demandes à accepter ou refuser, réservations, arrivée par code,
+calendrier (ouvrir, fermer, prix), établissements, avis et réponses, revenus et reversements, messages.
+La création et la modification détaillée d'un établissement, les documents et les collaborateurs restent sur le site.
+
+**Pas encore fait** : notifications push (compte OneSignal + clé Apple), liens profonds (identifiant d'équipe Apple et empreinte
+de signature Android), carte, signature Android et publication (comptes Apple et Google), essai sur Android et sur de vrais appareils.
+
+**Prérequis serveur** : `DELETE /api/me`, `GET /api/app/config`. La version minimale se règle avec le paramètre
+`mobile_min_version` (table `settings`) ; en dessous, l'appli demande une mise à jour.

@@ -1301,7 +1301,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get codeCopied => 'Code copié.';
 
   @override
-  String get copyLink => 'Copier le lien';
+  String get copyLink => 'Copier';
 
   @override
   String get linkCopied => 'Lien copié.';

@@ -693,7 +693,7 @@
   "voucherExpired": "Expired",
   "voucherUntil": "Until {date}",
   "codeCopied": "Code copied.",
-  "copyLink": "Copy link",
+  "copyLink": "Copy",
   "linkCopied": "Link copied.",
   "referralTitle": "Invite your friends",
   "referralText": "You earn {nSponsor} points and your friend earns {nGodchild}.",

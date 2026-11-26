@@ -1291,7 +1291,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get codeCopied => 'Code copied.';
 
   @override
-  String get copyLink => 'Copy link';
+  String get copyLink => 'Copy';
 
   @override
   String get linkCopied => 'Link copied.';

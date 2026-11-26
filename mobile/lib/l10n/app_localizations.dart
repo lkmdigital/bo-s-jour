@@ -2291,7 +2291,7 @@ abstract class AppLocalizations {
   /// No description provided for @copyLink.
   ///
   /// In fr, this message translates to:
-  /// **'Copier le lien'**
+  /// **'Copier'**
   String get copyLink;
 
   /// No description provided for @linkCopied.
