@@ -155,7 +155,8 @@ class ReviewController extends Controller
 
         return response()->json([
             'message' => 'Merci pour votre avis !',
-            'review' => $review->load('user'),
+            // Route publique (lien reçu après le séjour) : même règle que les listes, nom et photo seulement.
+            'review' => $review->load('user:id,name,avatar'),
         ], 201);
     }
 

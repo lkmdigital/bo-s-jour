@@ -13,8 +13,9 @@ abstract class PaymentRepository {
   /// Lance le paiement. Le serveur fixe le montant (intégral ou garantie) : l'appli n'envoie que le choix.
   Future<PaymentInitiation> initiate(int bookingId, {required String method, required PaymentPlan plan});
 
-  /// Repli : récupère la page de la passerelle quand l'initiation ne l'a pas renvoyée.
-  Future<String?> link(int paymentId, String method);
+  /// Repli : récupère la page de la passerelle quand l'initiation ne l'a pas renvoyée. Sans compte, le serveur exige
+  /// le jeton de la réservation [bookingId].
+  Future<String?> link(int paymentId, String method, {required int bookingId});
 
   /// État du paiement. Le serveur interroge lui-même la passerelle si sa notification n'est pas arrivée.
   Future<PaymentState> status(int paymentId);
@@ -61,8 +62,9 @@ class ApiPaymentRepository implements PaymentRepository {
   }
 
   @override
-  Future<String?> link(int paymentId, String method) => guardApi(() async {
-        final response = await _dio.post<Map<String, dynamic>>('/payments/$paymentId/process', data: {'payment_method': method});
+  Future<String?> link(int paymentId, String method, {required int bookingId}) => guardApi(() async {
+        final token = (await _guest?.call(bookingId))?.token;
+        final response = await _dio.post<Map<String, dynamic>>('/payments/$paymentId/process', data: {'payment_method': method, 'booking_token': ?token});
         final data = response.data ?? const <String, dynamic>{};
         final link = (data['link'] ?? data['payment_url'] ?? data['redirect_url']) as String?;
 

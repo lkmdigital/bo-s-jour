@@ -97,7 +97,7 @@ class _PaymentFlowScreenState extends ConsumerState<PaymentFlowScreen> with Widg
         return;
       }
       var link = init.link;
-      if (link == null && !init.awaitingPhone) link = await repo.link(init.paymentId, method.slug);
+      if (link == null && !init.awaitingPhone) link = await repo.link(init.paymentId, method.slug, bookingId: b.id);
       if (link == null && !init.awaitingPhone) throw StateError('no link');
       if (!mounted) return;
       setState(() {

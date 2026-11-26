@@ -56,6 +56,15 @@ void main() {
 
       expect(adapter.requests.single.path, '/bookings/5/payment/initiate');
     });
+
+    test('sans compte, le repli vers la passerelle prouve son droit avec le jeton', () async {
+      final adapter = FakeAdapter({'POST /payments/7/process': ok({'link': 'https://pay.example'})});
+      Future<GuestBooking?> access(int id) async => id == _saved.id ? _saved : null;
+
+      await ApiPaymentRepository(dio(adapter), l10n, guest: access).link(7, 'wave-ci', bookingId: 1871);
+
+      expect(adapter.requests.single.data, {'payment_method': 'wave-ci', 'booking_token': 'jeton-secret'});
+    });
   });
 
   group('Écrans d\'un visiteur', () {

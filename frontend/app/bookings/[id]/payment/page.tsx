@@ -227,6 +227,7 @@ export default function BookingPaymentPage() {
       if (!link && res.data.payment?.id) {
         const proc = await api.post(`/payments/${res.data.payment.id}/process`, {
           payment_method: selectedPaymentMethod,
+          booking_token: bookingRef, // exigé par le serveur pour un visiteur sans compte
         });
         link = proc.data.link || proc.data.payment_url || proc.data.redirect_url;
       }

@@ -76,7 +76,8 @@ void main() {
     test('repli : le lien est repris par /process quand l\'initiation ne l\'a pas renvoyé', () async {
       final adapter = FakeAdapter({'POST /payments/9/process': ok({'redirect_url': 'https://pay.example/r'})});
 
-      expect(await repo(adapter).link(9, 'wave-ci'), 'https://pay.example/r');
+      expect(await repo(adapter).link(9, 'wave-ci', bookingId: 1871), 'https://pay.example/r');
+      expect(adapter.requests.single.data, {'payment_method': 'wave-ci'}, reason: 'connecté : la session suffit');
     });
   });
 

@@ -431,7 +431,7 @@ class FakePaymentRepository implements PaymentRepository {
   }
 
   @override
-  Future<String?> link(int paymentId, String method) async {
+  Future<String?> link(int paymentId, String method, {required int bookingId}) async {
     linkRequests.add((paymentId, method));
 
     return 'https://pay.example/fallback';

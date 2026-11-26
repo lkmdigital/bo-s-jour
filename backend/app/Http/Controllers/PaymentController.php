@@ -85,7 +85,8 @@ class PaymentController extends Controller
                 ]);
                 return response()->json([
                     'message' => 'Cette réservation est déjà payée',
-                    'booking' => $booking
+                    // Sans le compte rattaché : le porteur d'un lien n'a pas à le connaître.
+                    'booking' => $booking->unsetRelation('user'),
                 ], 400);
             }
 
@@ -129,7 +130,7 @@ class PaymentController extends Controller
                 ]);
                 return response()->json([
                     'message' => 'Aucun paiement supplémentaire n\'est requis pour cette réservation',
-                    'booking' => $booking
+                    'booking' => $booking->unsetRelation('user'),
                 ], 400);
             }
 
@@ -668,20 +669,30 @@ class PaymentController extends Controller
      */
     public function process(Request $request, $paymentId)
     {
-        $payment = Payment::with('booking')->findOrFail($paymentId);
+        $request->validate(['booking_token' => 'nullable|string|max:255']);
         $user = $request->user();
 
-        // Vérifier que l'utilisateur est le propriétaire (si authentifié)
-        if ($user && $payment->user_id !== $user->id) {
-            return response()->json(['message' => 'Forbidden'], 403);
+        if ($user) {
+            $payment = Payment::with('booking')->findOrFail($paymentId);
+            if ($payment->user_id !== $user->id) {
+                return response()->json(['message' => 'Forbidden'], 403);
+            }
+        } else {
+            // Sans compte : le numéro d'un paiement se devine, la preuve est le jeton secret de sa réservation.
+            // findByRef refuse un identifiant numérique à un visiteur.
+            $proof = (string) $request->input('booking_token', '');
+            $booking = $proof === '' ? null : Booking::findByRef($proof);
+            $payment = $booking ? Payment::with('booking')->where('booking_id', $booking->id)->find($paymentId) : null;
+            if (!$payment) {
+                return response()->json(['message' => 'Paiement introuvable.'], 404);
+            }
         }
-        // Si l'utilisateur n'est pas authentifié, permettre l'accès (pour les réservations sans compte)
 
         // Vérifier que le paiement est en attente
         if (!$payment->isPending()) {
             return response()->json([
                 'message' => 'Ce paiement a déjà été traité',
-                'payment' => $payment
+                'payment' => $user ? $payment : $this->publicSummary($payment),
             ], 400);
         }
 
@@ -718,11 +729,17 @@ class PaymentController extends Controller
         }
 
         return response()->json([
-            'payment' => $payment->load('booking'),
+            'payment' => $user ? $payment->load('booking') : $this->publicSummary($payment),
             'payment_url' => $paymentLink,
             'link' => $paymentLink,
             'redirect_url' => $paymentLink
         ]);
+    }
+
+    /** Ce qu'un appelant non identifié peut savoir d'un paiement : rien qui désigne une personne. */
+    private function publicSummary(Payment $payment): array
+    {
+        return $payment->only(['id', 'status']);
     }
 
     /**
@@ -836,7 +853,7 @@ class PaymentController extends Controller
         if ($result) {
             return response()->json([
                 'message' => $result['already_completed'] ? 'Paiement déjà confirmé' : 'Paiement confirmé avec succès',
-                'payment' => $result['payment'],
+                'payment' => $this->publicSummary($result['payment']),
             ]);
         }
 
@@ -916,7 +933,7 @@ class PaymentController extends Controller
             ]);
             return response()->json([
                 'message' => 'Statut intermédiaire pris en compte, en attente de confirmation',
-                'payment' => $payment->load('booking'),
+                'payment' => $this->publicSummary($payment),
             ]);
         }
 
@@ -929,7 +946,7 @@ class PaymentController extends Controller
         if ($result = $this->confirmFromMaliaStatus($payment, $malia, 'webhook_verifie')) {
             return response()->json([
                 'message' => 'Paiement confirmé après vérification',
-                'payment' => $result['payment'],
+                'payment' => $this->publicSummary($result['payment']),
             ]);
         }
 
@@ -965,7 +982,7 @@ class PaymentController extends Controller
                 ]);
                 return response()->json([
                     'message' => 'Paiement déjà confirmé',
-                    'payment' => $payment->load('booking'),
+                    'payment' => $this->publicSummary($payment),
                 ]);
             }
 
@@ -994,7 +1011,7 @@ class PaymentController extends Controller
             // normale qu'on vient d'enregistrer.
             return response()->json([
                 'message' => 'Paiement échoué',
-                'payment' => $payment->load('booking')
+                'payment' => $this->publicSummary($payment)
             ]);
         });
     }
@@ -1081,7 +1098,7 @@ class PaymentController extends Controller
 
         return response()->json([
             'status' => $result ? 'completed' : 'pending',
-            'payment' => ($result['payment'] ?? $payment)->load('booking'),
+            'payment' => ($result['payment'] ?? $payment)->load('booking')->unsetRelation('user'),
         ]);
     }
 
@@ -1169,22 +1186,22 @@ class PaymentController extends Controller
             }
         }
 
-        // Accessible sans authentification (réservations invité) — jamais de documents/
-        // coordonnées bancaires dans payment.user quel que soit l'appelant.
-        $payment->user?->makeHidden(SensitiveUserFields::DOCUMENTS_AND_FINANCIAL);
-
         $user = $request->user();
 
-        // Si l'utilisateur est authentifié, vérifier les permissions
-        if ($user) {
-            if ($payment->user_id !== $user->id &&
-                $payment->booking->accommodation->host_id !== $user->hostScopeId() &&
-                !$user->isAdmin()) {
-                return response()->json(['message' => 'Forbidden'], 403);
-            }
+        // Visiteur sans compte : le numéro d'un paiement se devine (1, 2, 3…). Il n'obtient que l'état, seule
+        // donnée dont les pages d'attente du site et de l'appli ont besoin.
+        if (!$user) {
+            return response()->json($this->publicSummary($payment));
         }
-        // Si l'utilisateur n'est pas authentifié, permettre l'accès (pour les réservations sans compte)
-        // La sécurité est assurée par le fait que seul quelqu'un avec l'ID du paiement peut y accéder
+
+        if ($payment->user_id !== $user->id &&
+            $payment->booking->accommodation->host_id !== $user->hostScopeId() &&
+            !$user->isAdmin()) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+
+        // Jamais de documents/coordonnées bancaires dans payment.user quel que soit l'appelant.
+        $payment->user?->makeHidden(SensitiveUserFields::DOCUMENTS_AND_FINANCIAL);
 
         return response()->json($payment);
     }

@@ -151,12 +151,11 @@ Route::post('/bookings/{bookingId}/payment/initiate', [PaymentController::class,
 // PeyaPay, étape 2 : code reçu par SMS (public comme l'initiation ; plafonné pour interdire de deviner le code)
 Route::post('/bookings/{bookingId}/payment/peyapay/verify', [PaymentController::class, 'verifyPeyaPay'])->middleware('throttle:8,1,peyapay-verify');
 
-// Payment processing (public - permet le traitement du paiement sans authentification)
+// Payment processing (public : sans compte, le jeton de la réservation est exigé — voir PaymentController::process)
 Route::post('/payments/{paymentId}/process', [PaymentController::class, 'process'])->middleware('throttle:15,1,payment-process'); // idem : appelé en repli juste après /initiate, ne doit pas être le facteur limitant
 
-// Payment details (public - permet de consulter un paiement sans authentification)
-// Accessible sans authentification (réservations invité) avec un ID séquentiel énumérable —
-// le throttle limite l'énumération en masse en attendant un identifiant non séquentiel dédié.
+// Payment details (public) : le numéro se devine, un visiteur n'obtient donc que l'état du paiement ;
+// le détail est réservé au voyageur, au partenaire de l'établissement et aux administrateurs.
 Route::get('/payments/{paymentId}', [PaymentController::class, 'show'])->middleware('throttle:20,1,payment-show');
 
 // Auth routes avec rate limiting strict pour prévenir les attaques de force brute
