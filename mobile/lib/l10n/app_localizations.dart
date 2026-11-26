@@ -3037,6 +3037,126 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'En attente'**
   String get withdrawalPending;
+
+  /// No description provided for @exploreAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get exploreAll;
+
+  /// No description provided for @exploreSort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trier'**
+  String get exploreSort;
+
+  /// No description provided for @sortRecommended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recommandés'**
+  String get sortRecommended;
+
+  /// No description provided for @sortPriceUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix croissant'**
+  String get sortPriceUp;
+
+  /// No description provided for @sortPriceDown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix décroissant'**
+  String get sortPriceDown;
+
+  /// No description provided for @sortRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mieux notés'**
+  String get sortRating;
+
+  /// No description provided for @helpCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler l\'assistance'**
+  String get helpCall;
+
+  /// No description provided for @helpFaq.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions fréquentes'**
+  String get helpFaq;
+
+  /// No description provided for @helpWrite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez-nous'**
+  String get helpWrite;
+
+  /// No description provided for @helpName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre nom'**
+  String get helpName;
+
+  /// No description provided for @helpIncomplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez votre nom, un e-mail valide et un message d\'au moins 10 caractères.'**
+  String get helpIncomplete;
+
+  /// No description provided for @helpSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message envoyé. Nous vous répondrons rapidement.'**
+  String get helpSent;
+
+  /// No description provided for @findTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrouver ma réservation'**
+  String get findTitle;
+
+  /// No description provided for @findHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez le numéro de réservation et l\'adresse e-mail utilisée pour réserver.'**
+  String get findHelp;
+
+  /// No description provided for @findReference.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro de réservation'**
+  String get findReference;
+
+  /// No description provided for @findIncomplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez le numéro et un e-mail valide.'**
+  String get findIncomplete;
+
+  /// No description provided for @findSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir ma réservation'**
+  String get findSubmit;
+
+  /// No description provided for @updateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise à jour nécessaire'**
+  String get updateTitle;
+
+  /// No description provided for @updateText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette version n\'est plus prise en charge. Mettez l\'application à jour pour continuer.'**
+  String get updateText;
+
+  /// No description provided for @updateButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre à jour'**
+  String get updateButton;
 }
 
 class _AppLocalizationsDelegate

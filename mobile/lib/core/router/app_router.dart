@@ -21,6 +21,7 @@ import '../../features/payments/presentation/payment_flow_screen.dart';
 import '../../features/bookings/presentation/bookings_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../l10n/app_localizations.dart';
+import '../../features/support/support_screens.dart';
 import '../../features/partner/presentation/calendar_screen.dart';
 import '../../features/partner/presentation/partner_bookings_screens.dart';
 import '../../features/partner/presentation/partner_home_screen.dart';
@@ -65,6 +66,8 @@ final routerProvider = Provider<GoRouter>((ref) => GoRouter(
         GoRoute(path: '/bookings/:id/pay', builder: (_, state) => PaymentFlowScreen(bookingId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0)),
         GoRoute(path: '/bookings/:id/cancel', builder: (_, state) => CancelBookingScreen(id: int.tryParse(state.pathParameters['id'] ?? '') ?? 0)),
         GoRoute(path: '/bo', builder: (_, _) => const BoScreen()),
+        GoRoute(path: '/help', builder: (_, _) => const HelpScreen()),
+        GoRoute(path: '/find-booking', builder: (_, _) => const FindBookingScreen()),
         // Pages du compte : réservées à une session ouverte (un visiteur revient au formulaire de connexion).
         for (final (path, page) in <(String, Widget Function(GoRouterState))>[
           ('/me/profile', (_) => const ProfileEditScreen()),

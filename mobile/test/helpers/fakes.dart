@@ -10,6 +10,8 @@ import 'package:bosejour/features/notifications/notifications.dart';
 import 'package:bosejour/features/partner/data/partner_repository.dart';
 import 'package:bosejour/features/partner/domain/partner_models.dart';
 import 'package:bosejour/features/reviews/reviews.dart';
+import 'package:bosejour/features/support/support.dart';
+import 'package:bosejour/features/update/update_gate.dart';
 import 'package:bosejour/shared/media/image_pick.dart';
 import 'package:bosejour/core/network/providers.dart';
 import 'package:bosejour/core/storage/token_storage.dart';
@@ -168,6 +170,7 @@ class FakeAccommodationRepository implements AccommodationRepository {
   final Map<int, AccommodationDetail> details;
   Object? error;
   final List<String?> searches = [];
+  final List<(String?, String?)> filters = [];
 
   @override
   Future<List<City>> topCities() async {
@@ -177,8 +180,9 @@ class FakeAccommodationRepository implements AccommodationRepository {
   }
 
   @override
-  Future<List<Accommodation>> list({String? search, int perPage = 20}) async {
+  Future<List<Accommodation>> list({String? search, int perPage = 20, String? type, String? sort}) async {
     searches.add(search);
+    filters.add((type, sort));
     if (error != null) throw error!;
     final q = (search ?? '').toLowerCase();
 
@@ -260,6 +264,8 @@ Future<ProviderContainer> pumpApp(
   FakeMessageRepository? messages,
   FakeReviewRepository? reviews,
   FakePartnerRepository? partner,
+  FakeSupportRepository? support,
+  AppRemoteConfig remoteConfig = const AppRemoteConfig(),
   Size size = const Size(390, 844),
 }) async {
   await loadBrandFonts();
@@ -288,6 +294,8 @@ Future<ProviderContainer> pumpApp(
     tokenStorageProvider.overrideWithValue(MemoryTokenStorage()),
     localeProvider.overrideWithValue(const Locale('fr')),
     appVersionProvider.overrideWithValue('1.0.0+1'),
+    appRemoteConfigProvider.overrideWith((ref) async => remoteConfig),
+    supportRepositoryProvider.overrideWithValue(support ?? FakeSupportRepository()),
   ]);
   addTearDown(container.dispose);
 
@@ -659,5 +667,28 @@ class FakePartnerRepository implements PartnerRepository {
   Future<void> requestWithdrawal(double amount) async {
     _fail();
     withdrawals.add(amount);
+  }
+}
+
+class FakeSupportRepository implements SupportRepository {
+  FakeSupportRepository({this.phone, this.error});
+
+  final String? phone;
+  final Object? error;
+  final List<(String, String, String)> messages = [];
+  final List<(String, String)> lookups = [];
+
+  @override
+  Future<String?> supportPhone() async => phone;
+
+  @override
+  Future<void> contact({required String name, required String email, required String message}) async => messages.add((name, email, message));
+
+  @override
+  Future<String> findBooking(String reference, String email) async {
+    if (error != null) throw error!;
+    lookups.add((reference, email));
+
+    return 'jeton123';
   }
 }

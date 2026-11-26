@@ -24,7 +24,17 @@ class ProfileScreen extends ConsumerWidget {
     return SafeArea(
       child: auth.when(
         data: (user) => user == null
-            ? SingleChildScrollView(padding: const EdgeInsets.fromLTRB(24, 16, 24, 32), child: const LoginForm())
+            ? SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
+                child: Column(children: [
+                  const LoginForm(),
+                  const SizedBox(height: 12),
+                  Wrap(alignment: WrapAlignment.center, children: [
+                    TextButton(key: const Key('visitor-find'), onPressed: () => context.push('/find-booking'), child: Text(AppLocalizations.of(context).findTitle)),
+                    TextButton(key: const Key('visitor-help'), onPressed: () => context.push('/help'), child: Text(AppLocalizations.of(context).accountHelp)),
+                  ]),
+                ]),
+              )
             : _Account(user: user),
         loading: () => const Center(child: CircularProgressIndicator(color: Brand.red)),
         // L'état « erreur » n'existe pas ici (le chargement de session ne lève pas) ; repli sûr : formulaire de connexion.
@@ -116,7 +126,7 @@ class _Account extends ConsumerWidget {
         const SizedBox(height: 16),
         Card(
           child: Column(children: [
-            _Tile(icon: Icons.help_outline_rounded, label: l10n.accountHelp, onTap: () => open('/aide')),
+            _Tile(key: const Key('menu-help'), icon: Icons.help_outline_rounded, label: l10n.accountHelp, onTap: () => context.push('/help')),
             const Divider(),
             _Tile(icon: Icons.description_outlined, label: l10n.accountTerms, onTap: () => open('/conditions-generales')),
             const Divider(),

@@ -31,6 +31,8 @@ class ExploreScreen extends ConsumerStatefulWidget {
 class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   final _controller = TextEditingController();
   Timer? _debounce;
+  String? _type;
+  String _sort = 'recommended';
 
   @override
   void initState() {
@@ -58,7 +60,8 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     ref.listen(exploreQueryProvider, (_, next) {
       if (_controller.text.trim() != next) _controller.text = next;
     });
-    final results = ref.watch(searchResultsProvider(query));
+    final params = (query: query, type: _type, sort: _sort);
+    final results = ref.watch(searchResultsProvider(params));
 
     return SafeArea(
       child: Column(
@@ -85,6 +88,42 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                         }),
                 ),
               ),
+              const SizedBox(height: 10),
+              Row(children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(children: [
+                      for (final type in <String?>[null, 'hotel', 'apartment', 'guesthouse', 'lodge'])
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ChoiceChip(
+                            key: Key('type-${type ?? 'all'}'),
+                            label: Text(type == null ? l10n.exploreAll : accommodationTypeLabel(l10n, type)),
+                            selected: _type == type,
+                            showCheckmark: false,
+                            selectedColor: Brand.black,
+                            labelStyle: TextStyle(fontFamily: Brand.fontText, fontWeight: FontWeight.w700, fontSize: 12.5, color: _type == type ? Colors.white : Brand.black),
+                            onSelected: (_) => setState(() => _type = type),
+                          ),
+                        ),
+                    ]),
+                  ),
+                ),
+                PopupMenuButton<String>(
+                  key: const Key('sort'),
+                  tooltip: l10n.exploreSort,
+                  icon: const Icon(Icons.swap_vert_rounded),
+                  initialValue: _sort,
+                  onSelected: (v) => setState(() => _sort = v),
+                  itemBuilder: (_) => [
+                    PopupMenuItem(value: 'recommended', child: Text(l10n.sortRecommended)),
+                    PopupMenuItem(value: 'price_asc', child: Text(l10n.sortPriceUp)),
+                    PopupMenuItem(value: 'price_desc', child: Text(l10n.sortPriceDown)),
+                    PopupMenuItem(value: 'rating', child: Text(l10n.sortRating)),
+                  ],
+                ),
+              ]),
             ]),
           ),
           Expanded(
@@ -98,7 +137,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                       itemBuilder: (_, i) => AccommodationCard(accommodation: list[i], onTap: () => context.push('/accommodations/${list[i].id}')),
                     ),
               loading: () => ListView(padding: const EdgeInsets.fromLTRB(20, 4, 20, 24), children: List.generate(3, (_) => const Padding(padding: EdgeInsets.only(bottom: 16), child: Skeleton(height: 280, radius: 20)))),
-              error: (e, _) => ErrorView(message: errorText(e, l10n), onRetry: () => ref.invalidate(searchResultsProvider(query))),
+              error: (e, _) => ErrorView(message: errorText(e, l10n), onRetry: () => ref.invalidate(searchResultsProvider(params))),
             ),
           ),
         ],

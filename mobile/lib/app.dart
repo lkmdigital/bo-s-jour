@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/network/providers.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/update/update_gate.dart';
 import 'l10n/app_localizations.dart';
 
 class BoSejourApp extends ConsumerWidget {
@@ -18,5 +19,6 @@ class BoSejourApp extends ConsumerWidget {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: ref.watch(routerProvider),
+        builder: (context, child) => UpdateGate(child: child ?? const SizedBox.shrink()),
       );
 }

@@ -1706,4 +1706,67 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get withdrawalPending => 'En attente';
+
+  @override
+  String get exploreAll => 'Tout';
+
+  @override
+  String get exploreSort => 'Trier';
+
+  @override
+  String get sortRecommended => 'Recommandés';
+
+  @override
+  String get sortPriceUp => 'Prix croissant';
+
+  @override
+  String get sortPriceDown => 'Prix décroissant';
+
+  @override
+  String get sortRating => 'Mieux notés';
+
+  @override
+  String get helpCall => 'Appeler l\'assistance';
+
+  @override
+  String get helpFaq => 'Questions fréquentes';
+
+  @override
+  String get helpWrite => 'Écrivez-nous';
+
+  @override
+  String get helpName => 'Votre nom';
+
+  @override
+  String get helpIncomplete =>
+      'Indiquez votre nom, un e-mail valide et un message d\'au moins 10 caractères.';
+
+  @override
+  String get helpSent => 'Message envoyé. Nous vous répondrons rapidement.';
+
+  @override
+  String get findTitle => 'Retrouver ma réservation';
+
+  @override
+  String get findHelp =>
+      'Saisissez le numéro de réservation et l\'adresse e-mail utilisée pour réserver.';
+
+  @override
+  String get findReference => 'Numéro de réservation';
+
+  @override
+  String get findIncomplete => 'Indiquez le numéro et un e-mail valide.';
+
+  @override
+  String get findSubmit => 'Voir ma réservation';
+
+  @override
+  String get updateTitle => 'Mise à jour nécessaire';
+
+  @override
+  String get updateText =>
+      'Cette version n\'est plus prise en charge. Mettez l\'application à jour pour continuer.';
+
+  @override
+  String get updateButton => 'Mettre à jour';
 }

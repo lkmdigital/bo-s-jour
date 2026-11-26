@@ -1693,4 +1693,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get withdrawalPending => 'Pending';
+
+  @override
+  String get exploreAll => 'All';
+
+  @override
+  String get exploreSort => 'Sort';
+
+  @override
+  String get sortRecommended => 'Recommended';
+
+  @override
+  String get sortPriceUp => 'Price: low to high';
+
+  @override
+  String get sortPriceDown => 'Price: high to low';
+
+  @override
+  String get sortRating => 'Top rated';
+
+  @override
+  String get helpCall => 'Call support';
+
+  @override
+  String get helpFaq => 'Frequently asked questions';
+
+  @override
+  String get helpWrite => 'Write to us';
+
+  @override
+  String get helpName => 'Your name';
+
+  @override
+  String get helpIncomplete =>
+      'Enter your name, a valid e-mail and a message of at least 10 characters.';
+
+  @override
+  String get helpSent => 'Message sent. We will answer soon.';
+
+  @override
+  String get findTitle => 'Find my booking';
+
+  @override
+  String get findHelp =>
+      'Enter the booking number and the e-mail used to book.';
+
+  @override
+  String get findReference => 'Booking number';
+
+  @override
+  String get findIncomplete => 'Enter the number and a valid e-mail.';
+
+  @override
+  String get findSubmit => 'View my booking';
+
+  @override
+  String get updateTitle => 'Update required';
+
+  @override
+  String get updateText =>
+      'This version is no longer supported. Update the app to continue.';
+
+  @override
+  String get updateButton => 'Update';
 }

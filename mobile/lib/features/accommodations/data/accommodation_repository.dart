@@ -10,7 +10,7 @@ abstract class AccommodationRepository {
   Future<List<City>> topCities();
 
   /// Hébergements publiés, du plus recommandé au moins recommandé (la pagination arrive en phase 1).
-  Future<List<Accommodation>> list({String? search, int perPage = 20});
+  Future<List<Accommodation>> list({String? search, int perPage = 20, String? type, String? sort});
 
   /// Fiche complète : photos, équipements, chambres, avis, garantie. Un établissement non publié répond 404.
   Future<AccommodationDetail> detail(int id);
@@ -31,10 +31,12 @@ class ApiAccommodationRepository implements AccommodationRepository {
       }, _l10n);
 
   @override
-  Future<List<Accommodation>> list({String? search, int perPage = 20}) => guardApi(() async {
+  Future<List<Accommodation>> list({String? search, int perPage = 20, String? type, String? sort}) => guardApi(() async {
         final response = await _dio.get<Map<String, dynamic>>('/accommodations', queryParameters: {
           'per_page': perPage,
           if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
+          'type': ?type,
+          'sort': ?sort,
         });
         final data = response.data?['data'];
 
@@ -58,8 +60,10 @@ final topCitiesProvider = FutureProvider<List<City>>((ref) => ref.watch(accommod
 
 final featuredAccommodationsProvider = FutureProvider<List<Accommodation>>((ref) => ref.watch(accommodationRepositoryProvider).list(perPage: 8));
 
-/// Résultats pour un texte de recherche (une entrée par texte : revenir à une recherche déjà faite est instantané).
-final searchResultsProvider = FutureProvider.family<List<Accommodation>, String>((ref, query) => ref.watch(accommodationRepositoryProvider).list(search: query));
+typedef SearchParams = ({String query, String? type, String? sort});
+
+/// Résultats d'une recherche (une entrée par jeu de critères : revenir à une recherche déjà faite est instantané).
+final searchResultsProvider = FutureProvider.family<List<Accommodation>, SearchParams>((ref, p) => ref.watch(accommodationRepositoryProvider).list(search: p.query, type: p.type, sort: p.sort));
 
 /// Une fiche par établissement : revenir sur une fiche déjà vue est instantané.
 final accommodationDetailProvider = FutureProvider.family<AccommodationDetail, int>((ref, id) => ref.watch(accommodationRepositoryProvider).detail(id));
