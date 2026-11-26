@@ -117,6 +117,8 @@ Route::post('/whatsapp/webhook', [WhatsAppWebhookController::class, 'receive'])-
 
 // Paramètres publics (thème, maintenance, etc.)
 Route::get('/settings/public', [SettingsController::class, 'publicSettings']);
+// Application mobile : version minimale acceptée et liens des stores.
+Route::get('/app/config', [\App\Http\Controllers\AppConfigController::class, 'show'])->middleware('throttle:60,1,app-config');
 // Fréquentation du site (suivi interne sans cookie, voir VisitRecorder) : public, sans authentification.
 Route::post('/track', [\App\Http\Controllers\TrackController::class, 'store'])->middleware('throttle:90,1,track');
 
@@ -203,6 +205,7 @@ Route::get('/auth/{provider}/callback', [OAuthController::class, 'callback'])->w
 
         // Profil voyageur (mise à jour + mot de passe + pièces d'identité)
         Route::put('/me/profile', [UserProfileController::class, 'update']);
+        Route::delete('/me', [UserProfileController::class, 'destroyAccount'])->middleware('throttle:5,10,me-delete');
         Route::post('/me/avatar', [UserProfileController::class, 'uploadAvatar'])->middleware('throttle:10,1,me-avatar');
         Route::delete('/me/avatar', [UserProfileController::class, 'deleteAvatar']);
         Route::post('/me/password', [UserProfileController::class, 'changePassword'])->middleware('throttle:10,1,me-password');

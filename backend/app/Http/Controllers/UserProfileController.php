@@ -11,6 +11,42 @@ use Illuminate\Validation\ValidationException;
 class UserProfileController extends Controller
 {
     /**
+     * Suppression du compte par son titulaire (obligatoire pour l'App Store et Google Play).
+     * Les réservations et paiements sont conservés (obligations comptables) : le compte est ANONYMISÉ, toutes les données
+     * personnelles et pièces jointes sont effacées, les accès sont révoqués et la connexion devient impossible.
+     */
+    public function destroyAccount(Request $request, \App\Services\AccountDeletionService $deletion)
+    {
+        $request->validate([
+            'password'     => 'nullable|string',
+            'confirmation' => 'nullable|string',
+        ]);
+
+        $user = $request->user();
+
+        // Compte créé via Google/Microsoft : pas de mot de passe connu, on demande de taper le mot de confirmation.
+        $confirmed = $user->oauth_provider
+            ? in_array(mb_strtoupper(trim((string) $request->input('confirmation'))), ['SUPPRIMER', 'DELETE'], true)
+            : Hash::check((string) $request->input('password'), $user->password);
+
+        if (!$confirmed) {
+            throw ValidationException::withMessages([
+                $user->oauth_provider ? 'confirmation' : 'password' => [
+                    $user->oauth_provider ? 'Tapez SUPPRIMER pour confirmer.' : 'Le mot de passe est incorrect.',
+                ],
+            ]);
+        }
+
+        if ($reason = $deletion->blockingReason($user)) {
+            return response()->json(['message' => $reason], 422);
+        }
+
+        $deletion->delete($user, $request->ip());
+
+        return response()->json(['message' => 'Votre compte a été supprimé.']);
+    }
+
+    /**
      * Mise à jour du profil voyageur (infos de base + complétion Phase 5).
      * L'e-mail n'est PAS modifiable ici (changer l'e-mail nécessiterait une revérification).
      */
