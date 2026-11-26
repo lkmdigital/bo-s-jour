@@ -157,7 +157,8 @@ class RoomAvailabilityController extends Controller
             ->whereBetween('date', [$startDate, $endDate])
             ->orderBy('date')
             ->get()
-            ->keyBy('date');
+            // « date » est un objet Carbon (cast) : sans ce format, la clé contient l'heure et aucun jour fermé n'est retrouvé.
+            ->keyBy(fn (RoomAvailability $a) => $a->date->format('Y-m-d'));
 
         // Prix effectif par date : price_override > période tarifaire > tarif de base
         $nightlyPrices = \App\Services\RoomPricingService::getNightlyBasePrices(
