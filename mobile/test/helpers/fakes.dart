@@ -7,6 +7,8 @@ import 'package:bosejour/features/account/domain/account_models.dart';
 import 'package:bosejour/features/favorites/favorites.dart';
 import 'package:bosejour/features/messages/messages.dart';
 import 'package:bosejour/features/notifications/notifications.dart';
+import 'package:bosejour/features/partner/data/partner_repository.dart';
+import 'package:bosejour/features/partner/domain/partner_models.dart';
 import 'package:bosejour/features/reviews/reviews.dart';
 import 'package:bosejour/shared/media/image_pick.dart';
 import 'package:bosejour/core/network/providers.dart';
@@ -30,7 +32,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 /// Faux serveur : répond selon « MÉTHODE /chemin » sans aucun réseau.
@@ -258,7 +259,7 @@ Future<ProviderContainer> pumpApp(
   FakeFavoriteRepository? favorites,
   FakeMessageRepository? messages,
   FakeReviewRepository? reviews,
-  List<Override> extra = const [],
+  FakePartnerRepository? partner,
   Size size = const Size(390, 844),
 }) async {
   await loadBrandFonts();
@@ -278,7 +279,7 @@ Future<ProviderContainer> pumpApp(
     messageRepositoryProvider.overrideWithValue(messages ?? FakeMessageRepository()),
     reviewRepositoryProvider.overrideWithValue(reviews ?? FakeReviewRepository()),
     photoPickerProvider.overrideWithValue(({required bool camera}) async => const PickedPhoto(bytes: [1, 2, 3], name: 'piece.jpg')),
-    ...extra,
+    partnerRepositoryProvider.overrideWithValue(partner ?? FakePartnerRepository()),
     urlOpenerProvider.overrideWithValue((uri) async {
       openedUrls.add(uri);
 
@@ -578,4 +579,85 @@ class FakeReviewRepository implements ReviewRepository {
 
   @override
   Future<void> submit(int accommodationId, int rating, String comment) async => sent.add((accommodationId, rating, comment));
+}
+
+class FakePartnerRepository implements PartnerRepository {
+  FakePartnerRepository({this.items = const [], this.places = const [], this.roomList = const [], this.reviewList = const [], this.money = const Earnings(), this.error});
+
+  List<PartnerBooking> items;
+  final List<Establishment> places;
+  final List<PartnerRoom> roomList;
+  final List<HostReview> reviewList;
+  final Earnings money;
+  Object? error;
+  final List<int> approved = [];
+  final List<(int, String)> refused = [];
+  final List<String> checkIns = [];
+  final List<(int, int, DateTime, DateTime, bool, double?)> days = [];
+  final List<(int, String)> replies = [];
+  final List<double> withdrawals = [];
+  final Set<DateTime> closed = {};
+
+  void _fail() {
+    if (error != null) throw error!;
+  }
+
+  @override
+  Future<PartnerStats> stats() async => const PartnerStats(revenueMonth: 250000, bookingsMonth: 4, occupancy: 62, rating: 4.5);
+
+  @override
+  Future<List<PartnerBooking>> bookings() async => items;
+
+  @override
+  Future<void> approve(int bookingId) async {
+    _fail();
+    approved.add(bookingId);
+    items = items.where((b) => b.id != bookingId).toList();
+  }
+
+  @override
+  Future<void> refuse(int bookingId, String reason) async {
+    _fail();
+    refused.add((bookingId, reason));
+    items = items.where((b) => b.id != bookingId).toList();
+  }
+
+  @override
+  Future<String> checkIn(String code) async {
+    _fail();
+    checkIns.add(code);
+
+    return 'Hôtel Les Cocotiers';
+  }
+
+  @override
+  Future<List<Establishment>> establishments() async => places;
+
+  @override
+  Future<List<PartnerRoom>> rooms(int accommodationId) async => roomList;
+
+  @override
+  Future<List<CalendarDay>> calendar(int accommodationId, int roomId, DateTime from, DateTime to) async =>
+      [for (var d = from; !d.isAfter(to); d = DateTime(d.year, d.month, d.day + 1)) CalendarDay(date: d, status: closed.contains(d) ? 'blocked' : 'available', price: 20000)];
+
+  @override
+  Future<void> setDays(int accommodationId, int roomId, DateTime from, DateTime to, {required bool open, double? price}) async {
+    _fail();
+    days.add((accommodationId, roomId, from, to, open, price));
+  }
+
+  @override
+  Future<List<HostReview>> reviews() async => reviewList;
+
+  @override
+  Future<void> reply(int reviewId, String text) async => replies.add((reviewId, text));
+
+  @override
+  Future<Earnings> earnings() async => money;
+
+  @override
+  Future<void> requestWithdrawal(double amount) async {
+    _fail();
+    withdrawals.add(amount);
+  }
 }

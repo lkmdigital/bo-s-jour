@@ -1438,4 +1438,259 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewsThanks => 'Thanks for your review.';
+
+  @override
+  String get navDashboard => 'Dashboard';
+
+  @override
+  String get navCalendar => 'Calendar';
+
+  @override
+  String partnerHello(String firstName) {
+    return 'Hello $firstName';
+  }
+
+  @override
+  String partnerRequests(int nCount) {
+    return 'Requests to answer ($nCount)';
+  }
+
+  @override
+  String get partnerNoRequest => 'No pending request.';
+
+  @override
+  String get partnerArrivals => 'Today\'s arrivals';
+
+  @override
+  String get partnerThisMonth => 'This month';
+
+  @override
+  String get partnerRevenue => 'Revenue';
+
+  @override
+  String get partnerBookingsCount => 'Bookings';
+
+  @override
+  String get partnerOccupancy => 'Occupancy';
+
+  @override
+  String get partnerRating => 'Average rating';
+
+  @override
+  String get partnerToAnswer => 'To answer';
+
+  @override
+  String get partnerAwaitingPayment => 'Awaiting payment';
+
+  @override
+  String get partnerConfirmed => 'Confirmed';
+
+  @override
+  String get partnerArrived => 'Checked in';
+
+  @override
+  String get partnerCancelled => 'Cancelled';
+
+  @override
+  String get partnerDone => 'Completed';
+
+  @override
+  String get partnerGuest => 'Guest';
+
+  @override
+  String partnerNights(int nNights) {
+    return '$nNights night(s)';
+  }
+
+  @override
+  String partnerAnswerBefore(String date) {
+    return 'Answer before $date';
+  }
+
+  @override
+  String get partnerAccept => 'Accept';
+
+  @override
+  String get partnerRefuse => 'Decline';
+
+  @override
+  String get partnerApproveTitle => 'Is the room available?';
+
+  @override
+  String get partnerApproveText =>
+      'The guest will be asked to pay to confirm the booking.';
+
+  @override
+  String get partnerApproved => 'Accepted: the guest is asked to pay.';
+
+  @override
+  String get partnerRefuseTitle => 'Decline this request';
+
+  @override
+  String get partnerRefuseHint => 'Reason (optional), shown to the guest';
+
+  @override
+  String get partnerRefused => 'Request declined.';
+
+  @override
+  String get partnerTabRequests => 'Requests';
+
+  @override
+  String get partnerNoBooking => 'No booking here.';
+
+  @override
+  String get partnerBookingTitle => 'Booking';
+
+  @override
+  String get partnerNumber => 'Number';
+
+  @override
+  String get partnerPlace => 'Place';
+
+  @override
+  String get partnerGuests => 'Guests';
+
+  @override
+  String partnerPeopleRooms(int nGuests, int nRooms) {
+    return '$nGuests guest(s), $nRooms room(s)';
+  }
+
+  @override
+  String get partnerPayment => 'Payment';
+
+  @override
+  String get partnerPaidPartly => 'Guarantee paid';
+
+  @override
+  String get partnerCall => 'Call the guest';
+
+  @override
+  String get checkInTitle => 'Register an arrival';
+
+  @override
+  String get checkInHelp =>
+      'Enter the 8-character booking code shown by the guest.';
+
+  @override
+  String get checkInLength => 'The code has 8 characters.';
+
+  @override
+  String get checkInSubmit => 'Confirm arrival';
+
+  @override
+  String get checkInDone => 'Arrival registered';
+
+  @override
+  String get checkInFinish => 'Done';
+
+  @override
+  String get partnerNoPlace => 'No establishment yet.';
+
+  @override
+  String get partnerNoRoom => 'This place has no room yet.';
+
+  @override
+  String get calendarHelp =>
+      'Tap a day, or a first then a last day, to open, close or change the price.';
+
+  @override
+  String get calendarPrice => 'Price per night in FCFA (optional)';
+
+  @override
+  String get calendarClose => 'Close';
+
+  @override
+  String get calendarOpen => 'Open';
+
+  @override
+  String get calendarSaved => 'Calendar updated.';
+
+  @override
+  String get calendarPrevious => 'Previous month';
+
+  @override
+  String get calendarNext => 'Next month';
+
+  @override
+  String get partnerPlaces => 'My establishments';
+
+  @override
+  String get placePublished => 'Live';
+
+  @override
+  String get placeReview => 'Under review';
+
+  @override
+  String get placeRejected => 'Needs changes';
+
+  @override
+  String get placeDraft => 'Draft';
+
+  @override
+  String placeRooms(int nActive, int nTotal) {
+    return '$nActive of $nTotal room(s) active';
+  }
+
+  @override
+  String get placeEdit => 'Edit on the website';
+
+  @override
+  String get placeAdd => 'Add an establishment';
+
+  @override
+  String get placeSiteHint =>
+      'Creating and detailed editing (photos, rooms) happen on the website.';
+
+  @override
+  String get partnerReviews => 'Guest reviews';
+
+  @override
+  String get partnerNoReview => 'No review yet.';
+
+  @override
+  String get partnerReply => 'Reply';
+
+  @override
+  String get partnerReplyHint => 'Your reply, visible to everyone';
+
+  @override
+  String get earningsTitle => 'Earnings and payouts';
+
+  @override
+  String get earningsAvailable => 'Available for payout';
+
+  @override
+  String get earningsAmount => 'Amount to receive in FCFA';
+
+  @override
+  String get earningsAmountError =>
+      'Enter at least 1,000 FCFA, up to the available amount.';
+
+  @override
+  String get earningsRequest => 'Request payout';
+
+  @override
+  String earningsConfirm(String amount) {
+    return 'Request $amount?';
+  }
+
+  @override
+  String get earningsConfirmText =>
+      'The request goes to boséjour, which transfers to the account saved in your profile.';
+
+  @override
+  String get earningsRequested => 'Request sent.';
+
+  @override
+  String get earningsNothing =>
+      'Payouts start at 1,000 FCFA. Amounts become available when guests check in.';
+
+  @override
+  String get withdrawalPaid => 'Approved';
+
+  @override
+  String get withdrawalRejected => 'Rejected';
+
+  @override
+  String get withdrawalPending => 'Pending';
 }

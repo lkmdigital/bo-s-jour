@@ -21,6 +21,10 @@ import '../../features/payments/presentation/payment_flow_screen.dart';
 import '../../features/bookings/presentation/bookings_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../l10n/app_localizations.dart';
+import '../../features/partner/presentation/calendar_screen.dart';
+import '../../features/partner/presentation/partner_bookings_screens.dart';
+import '../../features/partner/presentation/partner_home_screen.dart';
+import '../../features/partner/presentation/partner_pages.dart';
 import '../../features/account/presentation/identity_screen.dart';
 import '../../features/account/presentation/loyalty_screen.dart';
 import '../../features/account/presentation/profile_edit_screen.dart';
@@ -52,7 +56,12 @@ final routerProvider = Provider<GoRouter>((ref) => GoRouter(
             initialRoom: int.tryParse(q['room'] ?? ''),
           );
         }),
-        GoRoute(path: '/bookings/:id', builder: (_, state) => BookingDetailScreen(id: int.tryParse(state.pathParameters['id'] ?? '') ?? 0)),
+        GoRoute(path: '/bookings/:id', builder: (_, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+
+          // Le même lien (notification, message) ouvre la vue adaptée au compte connecté.
+          return _ByRole(traveler: BookingDetailScreen(id: id), partner: PartnerBookingScreen(id: id));
+        }),
         GoRoute(path: '/bookings/:id/pay', builder: (_, state) => PaymentFlowScreen(bookingId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0)),
         GoRoute(path: '/bookings/:id/cancel', builder: (_, state) => CancelBookingScreen(id: int.tryParse(state.pathParameters['id'] ?? '') ?? 0)),
         GoRoute(path: '/bo', builder: (_, _) => const BoScreen()),
@@ -70,6 +79,11 @@ final routerProvider = Provider<GoRouter>((ref) => GoRouter(
           ('/messages', (_) => const InboxScreen()),
           ('/messages/booking/:id', (s) => ThreadScreen(bookingId: int.tryParse(s.pathParameters['id'] ?? '') ?? 0)),
           ('/messages/thread/:id', (s) => ThreadScreen(rootId: int.tryParse(s.pathParameters['id'] ?? '') ?? 0)),
+          ('/partner/check-in', (_) => const CheckInScreen()),
+          ('/partner/bookings/:id', (s) => PartnerBookingScreen(id: int.tryParse(s.pathParameters['id'] ?? '') ?? 0)),
+          ('/partner/places', (_) => const EstablishmentsScreen()),
+          ('/partner/reviews', (_) => const HostReviewsScreen()),
+          ('/partner/earnings', (_) => const EarningsScreen()),
         ])
           GoRoute(path: path, redirect: (_, _) => ref.read(authControllerProvider).value == null ? '/account' : null, builder: (_, state) => page(state)),
         GoRoute(path: '/auth/register', builder: (_, state) => RegisterScreen(referral: state.uri.queryParameters['ref'], next: state.uri.queryParameters['next'])),
@@ -82,36 +96,48 @@ final routerProvider = Provider<GoRouter>((ref) => GoRouter(
         StatefulShellRoute.indexedStack(
           builder: (context, state, shell) => AppShell(shell: shell),
           branches: [
-            StatefulShellBranch(routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())]),
-            StatefulShellBranch(routes: [GoRoute(path: '/explore', builder: (_, _) => const ExploreScreen())]),
-            StatefulShellBranch(routes: [GoRoute(path: '/bookings', builder: (_, _) => const BookingsScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: '/', builder: (_, _) => const _ByRole(traveler: HomeScreen(), partner: PartnerHomeScreen()))]),
+            StatefulShellBranch(routes: [GoRoute(path: '/explore', builder: (_, _) => const _ByRole(traveler: ExploreScreen(), partner: CalendarScreen()))]),
+            StatefulShellBranch(routes: [GoRoute(path: '/bookings', builder: (_, _) => const _ByRole(traveler: BookingsScreen(), partner: PartnerBookingsScreen()))]),
             StatefulShellBranch(routes: [GoRoute(path: '/account', builder: (_, _) => const ProfileScreen())]),
           ],
         ),
       ],
     ));
 
-class AppShell extends StatelessWidget {
+/// Un compte partenaire voit son espace à la place des écrans du voyageur, aux mêmes adresses.
+class _ByRole extends ConsumerWidget {
+  const _ByRole({required this.traveler, required this.partner});
+
+  final Widget traveler;
+  final Widget partner;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => ref.watch(authControllerProvider).value?.isHost == true ? partner : traveler;
+}
+
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final host = ref.watch(authControllerProvider).value?.isHost == true;
 
     return Scaffold(
       body: Stack(children: [
         Positioned.fill(child: shell),
-        // Bo : présent sur tous les onglets, au-dessus de la barre de navigation.
-        const Positioned(right: 16, bottom: 16, child: BoLauncher()),
+        // Bo : assistant du voyageur, présent sur tous ses onglets, au-dessus de la barre de navigation.
+        if (!host) const Positioned(right: 16, bottom: 16, child: BoLauncher()),
       ]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
         destinations: [
-          NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: const Icon(Icons.home_rounded), label: l10n.navHome),
-          NavigationDestination(icon: const Icon(Icons.search_rounded), selectedIcon: const Icon(Icons.search_rounded), label: l10n.navExplore),
+          NavigationDestination(icon: Icon(host ? Icons.dashboard_outlined : Icons.home_outlined), selectedIcon: Icon(host ? Icons.dashboard_rounded : Icons.home_rounded), label: host ? l10n.navDashboard : l10n.navHome),
+          NavigationDestination(icon: Icon(host ? Icons.edit_calendar_outlined : Icons.search_rounded), selectedIcon: Icon(host ? Icons.edit_calendar_rounded : Icons.search_rounded), label: host ? l10n.navCalendar : l10n.navExplore),
           NavigationDestination(icon: const Icon(Icons.calendar_month_outlined), selectedIcon: const Icon(Icons.calendar_month_rounded), label: l10n.navBookings),
           NavigationDestination(icon: const Icon(Icons.person_outline_rounded), selectedIcon: const Icon(Icons.person_rounded), label: l10n.navAccount),
         ],

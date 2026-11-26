@@ -96,4 +96,7 @@ class Pill extends StatelessWidget {
       );
 }
 
-void showMessage(BuildContext context, String message) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+/// Le dernier message remplace le précédent : jamais de file d'attente de bandeaux périmés.
+void showMessage(BuildContext context, String message) => ScaffoldMessenger.of(context)
+  ..removeCurrentSnackBar()
+  ..showSnackBar(SnackBar(content: Text(message)));

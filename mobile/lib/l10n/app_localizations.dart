@@ -2569,6 +2569,474 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Merci pour votre avis.'**
   String get reviewsThanks;
+
+  /// No description provided for @navDashboard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tableau'**
+  String get navDashboard;
+
+  /// No description provided for @navCalendar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calendrier'**
+  String get navCalendar;
+
+  /// No description provided for @partnerHello.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour {firstName}'**
+  String partnerHello(String firstName);
+
+  /// No description provided for @partnerRequests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandes à traiter ({nCount})'**
+  String partnerRequests(int nCount);
+
+  /// No description provided for @partnerNoRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune demande en attente.'**
+  String get partnerNoRequest;
+
+  /// No description provided for @partnerArrivals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivées du jour'**
+  String get partnerArrivals;
+
+  /// No description provided for @partnerThisMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce mois-ci'**
+  String get partnerThisMonth;
+
+  /// No description provided for @partnerRevenue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus'**
+  String get partnerRevenue;
+
+  /// No description provided for @partnerBookingsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservations'**
+  String get partnerBookingsCount;
+
+  /// No description provided for @partnerOccupancy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux d\'occupation'**
+  String get partnerOccupancy;
+
+  /// No description provided for @partnerRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note moyenne'**
+  String get partnerRating;
+
+  /// No description provided for @partnerToAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'À confirmer'**
+  String get partnerToAnswer;
+
+  /// No description provided for @partnerAwaitingPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement attendu'**
+  String get partnerAwaitingPayment;
+
+  /// No description provided for @partnerConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmée'**
+  String get partnerConfirmed;
+
+  /// No description provided for @partnerArrived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivé'**
+  String get partnerArrived;
+
+  /// No description provided for @partnerCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulée'**
+  String get partnerCancelled;
+
+  /// No description provided for @partnerDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminée'**
+  String get partnerDone;
+
+  /// No description provided for @partnerGuest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Client'**
+  String get partnerGuest;
+
+  /// No description provided for @partnerNights.
+  ///
+  /// In fr, this message translates to:
+  /// **'{nNights} nuit(s)'**
+  String partnerNights(int nNights);
+
+  /// No description provided for @partnerAnswerBefore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondez avant le {date}'**
+  String partnerAnswerBefore(String date);
+
+  /// No description provided for @partnerAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get partnerAccept;
+
+  /// No description provided for @partnerRefuse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get partnerRefuse;
+
+  /// No description provided for @partnerApproveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'La chambre est disponible ?'**
+  String get partnerApproveTitle;
+
+  /// No description provided for @partnerApproveText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le client sera invité à payer pour confirmer sa réservation.'**
+  String get partnerApproveText;
+
+  /// No description provided for @partnerApproved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande acceptée : le client est invité à payer.'**
+  String get partnerApproved;
+
+  /// No description provided for @partnerRefuseTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser cette demande'**
+  String get partnerRefuseTitle;
+
+  /// No description provided for @partnerRefuseHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (facultatif), visible par le client'**
+  String get partnerRefuseHint;
+
+  /// No description provided for @partnerRefused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande refusée.'**
+  String get partnerRefused;
+
+  /// No description provided for @partnerTabRequests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandes'**
+  String get partnerTabRequests;
+
+  /// No description provided for @partnerNoBooking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réservation ici.'**
+  String get partnerNoBooking;
+
+  /// No description provided for @partnerBookingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation'**
+  String get partnerBookingTitle;
+
+  /// No description provided for @partnerNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro'**
+  String get partnerNumber;
+
+  /// No description provided for @partnerPlace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hébergement'**
+  String get partnerPlace;
+
+  /// No description provided for @partnerGuests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voyageurs'**
+  String get partnerGuests;
+
+  /// No description provided for @partnerPeopleRooms.
+  ///
+  /// In fr, this message translates to:
+  /// **'{nGuests} personne(s), {nRooms} chambre(s)'**
+  String partnerPeopleRooms(int nGuests, int nRooms);
+
+  /// No description provided for @partnerPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement'**
+  String get partnerPayment;
+
+  /// No description provided for @partnerPaidPartly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garantie payée'**
+  String get partnerPaidPartly;
+
+  /// No description provided for @partnerCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler le client'**
+  String get partnerCall;
+
+  /// No description provided for @checkInTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer une arrivée'**
+  String get checkInTitle;
+
+  /// No description provided for @checkInHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez le code de réservation à 8 caractères que le client vous présente.'**
+  String get checkInHelp;
+
+  /// No description provided for @checkInLength.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code compte 8 caractères.'**
+  String get checkInLength;
+
+  /// No description provided for @checkInSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider l\'arrivée'**
+  String get checkInSubmit;
+
+  /// No description provided for @checkInDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée enregistrée'**
+  String get checkInDone;
+
+  /// No description provided for @checkInFinish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminer'**
+  String get checkInFinish;
+
+  /// No description provided for @partnerNoPlace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun établissement pour le moment.'**
+  String get partnerNoPlace;
+
+  /// No description provided for @partnerNoRoom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet établissement n\'a pas encore de chambre.'**
+  String get partnerNoRoom;
+
+  /// No description provided for @calendarHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez un jour, ou un premier puis un dernier jour, pour ouvrir, fermer ou changer le prix.'**
+  String get calendarHelp;
+
+  /// No description provided for @calendarPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix par nuit en FCFA (facultatif)'**
+  String get calendarPrice;
+
+  /// No description provided for @calendarClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get calendarClose;
+
+  /// No description provided for @calendarOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir'**
+  String get calendarOpen;
+
+  /// No description provided for @calendarSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calendrier mis à jour.'**
+  String get calendarSaved;
+
+  /// No description provided for @calendarPrevious.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois précédent'**
+  String get calendarPrevious;
+
+  /// No description provided for @calendarNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois suivant'**
+  String get calendarNext;
+
+  /// No description provided for @partnerPlaces.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes établissements'**
+  String get partnerPlaces;
+
+  /// No description provided for @placePublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'En ligne'**
+  String get placePublished;
+
+  /// No description provided for @placeReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'En vérification'**
+  String get placeReview;
+
+  /// No description provided for @placeRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'À corriger'**
+  String get placeRejected;
+
+  /// No description provided for @placeDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get placeDraft;
+
+  /// No description provided for @placeRooms.
+  ///
+  /// In fr, this message translates to:
+  /// **'{nActive} chambre(s) active(s) sur {nTotal}'**
+  String placeRooms(int nActive, int nTotal);
+
+  /// No description provided for @placeEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier sur le site'**
+  String get placeEdit;
+
+  /// No description provided for @placeAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un établissement'**
+  String get placeAdd;
+
+  /// No description provided for @placeSiteHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'La création et la modification détaillée (photos, chambres) se font sur le site.'**
+  String get placeSiteHint;
+
+  /// No description provided for @partnerReviews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avis reçus'**
+  String get partnerReviews;
+
+  /// No description provided for @partnerNoReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun avis pour le moment.'**
+  String get partnerNoReview;
+
+  /// No description provided for @partnerReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondre'**
+  String get partnerReply;
+
+  /// No description provided for @partnerReplyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre réponse, visible par tous'**
+  String get partnerReplyHint;
+
+  /// No description provided for @earningsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus et reversements'**
+  String get earningsTitle;
+
+  /// No description provided for @earningsAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible pour reversement'**
+  String get earningsAvailable;
+
+  /// No description provided for @earningsAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant à recevoir en FCFA'**
+  String get earningsAmount;
+
+  /// No description provided for @earningsAmountError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant à saisir : au moins 1 000 FCFA, sans dépasser le disponible.'**
+  String get earningsAmountError;
+
+  /// No description provided for @earningsRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander le reversement'**
+  String get earningsRequest;
+
+  /// No description provided for @earningsConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander {amount} ?'**
+  String earningsConfirm(String amount);
+
+  /// No description provided for @earningsConfirmText.
+  ///
+  /// In fr, this message translates to:
+  /// **'La demande est transmise à boséjour, qui effectue le virement sur le compte enregistré dans votre profil.'**
+  String get earningsConfirmText;
+
+  /// No description provided for @earningsRequested.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande envoyée.'**
+  String get earningsRequested;
+
+  /// No description provided for @earningsNothing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le reversement est possible à partir de 1 000 FCFA disponibles. Les montants le deviennent à l\'arrivée des clients.'**
+  String get earningsNothing;
+
+  /// No description provided for @withdrawalPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validé'**
+  String get withdrawalPaid;
+
+  /// No description provided for @withdrawalRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusé'**
+  String get withdrawalRejected;
+
+  /// No description provided for @withdrawalPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get withdrawalPending;
 }
 
 class _AppLocalizationsDelegate

@@ -1450,4 +1450,260 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reviewsThanks => 'Merci pour votre avis.';
+
+  @override
+  String get navDashboard => 'Tableau';
+
+  @override
+  String get navCalendar => 'Calendrier';
+
+  @override
+  String partnerHello(String firstName) {
+    return 'Bonjour $firstName';
+  }
+
+  @override
+  String partnerRequests(int nCount) {
+    return 'Demandes à traiter ($nCount)';
+  }
+
+  @override
+  String get partnerNoRequest => 'Aucune demande en attente.';
+
+  @override
+  String get partnerArrivals => 'Arrivées du jour';
+
+  @override
+  String get partnerThisMonth => 'Ce mois-ci';
+
+  @override
+  String get partnerRevenue => 'Revenus';
+
+  @override
+  String get partnerBookingsCount => 'Réservations';
+
+  @override
+  String get partnerOccupancy => 'Taux d\'occupation';
+
+  @override
+  String get partnerRating => 'Note moyenne';
+
+  @override
+  String get partnerToAnswer => 'À confirmer';
+
+  @override
+  String get partnerAwaitingPayment => 'Paiement attendu';
+
+  @override
+  String get partnerConfirmed => 'Confirmée';
+
+  @override
+  String get partnerArrived => 'Arrivé';
+
+  @override
+  String get partnerCancelled => 'Annulée';
+
+  @override
+  String get partnerDone => 'Terminée';
+
+  @override
+  String get partnerGuest => 'Client';
+
+  @override
+  String partnerNights(int nNights) {
+    return '$nNights nuit(s)';
+  }
+
+  @override
+  String partnerAnswerBefore(String date) {
+    return 'Répondez avant le $date';
+  }
+
+  @override
+  String get partnerAccept => 'Accepter';
+
+  @override
+  String get partnerRefuse => 'Refuser';
+
+  @override
+  String get partnerApproveTitle => 'La chambre est disponible ?';
+
+  @override
+  String get partnerApproveText =>
+      'Le client sera invité à payer pour confirmer sa réservation.';
+
+  @override
+  String get partnerApproved =>
+      'Demande acceptée : le client est invité à payer.';
+
+  @override
+  String get partnerRefuseTitle => 'Refuser cette demande';
+
+  @override
+  String get partnerRefuseHint => 'Motif (facultatif), visible par le client';
+
+  @override
+  String get partnerRefused => 'Demande refusée.';
+
+  @override
+  String get partnerTabRequests => 'Demandes';
+
+  @override
+  String get partnerNoBooking => 'Aucune réservation ici.';
+
+  @override
+  String get partnerBookingTitle => 'Réservation';
+
+  @override
+  String get partnerNumber => 'Numéro';
+
+  @override
+  String get partnerPlace => 'Hébergement';
+
+  @override
+  String get partnerGuests => 'Voyageurs';
+
+  @override
+  String partnerPeopleRooms(int nGuests, int nRooms) {
+    return '$nGuests personne(s), $nRooms chambre(s)';
+  }
+
+  @override
+  String get partnerPayment => 'Paiement';
+
+  @override
+  String get partnerPaidPartly => 'Garantie payée';
+
+  @override
+  String get partnerCall => 'Appeler le client';
+
+  @override
+  String get checkInTitle => 'Enregistrer une arrivée';
+
+  @override
+  String get checkInHelp =>
+      'Saisissez le code de réservation à 8 caractères que le client vous présente.';
+
+  @override
+  String get checkInLength => 'Le code compte 8 caractères.';
+
+  @override
+  String get checkInSubmit => 'Valider l\'arrivée';
+
+  @override
+  String get checkInDone => 'Arrivée enregistrée';
+
+  @override
+  String get checkInFinish => 'Terminer';
+
+  @override
+  String get partnerNoPlace => 'Aucun établissement pour le moment.';
+
+  @override
+  String get partnerNoRoom => 'Cet établissement n\'a pas encore de chambre.';
+
+  @override
+  String get calendarHelp =>
+      'Touchez un jour, ou un premier puis un dernier jour, pour ouvrir, fermer ou changer le prix.';
+
+  @override
+  String get calendarPrice => 'Prix par nuit en FCFA (facultatif)';
+
+  @override
+  String get calendarClose => 'Fermer';
+
+  @override
+  String get calendarOpen => 'Ouvrir';
+
+  @override
+  String get calendarSaved => 'Calendrier mis à jour.';
+
+  @override
+  String get calendarPrevious => 'Mois précédent';
+
+  @override
+  String get calendarNext => 'Mois suivant';
+
+  @override
+  String get partnerPlaces => 'Mes établissements';
+
+  @override
+  String get placePublished => 'En ligne';
+
+  @override
+  String get placeReview => 'En vérification';
+
+  @override
+  String get placeRejected => 'À corriger';
+
+  @override
+  String get placeDraft => 'Brouillon';
+
+  @override
+  String placeRooms(int nActive, int nTotal) {
+    return '$nActive chambre(s) active(s) sur $nTotal';
+  }
+
+  @override
+  String get placeEdit => 'Modifier sur le site';
+
+  @override
+  String get placeAdd => 'Ajouter un établissement';
+
+  @override
+  String get placeSiteHint =>
+      'La création et la modification détaillée (photos, chambres) se font sur le site.';
+
+  @override
+  String get partnerReviews => 'Avis reçus';
+
+  @override
+  String get partnerNoReview => 'Aucun avis pour le moment.';
+
+  @override
+  String get partnerReply => 'Répondre';
+
+  @override
+  String get partnerReplyHint => 'Votre réponse, visible par tous';
+
+  @override
+  String get earningsTitle => 'Revenus et reversements';
+
+  @override
+  String get earningsAvailable => 'Disponible pour reversement';
+
+  @override
+  String get earningsAmount => 'Montant à recevoir en FCFA';
+
+  @override
+  String get earningsAmountError =>
+      'Montant à saisir : au moins 1 000 FCFA, sans dépasser le disponible.';
+
+  @override
+  String get earningsRequest => 'Demander le reversement';
+
+  @override
+  String earningsConfirm(String amount) {
+    return 'Demander $amount ?';
+  }
+
+  @override
+  String get earningsConfirmText =>
+      'La demande est transmise à boséjour, qui effectue le virement sur le compte enregistré dans votre profil.';
+
+  @override
+  String get earningsRequested => 'Demande envoyée.';
+
+  @override
+  String get earningsNothing =>
+      'Le reversement est possible à partir de 1 000 FCFA disponibles. Les montants le deviennent à l\'arrivée des clients.';
+
+  @override
+  String get withdrawalPaid => 'Validé';
+
+  @override
+  String get withdrawalRejected => 'Refusé';
+
+  @override
+  String get withdrawalPending => 'En attente';
 }

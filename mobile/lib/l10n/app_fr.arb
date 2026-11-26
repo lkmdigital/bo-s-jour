@@ -811,5 +811,138 @@
   "reviewsIncomplete": "Donnez une note et écrivez un commentaire.",
   "reviewsHint": "Racontez votre séjour",
   "reviewsSend": "Publier mon avis",
-  "reviewsThanks": "Merci pour votre avis."
+  "reviewsThanks": "Merci pour votre avis.",
+  "navDashboard": "Tableau",
+  "navCalendar": "Calendrier",
+  "partnerHello": "Bonjour {firstName}",
+  "@partnerHello": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "partnerRequests": "Demandes à traiter ({nCount})",
+  "@partnerRequests": {
+    "placeholders": {
+      "nCount": {
+        "type": "int"
+      }
+    }
+  },
+  "partnerNoRequest": "Aucune demande en attente.",
+  "partnerArrivals": "Arrivées du jour",
+  "partnerThisMonth": "Ce mois-ci",
+  "partnerRevenue": "Revenus",
+  "partnerBookingsCount": "Réservations",
+  "partnerOccupancy": "Taux d'occupation",
+  "partnerRating": "Note moyenne",
+  "partnerToAnswer": "À confirmer",
+  "partnerAwaitingPayment": "Paiement attendu",
+  "partnerConfirmed": "Confirmée",
+  "partnerArrived": "Arrivé",
+  "partnerCancelled": "Annulée",
+  "partnerDone": "Terminée",
+  "partnerGuest": "Client",
+  "partnerNights": "{nNights} nuit(s)",
+  "@partnerNights": {
+    "placeholders": {
+      "nNights": {
+        "type": "int"
+      }
+    }
+  },
+  "partnerAnswerBefore": "Répondez avant le {date}",
+  "@partnerAnswerBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "partnerAccept": "Accepter",
+  "partnerRefuse": "Refuser",
+  "partnerApproveTitle": "La chambre est disponible ?",
+  "partnerApproveText": "Le client sera invité à payer pour confirmer sa réservation.",
+  "partnerApproved": "Demande acceptée : le client est invité à payer.",
+  "partnerRefuseTitle": "Refuser cette demande",
+  "partnerRefuseHint": "Motif (facultatif), visible par le client",
+  "partnerRefused": "Demande refusée.",
+  "partnerTabRequests": "Demandes",
+  "partnerNoBooking": "Aucune réservation ici.",
+  "partnerBookingTitle": "Réservation",
+  "partnerNumber": "Numéro",
+  "partnerPlace": "Hébergement",
+  "partnerGuests": "Voyageurs",
+  "partnerPeopleRooms": "{nGuests} personne(s), {nRooms} chambre(s)",
+  "@partnerPeopleRooms": {
+    "placeholders": {
+      "nGuests": {
+        "type": "int"
+      },
+      "nRooms": {
+        "type": "int"
+      }
+    }
+  },
+  "partnerPayment": "Paiement",
+  "partnerPaidPartly": "Garantie payée",
+  "partnerCall": "Appeler le client",
+  "checkInTitle": "Enregistrer une arrivée",
+  "checkInHelp": "Saisissez le code de réservation à 8 caractères que le client vous présente.",
+  "checkInLength": "Le code compte 8 caractères.",
+  "checkInSubmit": "Valider l'arrivée",
+  "checkInDone": "Arrivée enregistrée",
+  "checkInFinish": "Terminer",
+  "partnerNoPlace": "Aucun établissement pour le moment.",
+  "partnerNoRoom": "Cet établissement n'a pas encore de chambre.",
+  "calendarHelp": "Touchez un jour, ou un premier puis un dernier jour, pour ouvrir, fermer ou changer le prix.",
+  "calendarPrice": "Prix par nuit en FCFA (facultatif)",
+  "calendarClose": "Fermer",
+  "calendarOpen": "Ouvrir",
+  "calendarSaved": "Calendrier mis à jour.",
+  "calendarPrevious": "Mois précédent",
+  "calendarNext": "Mois suivant",
+  "partnerPlaces": "Mes établissements",
+  "placePublished": "En ligne",
+  "placeReview": "En vérification",
+  "placeRejected": "À corriger",
+  "placeDraft": "Brouillon",
+  "placeRooms": "{nActive} chambre(s) active(s) sur {nTotal}",
+  "@placeRooms": {
+    "placeholders": {
+      "nActive": {
+        "type": "int"
+      },
+      "nTotal": {
+        "type": "int"
+      }
+    }
+  },
+  "placeEdit": "Modifier sur le site",
+  "placeAdd": "Ajouter un établissement",
+  "placeSiteHint": "La création et la modification détaillée (photos, chambres) se font sur le site.",
+  "partnerReviews": "Avis reçus",
+  "partnerNoReview": "Aucun avis pour le moment.",
+  "partnerReply": "Répondre",
+  "partnerReplyHint": "Votre réponse, visible par tous",
+  "earningsTitle": "Revenus et reversements",
+  "earningsAvailable": "Disponible pour reversement",
+  "earningsAmount": "Montant à recevoir en FCFA",
+  "earningsAmountError": "Montant à saisir : au moins 1 000 FCFA, sans dépasser le disponible.",
+  "earningsRequest": "Demander le reversement",
+  "earningsConfirm": "Demander {amount} ?",
+  "@earningsConfirm": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earningsConfirmText": "La demande est transmise à boséjour, qui effectue le virement sur le compte enregistré dans votre profil.",
+  "earningsRequested": "Demande envoyée.",
+  "earningsNothing": "Le reversement est possible à partir de 1 000 FCFA disponibles. Les montants le deviennent à l'arrivée des clients.",
+  "withdrawalPaid": "Validé",
+  "withdrawalRejected": "Refusé",
+  "withdrawalPending": "En attente"
 }
