@@ -18,6 +18,7 @@ use App\Services\RoomPricingService;
 use App\Services\CancellationPolicyService;
 use App\Models\RoomAvailability;
 use App\Models\CorporateCollaborator;
+use App\Support\Security\GuestBookingExposure;
 use App\Support\Security\SensitiveUserFields;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -808,8 +809,14 @@ class BookingController extends Controller
 
         // Le jeton n'est rendu qu'au créateur : c'est lui qui bâtit ses liens (paiement…).
         $booking->makeVisible('access_token');
+        $booking->load(['accommodation', 'room']);
 
-        return response()->json($booking->load(['accommodation', 'room']), 201);
+        // Visiteur sans compte : ne jamais renvoyer le compte rattaché à l'adresse saisie.
+        if (!$isAuthenticated) {
+            GuestBookingExposure::limit($booking);
+        }
+
+        return response()->json($booking, 201);
     }
 
     /**
@@ -1269,7 +1276,10 @@ class BookingController extends Controller
         ];
 
         // Informations de fidélité client (meilleur client)
-        if ($booking->user_id) {
+        // Jeton seul (ou autre compte que celui du titulaire) : ni historique de fidélité, ni informations du compte.
+        $trusted = GuestBookingExposure::isTrusted($booking, $user);
+
+        if ($trusted && $booking->user_id) {
             $totalConfirmed = Booking::where('user_id', $booking->user_id)
                 ->where('status', 'confirmed')
                 ->count();
@@ -1282,6 +1292,10 @@ class BookingController extends Controller
                 'is_best_customer' => $isBestCustomer,
                 'recommended_discount_percent' => $recommendedDiscount,
             ];
+        }
+
+        if (!$trusted) {
+            GuestBookingExposure::limit($booking);
         }
 
         return response()->json($booking);
