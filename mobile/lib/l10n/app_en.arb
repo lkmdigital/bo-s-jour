@@ -328,8 +328,6 @@
       }
     }
   },
-  "bookGateTitle": "Log in to book",
-  "bookGateText": "Your request is tracked in “My bookings”: the host replies, then you pay, all from the app.",
   "bookStayTitle": "Your stay",
   "bookStaySubtitle": "Check the dates and number of guests.",
   "bookDates": "Dates",
@@ -837,5 +835,15 @@
   "findSubmit": "View my booking",
   "updateTitle": "Update required",
   "updateText": "This version is no longer supported. Update the app to continue.",
-  "updateButton": "Update"
+  "updateButton": "Update",
+  "bookGuestAccount": "You are booking without an account. If you already have one, sign in.",
+  "bookGuestName": "Your full name",
+  "bookGuestEmail": "Your e-mail",
+  "bookGuestNameError": "Enter your name (letters only).",
+  "bookGuestEmailError": "Enter a valid e-mail address.",
+  "bookSentTextGuest": "{host} has 24 h to answer. You will get the reply by e-mail and WhatsApp, with your payment link.",
+  "bookSentStep3SubGuest": "After confirmation, in the app or with the link you receive",
+  "bookingsGuestNote": "These bookings are saved on this phone.",
+  "bookingsGuestSignIn": "Sign in",
+  "bookingGuestCancelNote": "This booking is already paid: contact support to cancel it."
 }

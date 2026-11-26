@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/providers.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../bookings/data/guest_bookings.dart';
 import '../domain/payment_models.dart';
 
 abstract class PaymentRepository {
@@ -20,7 +21,9 @@ abstract class PaymentRepository {
 }
 
 class ApiPaymentRepository implements PaymentRepository {
-  ApiPaymentRepository(this._dio, this._l10n);
+  ApiPaymentRepository(this._dio, this._l10n, {this._guest});
+
+  final GuestAccess? _guest;
 
   final Dio _dio;
   final AppLocalizations _l10n;
@@ -35,8 +38,10 @@ class ApiPaymentRepository implements PaymentRepository {
 
   @override
   Future<PaymentInitiation> initiate(int bookingId, {required String method, required PaymentPlan plan}) async {
+    // Sans compte, la réservation se désigne par son jeton.
+    final reference = (await _guest?.call(bookingId))?.token ?? '$bookingId';
     try {
-      final response = await _dio.post<Map<String, dynamic>>('/bookings/$bookingId/payment/initiate', data: {'payment_method': method, 'payment_type': plan == PaymentPlan.full ? 'full' : 'guarantee'});
+      final response = await _dio.post<Map<String, dynamic>>('/bookings/$reference/payment/initiate', data: {'payment_method': method, 'payment_type': plan == PaymentPlan.full ? 'full' : 'guarantee'});
       final data = response.data ?? const <String, dynamic>{};
       final payment = data['payment'];
       final id = payment is Map ? (payment['id'] as num?)?.toInt() : null;
@@ -72,6 +77,6 @@ class ApiPaymentRepository implements PaymentRepository {
       }, _l10n);
 }
 
-final paymentRepositoryProvider = Provider<PaymentRepository>((ref) => ApiPaymentRepository(ref.watch(dioProvider), ref.watch(l10nProvider)));
+final paymentRepositoryProvider = Provider<PaymentRepository>((ref) => ApiPaymentRepository(ref.watch(dioProvider), ref.watch(l10nProvider), guest: ref.watch(guestAccessProvider)));
 
 final paymentMethodsProvider = FutureProvider.autoDispose<List<PaymentMethodInfo>>((ref) => ref.watch(paymentRepositoryProvider).methods());

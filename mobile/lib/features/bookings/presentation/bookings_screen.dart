@@ -29,7 +29,11 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
     final theme = Theme.of(context);
     final user = ref.watch(authControllerProvider).value;
 
-    if (user == null) {
+    final bookings = ref.watch(myBookingsProvider);
+    final now = DateTime.now();
+
+    // Visiteur sans réservation sur ce téléphone : on l'invite à se connecter ou à retrouver une réservation.
+    if (user == null && (bookings.value?.isEmpty ?? false)) {
       return SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
@@ -43,6 +47,8 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
                   Text(l10n.bookingsLoginPrompt, textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
                   const SizedBox(height: 22),
                   FilledButton(onPressed: () => context.go('/account'), style: FilledButton.styleFrom(minimumSize: const Size(220, 50)), child: Text(l10n.loginSubmit)),
+                  const SizedBox(height: 8),
+                  TextButton(key: const Key('bookings-find'), onPressed: () => context.push('/find-booking'), child: Text(l10n.findTitle)),
                 ]),
               ),
             ),
@@ -51,12 +57,23 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
       );
     }
 
-    final bookings = ref.watch(myBookingsProvider);
-    final now = DateTime.now();
 
     return SafeArea(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Padding(padding: const EdgeInsets.fromLTRB(20, 14, 20, 12), child: Text(l10n.bookingsTitle, style: theme.textTheme.headlineMedium)),
+        if (user == null && (bookings.value?.isNotEmpty ?? false))
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+            child: Container(
+              key: const Key('bookings-guest-note'),
+              padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+              decoration: BoxDecoration(color: Brand.beige, borderRadius: BorderRadius.circular(16)),
+              child: Row(children: [
+                Expanded(child: Text(l10n.bookingsGuestNote, style: theme.textTheme.bodySmall?.copyWith(color: Brand.black))),
+                TextButton(onPressed: () => context.go('/account'), child: Text(l10n.bookingsGuestSignIn)),
+              ]),
+            ),
+          ),
         bookings.when(
           loading: () => const Expanded(child: Padding(padding: EdgeInsets.all(20), child: Column(children: [Skeleton(height: 100), SizedBox(height: 12), Skeleton(height: 100)]))),
           error: (e, _) => Expanded(child: ErrorView(message: errorText(e, l10n), onRetry: () => ref.invalidate(myBookingsProvider))),

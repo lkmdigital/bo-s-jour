@@ -41,7 +41,7 @@ flutter gen-l10n         # après avoir modifié lib/l10n/*.arb (les fichiers g�
 
 ## État (2026-11-26)
 
-**Voyageur** : recherche avec filtres, fiche, réservation, paiement MaliaPay, mes réservations et annulation, inscription / code
+**Voyageur** : recherche avec filtres, fiche, réservation (avec ou sans compte), paiement MaliaPay, mes réservations et annulation, inscription / code
 e-mail / double authentification, assistant Bo, profil, pièce d'identité, programme Membre et parrainage (QR, ambassadeur),
 paiements et avoirs, favoris, messages, avis, notifications (liste), aide, retrouver une réservation, suppression de compte.
 
@@ -51,6 +51,11 @@ La création et la modification détaillée d'un établissement, les documents e
 
 **Pas encore fait** : notifications push (compte OneSignal + clé Apple), liens profonds (identifiant d'équipe Apple et empreinte
 de signature Android), carte, signature Android et publication (comptes Apple et Google), essai sur Android et sur de vrais appareils.
+
+**Sans compte** : le jeton de la réservation, remis une seule fois par le serveur, est gardé dans le stockage sécurisé du téléphone
+(`guest_bookings.dart`) ; il permet de la suivre, la payer et l'annuler tant qu'elle n'est pas payée.
+
+**Publication** : équipe Apple LKM DIGITAL SARL (`XXHXGKAXKT`), iPhone seulement.
 
 **Prérequis serveur** : `DELETE /api/me`, `GET /api/app/config`. La version minimale se règle avec le paramètre
 `mobile_min_version` (table `settings`) ; en dessous, l'appli demande une mise à jour.

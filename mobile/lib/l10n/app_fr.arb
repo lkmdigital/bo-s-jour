@@ -328,8 +328,6 @@
       }
     }
   },
-  "bookGateTitle": "Connectez-vous pour réserver",
-  "bookGateText": "Votre demande est suivie dans « Mes réservations » : l'hôte répond, puis vous payez, le tout depuis l'appli.",
   "bookStayTitle": "Votre séjour",
   "bookStaySubtitle": "Vérifiez les dates et le nombre de voyageurs.",
   "bookDates": "Dates",
@@ -360,7 +358,7 @@
       }
     }
   },
-  "bookTooManyGuests": "Cette chambre accueille {max} personnes au maximum.",
+  "bookTooManyGuests": "Maximum pour cette chambre : {max} personne(s).",
   "@bookTooManyGuests": {
     "placeholders": {
       "max": {
@@ -964,5 +962,22 @@
   "findSubmit": "Voir ma réservation",
   "updateTitle": "Mise à jour nécessaire",
   "updateText": "Cette version n'est plus prise en charge. Mettez l'application à jour pour continuer.",
-  "updateButton": "Mettre à jour"
+  "updateButton": "Mettre à jour",
+  "bookGuestAccount": "Vous réservez sans compte. Si vous en avez déjà un, connectez-vous.",
+  "bookGuestName": "Votre nom et prénom",
+  "bookGuestEmail": "Votre e-mail",
+  "bookGuestNameError": "Indiquez votre nom (lettres uniquement).",
+  "bookGuestEmailError": "Indiquez une adresse e-mail valide.",
+  "bookSentTextGuest": "{host} a 24 h pour répondre. Vous recevrez la réponse par e-mail et WhatsApp, avec votre lien de paiement.",
+  "@bookSentTextGuest": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "bookSentStep3SubGuest": "Après confirmation, depuis l'appli ou le lien reçu",
+  "bookingsGuestNote": "Ces réservations sont enregistrées sur ce téléphone.",
+  "bookingsGuestSignIn": "Se connecter",
+  "bookingGuestCancelNote": "Cette réservation est déjà réglée : pour l'annuler, contactez l'assistance."
 }

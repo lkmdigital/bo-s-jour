@@ -8,6 +8,7 @@ import '../../../core/theme/brand.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/common.dart';
 import '../../accommodations/presentation/accommodation_card.dart';
+import '../../auth/presentation/auth_controller.dart';
 import '../data/booking_repository.dart';
 import '../domain/booking.dart';
 import 'booking_widgets.dart';
@@ -50,6 +51,7 @@ class _Content extends ConsumerWidget {
     final loc = MaterialLocalizations.of(context);
     final now = DateTime.now();
     final b = booking;
+    final guest = ref.watch(authControllerProvider).value == null;
     String money(num n) => '${formatFcfa(n, lang)} FCFA';
     final paid = b.amountPaid ?? 0;
     final balance = b.paymentType == 'guarantee' && paid > 0 ? (b.totalPrice - paid).clamp(0, double.infinity) : 0;
@@ -111,11 +113,18 @@ class _Content extends ConsumerWidget {
         const SizedBox(height: 18),
         FilledButton(key: const Key('booking-pay'), onPressed: () => context.push('/bookings/${b.id}/pay'), child: Text(l10n.bookingPay)),
       ],
-      if (b.status != BookingStatus.cancelled) ...[
+      // La messagerie demande un compte.
+      if (!guest && b.status != BookingStatus.cancelled) ...[
         const SizedBox(height: 10),
         OutlinedButton.icon(key: const Key('booking-message'), icon: const Icon(Icons.forum_outlined, size: 18), onPressed: () => context.push('/messages/booking/${b.id}'), label: Text(l10n.bookingMessage)),
       ],
-      if (b.canCancel(now)) ...[
+      // Sans compte, seule une réservation non payée s'annule en ligne.
+      if (guest && b.canCancel(now) && paid > 0) ...[
+        const SizedBox(height: 14),
+        Text(l10n.bookingGuestCancelNote, key: const Key('guest-cancel-note'), style: theme.textTheme.bodySmall),
+        TextButton(onPressed: () => context.push('/help'), child: Text(l10n.accountHelp)),
+      ],
+      if (b.canCancel(now) && !(guest && paid > 0)) ...[
         const SizedBox(height: 10),
         OutlinedButton(
           key: const Key('booking-cancel'),

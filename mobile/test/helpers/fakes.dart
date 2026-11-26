@@ -24,6 +24,7 @@ import 'package:bosejour/features/assistant/domain/bo_models.dart';
 import 'package:bosejour/features/auth/data/auth_repository.dart';
 import 'package:bosejour/features/payments/presentation/payment_flow_screen.dart';
 import 'package:bosejour/features/bookings/data/booking_repository.dart';
+import 'package:bosejour/features/bookings/data/guest_bookings.dart';
 import 'package:bosejour/features/bookings/domain/booking.dart';
 import 'package:bosejour/features/bookings/domain/booking_request.dart';
 import 'package:bosejour/features/bookings/domain/price_quote.dart';
@@ -265,6 +266,7 @@ Future<ProviderContainer> pumpApp(
   FakeReviewRepository? reviews,
   FakePartnerRepository? partner,
   FakeSupportRepository? support,
+  GuestBookingStore? guestStore,
   AppRemoteConfig remoteConfig = const AppRemoteConfig(),
   Size size = const Size(390, 844),
 }) async {
@@ -294,6 +296,7 @@ Future<ProviderContainer> pumpApp(
     tokenStorageProvider.overrideWithValue(MemoryTokenStorage()),
     localeProvider.overrideWithValue(const Locale('fr')),
     appVersionProvider.overrideWithValue('1.0.0+1'),
+    guestBookingStoreProvider.overrideWithValue(guestStore ?? MemoryGuestBookingStore()),
     appRemoteConfigProvider.overrideWith((ref) async => remoteConfig),
     supportRepositoryProvider.overrideWithValue(support ?? FakeSupportRepository()),
   ]);
@@ -312,7 +315,9 @@ Future<ProviderContainer> pumpApp(
 
 /// Faux service de réservation : aucune demande ne part vraiment (en production, une demande prévient l'hôte par e-mail, SMS et WhatsApp).
 class FakeBookingRepository implements BookingRepository {
-  FakeBookingRepository({this.quoteResult, this.createError, this.quoteError, this.bookings = const [], this.cancelError, this.cancelResult = const CancelResult()});
+  FakeBookingRepository({this.quoteResult, this.createError, this.quoteError, this.bookings = const [], this.cancelError, this.cancelResult = const CancelResult(), this.detailError});
+
+  final Object? detailError;
 
   final List<Booking> bookings;
   Object? cancelError;
@@ -337,7 +342,11 @@ class FakeBookingRepository implements BookingRepository {
   Future<List<Booking>> mine() async => bookings;
 
   @override
-  Future<Booking> detail(int id) async => bookings.firstWhere((b) => b.id == id);
+  Future<Booking> detail(int id) async {
+    if (detailError != null) throw detailError!;
+
+    return bookings.firstWhere((b) => b.id == id);
+  }
 
   @override
   Future<CancelResult> cancel(int id, String reason) async {

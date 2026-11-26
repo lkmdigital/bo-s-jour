@@ -20,7 +20,13 @@ class BookingRequest {
     this.forThirdParty = false,
     this.travelerName,
     this.travelerPhone,
+    this.guestName,
+    this.guestEmail,
   });
+
+  /// Réservation sans compte : nom et e-mail de la personne qui réserve (le serveur les exige alors).
+  final String? guestName;
+  final String? guestEmail;
 
   final int accommodationId;
   final int? roomId;
@@ -52,6 +58,8 @@ class BookingRequest {
         'traveler_type': 'individual',
         'residence_country': residenceCountry,
         'phone': phone.trim(),
+        if (guestName != null) 'name': guestName!.trim(),
+        if (guestEmail != null) 'email': guestEmail!.trim(),
         if (arrivalTime != null && arrivalTime!.isNotEmpty) 'estimated_arrival_time': arrivalTime,
         if (specialRequests != null && specialRequests!.trim().isNotEmpty) 'special_requests': specialRequests!.trim(),
         if (referralCode != null && referralCode!.trim().isNotEmpty) 'referral_code': referralCode!.trim().toUpperCase(),

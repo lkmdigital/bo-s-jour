@@ -597,13 +597,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bookGateTitle => 'Log in to book';
-
-  @override
-  String get bookGateText =>
-      'Your request is tracked in “My bookings”: the host replies, then you pay, all from the app.';
-
-  @override
   String get bookStayTitle => 'Your stay';
 
   @override
@@ -1756,4 +1749,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateButton => 'Update';
+
+  @override
+  String get bookGuestAccount =>
+      'You are booking without an account. If you already have one, sign in.';
+
+  @override
+  String get bookGuestName => 'Your full name';
+
+  @override
+  String get bookGuestEmail => 'Your e-mail';
+
+  @override
+  String get bookGuestNameError => 'Enter your name (letters only).';
+
+  @override
+  String get bookGuestEmailError => 'Enter a valid e-mail address.';
+
+  @override
+  String bookSentTextGuest(String host) {
+    return '$host has 24 h to answer. You will get the reply by e-mail and WhatsApp, with your payment link.';
+  }
+
+  @override
+  String get bookSentStep3SubGuest =>
+      'After confirmation, in the app or with the link you receive';
+
+  @override
+  String get bookingsGuestNote => 'These bookings are saved on this phone.';
+
+  @override
+  String get bookingsGuestSignIn => 'Sign in';
+
+  @override
+  String get bookingGuestCancelNote =>
+      'This booking is already paid: contact support to cancel it.';
 }

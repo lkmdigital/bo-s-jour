@@ -1088,18 +1088,6 @@ abstract class AppLocalizations {
   /// **'Étape {step} sur {total}'**
   String bookStepOf(String step, String total);
 
-  /// No description provided for @bookGateTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Connectez-vous pour réserver'**
-  String get bookGateTitle;
-
-  /// No description provided for @bookGateText.
-  ///
-  /// In fr, this message translates to:
-  /// **'Votre demande est suivie dans « Mes réservations » : l\'hôte répond, puis vous payez, le tout depuis l\'appli.'**
-  String get bookGateText;
-
   /// No description provided for @bookStayTitle.
   ///
   /// In fr, this message translates to:
@@ -1163,7 +1151,7 @@ abstract class AppLocalizations {
   /// No description provided for @bookTooManyGuests.
   ///
   /// In fr, this message translates to:
-  /// **'Cette chambre accueille {max} personnes au maximum.'**
+  /// **'Maximum pour cette chambre : {max} personne(s).'**
   String bookTooManyGuests(String max);
 
   /// No description provided for @bookWhoTitle.
@@ -3157,6 +3145,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Mettre à jour'**
   String get updateButton;
+
+  /// No description provided for @bookGuestAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous réservez sans compte. Si vous en avez déjà un, connectez-vous.'**
+  String get bookGuestAccount;
+
+  /// No description provided for @bookGuestName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre nom et prénom'**
+  String get bookGuestName;
+
+  /// No description provided for @bookGuestEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre e-mail'**
+  String get bookGuestEmail;
+
+  /// No description provided for @bookGuestNameError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez votre nom (lettres uniquement).'**
+  String get bookGuestNameError;
+
+  /// No description provided for @bookGuestEmailError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez une adresse e-mail valide.'**
+  String get bookGuestEmailError;
+
+  /// No description provided for @bookSentTextGuest.
+  ///
+  /// In fr, this message translates to:
+  /// **'{host} a 24 h pour répondre. Vous recevrez la réponse par e-mail et WhatsApp, avec votre lien de paiement.'**
+  String bookSentTextGuest(String host);
+
+  /// No description provided for @bookSentStep3SubGuest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après confirmation, depuis l\'appli ou le lien reçu'**
+  String get bookSentStep3SubGuest;
+
+  /// No description provided for @bookingsGuestNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces réservations sont enregistrées sur ce téléphone.'**
+  String get bookingsGuestNote;
+
+  /// No description provided for @bookingsGuestSignIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get bookingsGuestSignIn;
+
+  /// No description provided for @bookingGuestCancelNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette réservation est déjà réglée : pour l\'annuler, contactez l\'assistance.'**
+  String get bookingGuestCancelNote;
 }
 
 class _AppLocalizationsDelegate

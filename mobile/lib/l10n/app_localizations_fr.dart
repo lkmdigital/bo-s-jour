@@ -600,13 +600,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bookGateTitle => 'Connectez-vous pour réserver';
-
-  @override
-  String get bookGateText =>
-      'Votre demande est suivie dans « Mes réservations » : l\'hôte répond, puis vous payez, le tout depuis l\'appli.';
-
-  @override
   String get bookStayTitle => 'Votre séjour';
 
   @override
@@ -655,7 +648,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String bookTooManyGuests(String max) {
-    return 'Cette chambre accueille $max personnes au maximum.';
+    return 'Maximum pour cette chambre : $max personne(s).';
   }
 
   @override
@@ -1769,4 +1762,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get updateButton => 'Mettre à jour';
+
+  @override
+  String get bookGuestAccount =>
+      'Vous réservez sans compte. Si vous en avez déjà un, connectez-vous.';
+
+  @override
+  String get bookGuestName => 'Votre nom et prénom';
+
+  @override
+  String get bookGuestEmail => 'Votre e-mail';
+
+  @override
+  String get bookGuestNameError => 'Indiquez votre nom (lettres uniquement).';
+
+  @override
+  String get bookGuestEmailError => 'Indiquez une adresse e-mail valide.';
+
+  @override
+  String bookSentTextGuest(String host) {
+    return '$host a 24 h pour répondre. Vous recevrez la réponse par e-mail et WhatsApp, avec votre lien de paiement.';
+  }
+
+  @override
+  String get bookSentStep3SubGuest =>
+      'Après confirmation, depuis l\'appli ou le lien reçu';
+
+  @override
+  String get bookingsGuestNote =>
+      'Ces réservations sont enregistrées sur ce téléphone.';
+
+  @override
+  String get bookingsGuestSignIn => 'Se connecter';
+
+  @override
+  String get bookingGuestCancelNote =>
+      'Cette réservation est déjà réglée : pour l\'annuler, contactez l\'assistance.';
 }

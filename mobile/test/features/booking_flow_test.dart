@@ -1,8 +1,10 @@
 import 'package:bosejour/core/format.dart';
 import 'package:bosejour/core/network/api_exception.dart';
 import 'package:bosejour/core/router/app_router.dart';
+import 'package:bosejour/features/accommodations/domain/accommodation_detail.dart';
 import 'package:bosejour/features/auth/domain/user.dart';
 import 'package:bosejour/features/bookings/data/booking_repository.dart';
+import 'package:bosejour/features/bookings/data/guest_bookings.dart';
 import 'package:bosejour/features/bookings/domain/booking_request.dart';
 import 'package:bosejour/features/bookings/domain/price_quote.dart';
 import 'package:bosejour/l10n/app_localizations.dart';
@@ -81,23 +83,65 @@ void main() {
     String d(DateTime x) => apiDate(x);
     String path([String extra = '']) => '/accommodations/37/book?check_in=${d(from)}&check_out=${d(to)}&guests=2$extra';
 
-    Future<(FakeBookingRepository, FakeAuthRepository)> open(WidgetTester tester, {bool loggedIn = true, String? at, FakeBookingRepository? bookings}) async {
+    Future<(FakeBookingRepository, FakeAuthRepository)> open(WidgetTester tester, {bool loggedIn = true, String? at, FakeBookingRepository? bookings, GuestBookingStore? guestStore, AccommodationDetail? detail}) async {
       final repo = bookings ?? FakeBookingRepository();
       final auth = FakeAuthRepository(restored: loggedIn ? const User(id: 1, name: 'Awa Koné', email: 'awa@example.com', role: 'user', phone: '+2250707000000') : null);
-      final container = await pumpApp(tester, auth: auth, bookings: repo, accommodations: FakeAccommodationRepository(details: {37: sampleDetail()}));
+      final container = await pumpApp(tester, auth: auth, bookings: repo, guestStore: guestStore, accommodations: FakeAccommodationRepository(details: {37: detail ?? sampleDetail()}));
       container.read(routerProvider).go(at ?? path());
       await tester.pumpAndSettle();
 
       return (repo, auth);
     }
 
-    testWidgets('sans compte, la réservation invite à se connecter ou créer son espace', (tester) async {
-      await open(tester, loggedIn: false);
+    testWidgets('sans compte, on réserve directement avec son nom et son e-mail ; le jeton est gardé sur le téléphone', (tester) async {
+      final store = MemoryGuestBookingStore();
+      final (repo, _) = await open(tester, loggedIn: false, guestStore: store);
 
-      expect(find.text('Connectez-vous pour réserver'), findsOneWidget);
-      expect(find.byKey(const Key('gate-login')), findsOneWidget);
-      expect(find.byKey(const Key('gate-register')), findsOneWidget);
-      expect(find.byKey(const Key('book-next')), findsNothing);
+      await tester.tap(find.byKey(const Key('book-next')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('gate-login')), findsOneWidget, reason: 'la connexion reste proposée');
+
+      await tester.ensureVisible(find.byKey(const Key('book-phone')));
+      await tester.enterText(find.byKey(const Key('book-phone')), '07 07 00 00 00');
+      await tester.tap(find.byKey(const Key('book-next')));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.bookGuestNameError), findsOneWidget, reason: 'nom et e-mail obligatoires');
+      expect(find.text(l10n.bookGuestEmailError), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('book-name')), 'Awa N\'Guessan Koné');
+      await tester.enterText(find.byKey(const Key('book-email')), ' awa@example.com ');
+      await tester.tap(find.byKey(const Key('book-next')));
+      await tester.pumpAndSettle();
+      expect(find.text('Récapitulatif'), findsOneWidget);
+      expect(find.byKey(const Key('book-code')), findsNothing, reason: 'le code d\'invitation est réservé aux membres');
+
+      await tester.tap(find.byKey(const Key('book-submit')));
+      await tester.pumpAndSettle();
+
+      final sent = repo.created.single;
+      expect(sent.guestName, 'Awa N\'Guessan Koné');
+      expect(sent.guestEmail, 'awa@example.com', reason: 'les espaces autour sont retirés');
+      expect(sent.toJson()['email'], 'awa@example.com');
+      expect(sent.phone, '+2250707000000');
+      expect(find.text(l10n.bookSentStep3SubGuest), findsOneWidget);
+      final saved = (await store.read()).single;
+      expect((saved.id, saved.token, saved.email), (1871, 'tok', 'awa@example.com'));
+    });
+
+    testWidgets('un membre connecté n\'a ni nom ni e-mail à saisir, et rien n\'est gardé sur le téléphone', (tester) async {
+      final store = MemoryGuestBookingStore();
+      final (repo, _) = await open(tester, guestStore: store);
+      await tester.tap(find.byKey(const Key('book-next')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('book-name')), findsNothing);
+      await tester.tap(find.byKey(const Key('book-next')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('book-code')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('book-submit')));
+      await tester.pumpAndSettle();
+
+      expect(repo.created.single.toJson().containsKey('email'), isFalse);
+      expect(await store.read(), isEmpty);
     });
 
     testWidgets('le bouton Réserver de la fiche ouvre la réservation dans l\'appli (plus le site)', (tester) async {
@@ -128,10 +172,25 @@ void main() {
     testWidgets('le nombre de voyageurs est borné par la capacité de la chambre', (tester) async {
       await open(tester, at: path('&room=90')); // chambre double : 2 personnes
 
-      expect(find.textContaining('2 personnes au maximum'), findsOneWidget);
+      expect(find.textContaining('Maximum pour cette chambre : 2'), findsOneWidget);
       await tester.tap(find.byKey(const Key('Adultes-plus')));
       await tester.pump();
       expect(tester.widget<IconButton>(find.byKey(const Key('Adultes-plus'))).onPressed, isNull);
+    });
+
+    testWidgets('une chambre d\'une personne ramène le nombre de voyageurs à un', (tester) async {
+      final json = sampleDetailJson();
+      ((json['rooms'] as List).first as Map<String, dynamic>)['capacity'] = 1;
+      final (repo, _) = await open(tester, at: path('&room=90'), detail: AccommodationDetail.fromJson(json));
+
+      await tester.tap(find.byKey(const Key('book-next')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('book-next')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('book-submit')));
+      await tester.pumpAndSettle();
+
+      expect(repo.created.single.guests, 1);
     });
 
     testWidgets('parcours complet : séjour → voyageur → récapitulatif du serveur → demande envoyée', (tester) async {

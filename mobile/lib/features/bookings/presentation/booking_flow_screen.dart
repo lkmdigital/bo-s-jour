@@ -14,6 +14,7 @@ import '../../accommodations/presentation/accommodation_card.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../auth/presentation/auth_scaffold.dart';
 import '../data/booking_repository.dart';
+import '../data/guest_bookings.dart';
 import '../domain/booking_request.dart';
 import '../domain/price_quote.dart';
 
@@ -36,6 +37,10 @@ class BookingFlowScreen extends ConsumerStatefulWidget {
 
 class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
   static const _steps = 3;
+
+  /// Mêmes caractères que le serveur : lettres (accents compris), espaces, tirets, apostrophes et points.
+  static final _namePattern = RegExp(r"^[\p{L}\p{M}\s\-.'’]+$", unicode: true);
+  static final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
   final _form = GlobalKey<FormState>();
   final _phone = TextEditingController();
   final _country = TextEditingController();
@@ -43,6 +48,8 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
   final _travelerName = TextEditingController();
   final _travelerPhone = TextEditingController();
   final _code = TextEditingController();
+  final _name = TextEditingController();
+  final _email = TextEditingController();
 
   int _step = 0;
   DateTimeRange? _range;
@@ -68,7 +75,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
 
   @override
   void dispose() {
-    for (final c in [_phone, _country, _requests, _travelerName, _travelerPhone, _code]) {
+    for (final c in [_phone, _country, _requests, _travelerName, _travelerPhone, _code, _name, _email]) {
       c.dispose();
     }
     super.dispose();
@@ -79,6 +86,12 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
   DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
   QuoteParams? _params() => _range == null ? null : QuoteParams(accommodationId: widget.id, checkIn: _day(_range!.start), checkOut: _day(_range!.end), roomId: _roomId, referralCode: _appliedCode);
+
+  void _fitRoom(int? capacity) {
+    if (capacity == null || capacity < 1 || _adults + _children <= capacity) return;
+    if (_adults > capacity) _adults = capacity;
+    _children = capacity - _adults;
+  }
 
   Future<void> _pickDates() async {
     final today = _day(DateTime.now());
@@ -120,6 +133,8 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
       _busy = true;
       _error = null;
     });
+    final guest = ref.read(authControllerProvider).value == null;
+    final guestStore = ref.read(guestBookingStoreProvider);
     try {
       final created = await ref.read(bookingRepositoryProvider).create(BookingRequest(
             accommodationId: widget.id,
@@ -136,7 +151,17 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
             forThirdParty: _forOther,
             travelerName: _forOther ? _travelerName.text : null,
             travelerPhone: _forOther ? internationalPhone(_travelerPhone.text) : null,
+            guestName: guest ? _name.text.trim() : null,
+            guestEmail: guest ? _email.text.trim() : null,
           ));
+      // Le jeton n'est remis qu'une fois : il est gardé sur le téléphone pour suivre et payer cette réservation.
+      if (guest && created.accessToken != null) {
+        try {
+          await guestStore.add(GuestBooking(id: created.id, token: created.accessToken!, email: _email.text.trim()));
+        } catch (_) {
+          // La demande est partie : le voyageur reçoit de toute façon son lien par e-mail.
+        }
+      }
       if (mounted) {
         setState(() {
           _busy = false;
@@ -161,10 +186,10 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
     final detail = ref.watch(accommodationDetailProvider(widget.id));
     final user = auth.value;
 
+    if (_country.text.isEmpty && !_prefilled) _country.text = l10n.bookCountryDefault;
     if (user != null && !_prefilled) {
       _prefilled = true;
       if (_phone.text.isEmpty && (user.phone ?? '').isNotEmpty) _phone.text = user.phone!;
-      if (_country.text.isEmpty) _country.text = l10n.bookCountryDefault;
     }
 
     return PopScope(
@@ -176,19 +201,19 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
         appBar: AppBar(
           automaticallyImplyLeading: false,
           leading: _created != null ? null : IconButton(key: const Key('book-back'), tooltip: l10n.authBack, icon: const Icon(Icons.arrow_back_rounded), onPressed: _back),
-          title: _created != null || user == null ? Text(l10n.bookTitle) : _Progress(step: _step, total: _steps),
+          title: _created != null ? Text(l10n.bookTitle) : _Progress(step: _step, total: _steps),
         ),
         body: auth.isLoading
             ? const Center(child: CircularProgressIndicator(color: Brand.red))
-            : user == null
-                ? _Gate(next: _here)
-                : detail.when(
+            : detail.when(
                     loading: () => const Padding(padding: EdgeInsets.all(20), child: Skeleton(height: 220, radius: 20)),
                     error: (e, _) => ErrorView(message: errorText(e, l10n), onRetry: () => ref.invalidate(accommodationDetailProvider(widget.id))),
                     data: (a) {
                       _roomId ??= a.rooms.isEmpty ? null : a.rooms.first.id;
+                      // Jamais plus de voyageurs que la chambre choisie n'en accueille (sinon le serveur refuse à la fin).
+                      _fitRoom(a.rooms.where((r) => r.id == _roomId).firstOrNull?.capacity);
 
-                      return _created != null ? _Sent(hostName: _hostName ?? a.name) : _body(a);
+                      return _created != null ? _Sent(hostName: _hostName ?? a.name, guest: user == null) : _body(a);
                     },
                   ),
       ),
@@ -272,11 +297,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
         for (final r in a.rooms) ...[
           _RoomChoice(room: r, selected: r.id == _roomId, onTap: () => setState(() {
                 _roomId = r.id;
-                final cap = r.capacity;
-                if (cap != null && _adults + _children > cap) {
-                  _children = 0;
-                  _adults = cap;
-                }
+                _fitRoom(r.capacity);
               })),
           const SizedBox(height: 8),
         ],
@@ -298,6 +319,14 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
         const SizedBox(height: 4),
         Text(l10n.bookWhoSubtitle, style: theme.textTheme.bodyMedium?.copyWith(color: Brand.textMuted)),
         const SizedBox(height: 18),
+        if (ref.read(authControllerProvider).value == null) ...[
+          _AccountPrompt(next: _here),
+          const SizedBox(height: 14),
+          _Labeled(l10n.bookGuestName, TextFormField(key: const Key('book-name'), controller: _name, textCapitalization: TextCapitalization.words, autofillHints: const [AutofillHints.name], validator: (v) => _namePattern.hasMatch((v ?? '').trim()) ? null : l10n.bookGuestNameError)),
+          const SizedBox(height: 12),
+          _Labeled(l10n.bookGuestEmail, TextFormField(key: const Key('book-email'), controller: _email, keyboardType: TextInputType.emailAddress, autocorrect: false, autofillHints: const [AutofillHints.email], validator: (v) => _emailPattern.hasMatch((v ?? '').trim()) ? null : l10n.bookGuestEmailError)),
+          const SizedBox(height: 14),
+        ],
         _Choice(key: const Key('book-who-me'), icon: Icons.person_outline_rounded, title: l10n.bookWhoMe, subtitle: ref.read(authControllerProvider).value?.name ?? '', selected: !_forOther, onTap: () => setState(() => _forOther = false)),
         const SizedBox(height: 10),
         _Choice(key: const Key('book-who-other'), icon: Icons.group_outlined, title: l10n.bookWhoOther, subtitle: l10n.bookWhoOtherSub, selected: _forOther, onTap: () => setState(() => _forOther = true)),
@@ -360,17 +389,20 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
             ]),
           ),
           const SizedBox(height: 12),
-          Row(children: [
-            Expanded(child: TextField(key: const Key('book-code'), controller: _code, textCapitalization: TextCapitalization.characters, decoration: InputDecoration(hintText: l10n.bookReferralCode, prefixIcon: const Icon(Icons.card_giftcard_rounded)))),
-            const SizedBox(width: 10),
-            FilledButton(
-              key: const Key('book-code-apply'),
-              onPressed: () => setState(() => _appliedCode = _code.text.trim().isEmpty ? null : _code.text.trim().toUpperCase()),
-              style: FilledButton.styleFrom(minimumSize: const Size(0, 54), padding: const EdgeInsets.symmetric(horizontal: 18), backgroundColor: Brand.black),
-              child: Text(l10n.bookReferralApply),
-            ),
-          ]),
-          if (q.referral?.error != null) Padding(padding: const EdgeInsets.only(top: 8, left: 4), child: Text(q.referral!.error!, key: const Key('book-code-error'), style: theme.textTheme.bodySmall?.copyWith(color: Brand.redDark))),
+          // Le code d'invitation est réservé aux membres (le serveur l'ignore sans compte).
+          if (ref.read(authControllerProvider).value != null) ...[
+            Row(children: [
+              Expanded(child: TextField(key: const Key('book-code'), controller: _code, textCapitalization: TextCapitalization.characters, decoration: InputDecoration(hintText: l10n.bookReferralCode, prefixIcon: const Icon(Icons.card_giftcard_rounded)))),
+              const SizedBox(width: 10),
+              FilledButton(
+                key: const Key('book-code-apply'),
+                onPressed: () => setState(() => _appliedCode = _code.text.trim().isEmpty ? null : _code.text.trim().toUpperCase()),
+                style: FilledButton.styleFrom(minimumSize: const Size(0, 54), padding: const EdgeInsets.symmetric(horizontal: 18), backgroundColor: Brand.black),
+                child: Text(l10n.bookReferralApply),
+              ),
+            ]),
+            if (q.referral?.error != null) Padding(padding: const EdgeInsets.only(top: 8, left: 4), child: Text(q.referral!.error!, key: const Key('book-code-error'), style: theme.textTheme.bodySmall?.copyWith(color: Brand.redDark))),
+          ],
           const SizedBox(height: 14),
           _PayInfo(quote: q),
         ]),
@@ -393,32 +425,30 @@ class _Progress extends StatelessWidget {
       ]);
 }
 
-class _Gate extends StatelessWidget {
-  const _Gate({required this.next});
+/// Sans compte, on réserve directement ; la connexion reste proposée.
+class _AccountPrompt extends StatelessWidget {
+  const _AccountPrompt({required this.next});
+
+  /// Liens compacts, côte à côte.
+  static final _link = TextButton.styleFrom(minimumSize: const Size(0, 40), padding: EdgeInsets.zero);
 
   final String next;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final encoded = Uri.encodeQueryComponent(next);
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const CircleAvatar(radius: 38, backgroundColor: Brand.black, child: Icon(Icons.lock_outline_rounded, color: Colors.white, size: 34)),
-          const SizedBox(height: 20),
-          Text(l10n.bookGateTitle, textAlign: TextAlign.center, style: theme.textTheme.headlineMedium),
-          const SizedBox(height: 8),
-          Text(l10n.bookGateText, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium?.copyWith(color: Brand.textMuted)),
-          const SizedBox(height: 24),
-          FilledButton(key: const Key('gate-login'), onPressed: () => context.push('/auth/login?next=$encoded'), child: Text(l10n.loginSubmit)),
-          const SizedBox(height: 10),
-          OutlinedButton(key: const Key('gate-register'), onPressed: () => context.push('/auth/register?next=$encoded'), child: Text(l10n.loginCreate)),
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      decoration: BoxDecoration(color: Brand.beige, borderRadius: BorderRadius.circular(20)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text(l10n.bookGuestAccount, style: Theme.of(context).textTheme.bodyMedium),
+        Wrap(spacing: 18, children: [
+          TextButton(key: const Key('gate-login'), style: _link, onPressed: () => context.push('/auth/login?next=$encoded'), child: Text(l10n.loginSubmit)),
+          TextButton(key: const Key('gate-register'), style: _link, onPressed: () => context.push('/auth/register?next=$encoded'), child: Text(l10n.loginCreate)),
         ]),
-      ),
+      ]),
     );
   }
 }
@@ -648,9 +678,10 @@ class _PayInfo extends StatelessWidget {
 }
 
 class _Sent extends ConsumerWidget {
-  const _Sent({required this.hostName});
+  const _Sent({required this.hostName, required this.guest});
 
   final String hostName;
+  final bool guest;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -659,7 +690,7 @@ class _Sent extends ConsumerWidget {
     final steps = [
       (l10n.bookSentStep1, null, true),
       (l10n.bookSentStep2, l10n.bookSentStep2Sub, false),
-      (l10n.bookSentStep3, l10n.bookSentStep3Sub, false),
+      (l10n.bookSentStep3, guest ? l10n.bookSentStep3SubGuest : l10n.bookSentStep3Sub, false),
       (l10n.bookSentStep4, l10n.bookSentStep4Sub, false),
     ];
 
@@ -680,7 +711,7 @@ class _Sent extends ConsumerWidget {
           const SizedBox(height: 20),
           Text(l10n.bookSentTitle, key: const Key('book-sent'), textAlign: TextAlign.center, style: theme.textTheme.headlineMedium),
           const SizedBox(height: 8),
-          Text(l10n.bookSentText(hostName), textAlign: TextAlign.center, style: theme.textTheme.bodyMedium?.copyWith(color: Brand.textMuted)),
+          Text(guest ? l10n.bookSentTextGuest(hostName) : l10n.bookSentText(hostName), textAlign: TextAlign.center, style: theme.textTheme.bodyMedium?.copyWith(color: Brand.textMuted)),
           const SizedBox(height: 22),
           for (var i = 0; i < steps.length; i++)
             Padding(
