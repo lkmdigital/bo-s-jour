@@ -72,7 +72,7 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
             ListTile(key: const Key('help-call'), leading: const Icon(Icons.call_outlined), title: Text(l10n.helpCall), subtitle: Text(phone), onTap: () => open(Uri(scheme: 'tel', path: phone))),
             ListTile(key: const Key('help-whatsapp'), leading: const Icon(Icons.chat_rounded), title: const Text('WhatsApp'), onTap: () => open(Uri.https('wa.me', '/${phone.replaceAll('+', '')}'))),
           ],
-          ListTile(leading: const Icon(Icons.quiz_outlined), title: Text(l10n.helpFaq), trailing: const Icon(Icons.open_in_new_rounded, size: 18), onTap: () => open(AppConfig.sitePage('/aide'))),
+          ListTile(leading: const Icon(Icons.quiz_outlined), title: Text(l10n.helpFaq), trailing: const Icon(Icons.open_in_new_rounded, size: 18), onTap: () => open(AppConfig.sitePage('/faq'))),
         ]),
       ),
       const SizedBox(height: 22),

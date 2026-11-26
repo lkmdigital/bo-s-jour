@@ -354,8 +354,8 @@ class _TermsRow extends StatefulWidget {
 }
 
 class _TermsRowState extends State<_TermsRow> {
-  late final TapGestureRecognizer _terms = TapGestureRecognizer()..onTap = () => launchUrl(AppConfig.sitePage('/conditions-generales'), mode: LaunchMode.externalApplication);
-  late final TapGestureRecognizer _privacy = TapGestureRecognizer()..onTap = () => launchUrl(AppConfig.sitePage('/politique-de-confidentialite'), mode: LaunchMode.externalApplication);
+  late final TapGestureRecognizer _terms = TapGestureRecognizer()..onTap = () => launchUrl(AppConfig.sitePage('/cgu'), mode: LaunchMode.externalApplication);
+  late final TapGestureRecognizer _privacy = TapGestureRecognizer()..onTap = () => launchUrl(AppConfig.sitePage('/confidentialite'), mode: LaunchMode.externalApplication);
 
   @override
   void dispose() {

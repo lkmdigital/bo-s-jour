@@ -128,9 +128,9 @@ class _Account extends ConsumerWidget {
           child: Column(children: [
             _Tile(key: const Key('menu-help'), icon: Icons.help_outline_rounded, label: l10n.accountHelp, onTap: () => context.push('/help')),
             const Divider(),
-            _Tile(icon: Icons.description_outlined, label: l10n.accountTerms, onTap: () => open('/conditions-generales')),
+            _Tile(icon: Icons.description_outlined, label: l10n.accountTerms, onTap: () => open('/cgu')),
             const Divider(),
-            _Tile(icon: Icons.privacy_tip_outlined, label: l10n.accountPrivacy, onTap: () => open('/politique-de-confidentialite')),
+            _Tile(icon: Icons.privacy_tip_outlined, label: l10n.accountPrivacy, onTap: () => open('/confidentialite')),
           ]),
         ),
         const SizedBox(height: 24),
