@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Host;
 use App\Http\Controllers\Controller;
 use App\Models\Commission;
 use App\Models\WithdrawalRequest;
+use App\Services\WithdrawalNotifier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -34,10 +35,7 @@ class HostWithdrawalController extends Controller
      */
     private function availableForNewWithdrawal(int $hostId): float
     {
-        $commissions = (float) Commission::where('host_id', $hostId)
-            ->whereNotNull('released_at')
-            ->where('status', 'pending')
-            ->sum('host_amount');
+        $commissions = Commission::sumRemaining(Commission::where('host_id', $hostId)->whereNotNull('released_at'));
 
         $alreadyPending = (float) WithdrawalRequest::where('host_id', $hostId)
             ->where('status', 'pending')
@@ -134,6 +132,8 @@ class HostWithdrawalController extends Controller
             ], 422);
         }
 
-        return response()->json($withdrawal, 201);
+        app(WithdrawalNotifier::class)->requested($withdrawal->load('host'));
+
+        return response()->json($withdrawal->withoutRelations(), 201);
     }
 }

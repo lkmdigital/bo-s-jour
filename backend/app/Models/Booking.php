@@ -27,6 +27,19 @@ class Booking extends Model
             }
         });
 
+        // Annulation : la part du partenaire suit l'argent du voyageur, quel que soit le chemin. Jamais bloquant.
+        static::updated(function (Booking $booking) {
+            if (!$booking->wasChanged('status') || $booking->status !== \App\Enums\BookingStatus::Cancelled) {
+                return;
+            }
+            try {
+                $actor = $booking->referralActorId ?? request()->user()?->id;
+                app(\App\Services\CommissionPayoutService::class)->onBookingCancelled($booking, $actor ? (int) $actor : null);
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::error('Annulation : part du partenaire non mise à jour', ['booking_id' => $booking->id, 'error' => $e->getMessage()]);
+            }
+        });
+
         // Parrainage ambassadeur : la remise de bienvenue et les points de 1re réservation suivent le statut, quel que soit le chemin
         // (paiement, confirmation manuelle, annulation du voyageur, de l'hôte ou expiration automatique). Jamais bloquant.
         static::updated(function (Booking $booking) {
@@ -45,6 +58,17 @@ class Booking extends Model
                 }
             });
         });
+    }
+
+    /** Le partenaire ne reçoit pas le code d'arrivée avant de l'avoir saisi : voir BookingCodeVisibility. */
+    public function toArray(): array
+    {
+        $data = parent::toArray();
+        if (!empty($data['confirmation_code']) && \App\Support\Security\BookingCodeVisibility::hiddenFrom(auth()->user(), $this)) {
+            $data['confirmation_code'] = null;
+        }
+
+        return $data;
     }
 
     public static function generateAccessToken(): string

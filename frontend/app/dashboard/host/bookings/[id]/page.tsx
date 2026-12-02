@@ -152,6 +152,13 @@ export default function HostBookingDetailPage() {
     }
   }, [params.id, isAuthenticated, isLoading, user, router]);
 
+  // Lien « Valider l'arrivée » : le formulaire n'existe qu'une fois la réservation chargée, l'ancre seule ne suffit pas.
+  useEffect(() => {
+    if (!booking?.id || window.location.hash !== '#arrivee') return;
+    const timer = setTimeout(() => document.getElementById('arrivee')?.scrollIntoView({ block: 'center' }), 150);
+    return () => clearTimeout(timer);
+  }, [booking?.id]);
+
   const fetchBooking = async () => {
     try {
       setError(null);
@@ -724,6 +731,61 @@ export default function HostBookingDetailPage() {
               </div>
             </div>
 
+            {/* Enregistrer l'arrivée (code communiqué par le client) */}
+            {booking.status === 'confirmed' && booking.payment_status === 'paid' && !booking.checked_in_at && (
+              <div id="arrivee" className="card border-2 border-primary/20 scroll-mt-24">
+                <h3 className="text-xl font-bold mb-2 flex items-center gap-2">
+                  <LogIn className="w-5 h-5 text-primary" />
+                  Marquer le début du séjour
+                </h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                  {isPast
+                    ? 'Le séjour est passé mais son arrivée n\'est pas enregistrée : votre reversement reste bloqué. Saisissez le code réservation du client pour le débloquer.'
+                    : 'Le client vous communique son code réservation : saisissez-le ci-dessous pour enregistrer son arrivée et débloquer le reversement.'}
+                </p>
+                <form onSubmit={handleCheckIn} className="space-y-2">
+                  <label htmlFor="checkin-code" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Code réservation
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    <input
+                      id="checkin-code"
+                      type="text"
+                      value={checkInCode}
+                      onChange={(e) => setCheckInCode(e.target.value.toUpperCase().slice(0, 8))}
+                      placeholder="Ex: A1B2C3D4"
+                      maxLength={8}
+                      className="flex-1 min-w-[120px] px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 font-mono uppercase text-lg"
+                    />
+                    <button
+                      type="submit"
+                      disabled={checkInLoading || !checkInCode.trim()}
+                      className="btn-primary inline-flex items-center gap-2 disabled:opacity-50"
+                    >
+                      <KeyRound className="w-4 h-4" />
+                      {checkInLoading ? 'Enregistrement...' : 'Valider l\'arrivée'}
+                    </button>
+                  </div>
+                  {checkInMessage && (
+                    <p className={`text-sm ${checkInMessage.type === 'success' ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+                      {checkInMessage.text}
+                    </p>
+                  )}
+                </form>
+              </div>
+            )}
+            {booking.status === 'confirmed' && booking.checked_in_at && (
+              <div className="card bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
+                <h3 className="text-xl font-bold mb-2 flex items-center gap-2 text-green-800 dark:text-green-200">
+                  <CheckCircle className="w-5 h-5" />
+                  Début de séjour enregistré
+                </h3>
+                <p className="text-sm text-green-700 dark:text-green-300">
+                  Le {format(new Date(booking.checked_in_at), "dd MMMM yyyy 'à' HH:mm", { locale: fr })}
+                </p>
+              </div>
+            )}
+
             {/* Actions */}
             {booking.status === 'awaiting_host_confirmation' && !isPast ? (
               <div className="card">
@@ -754,58 +816,6 @@ export default function HostBookingDetailPage() {
               </div>
             ) : booking.status === 'confirmed' && !isPast ? (
               <>
-                {/* Enregistrer l'arrivée (code communiqué par le client) */}
-                {booking.payment_status === 'paid' && !booking.checked_in_at && (
-                  <div className="card border-2 border-primary/20">
-                    <h3 className="text-xl font-bold mb-2 flex items-center gap-2">
-                      <LogIn className="w-5 h-5 text-primary" />
-                      Marquer le début du séjour
-                    </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                      Le client vous communique son code réservation : saisissez-le ci-dessous pour enregistrer son arrivée et débloquer le reversement.
-                    </p>
-                    <form onSubmit={handleCheckIn} className="space-y-2">
-                      <label htmlFor="checkin-code" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        Code réservation
-                      </label>
-                      <div className="flex flex-wrap gap-2">
-                        <input
-                          id="checkin-code"
-                          type="text"
-                          value={checkInCode}
-                          onChange={(e) => setCheckInCode(e.target.value.toUpperCase().slice(0, 8))}
-                          placeholder="Ex: A1B2C3D4"
-                          maxLength={8}
-                          className="flex-1 min-w-[120px] px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 font-mono uppercase text-lg"
-                        />
-                        <button
-                          type="submit"
-                          disabled={checkInLoading || !checkInCode.trim()}
-                          className="btn-primary inline-flex items-center gap-2 disabled:opacity-50"
-                        >
-                          <KeyRound className="w-4 h-4" />
-                          {checkInLoading ? 'Enregistrement...' : 'Valider l\'arrivée'}
-                        </button>
-                      </div>
-                      {checkInMessage && (
-                        <p className={`text-sm ${checkInMessage.type === 'success' ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
-                          {checkInMessage.text}
-                        </p>
-                      )}
-                    </form>
-                  </div>
-                )}
-                {booking.checked_in_at && (
-                  <div className="card bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
-                    <h3 className="text-xl font-bold mb-2 flex items-center gap-2 text-green-800 dark:text-green-200">
-                      <CheckCircle className="w-5 h-5" />
-                      Début de séjour enregistré
-                    </h3>
-                    <p className="text-sm text-green-700 dark:text-green-300">
-                      Le {format(new Date(booking.checked_in_at), "dd MMMM yyyy 'à' HH:mm", { locale: fr })}
-                    </p>
-                  </div>
-                )}
                 {booking.payment_status !== 'paid' && (
                   <div className="card">
                     <h3 className="text-xl font-bold mb-4">Réservation confirmée</h3>

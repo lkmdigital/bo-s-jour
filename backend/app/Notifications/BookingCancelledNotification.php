@@ -24,7 +24,8 @@ class BookingCancelledNotification extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): BookingCancelled
     {
-        return new BookingCancelled($this->booking, $this->reason ?: 'Non spécifiée');
+        // Un e-mail construit à part ne reçoit pas le destinataire tout seul : sans « to », rien ne partait.
+        return (new BookingCancelled($this->booking, $this->reason ?: 'Non spécifiée'))->to($notifiable->routeNotificationFor('mail', $this));
     }
 
     public function toDatabase(object $notifiable): array

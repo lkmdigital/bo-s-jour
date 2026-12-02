@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class Commission extends Model
 {
@@ -17,6 +18,7 @@ class Commission extends Model
         'commission_rate',
         'commission_amount',
         'host_amount',
+        'paid_amount',
         'status',
         'released_at',
         'paid_at',
@@ -29,9 +31,28 @@ class Commission extends Model
             'commission_rate' => 'decimal:2',
             'commission_amount' => 'decimal:2',
             'host_amount' => 'decimal:2',
+            'paid_amount' => 'decimal:2',
             'released_at' => 'datetime',
             'paid_at' => 'datetime',
         ];
+    }
+
+    /** Ce qui reste à reverser au partenaire sur cette part. */
+    public function remaining(): float
+    {
+        return $this->status === 'pending' ? max(0, (float) $this->host_amount - (float) $this->paid_amount) : 0.0;
+    }
+
+    /** Total restant à reverser pour une sélection de parts (celles en attente seulement). */
+    public static function sumRemaining($query): float
+    {
+        return (float) $query->where('status', 'pending')->sum(DB::raw('host_amount - paid_amount'));
+    }
+
+    /** Les parts annulées avec leur réservation ne comptent plus nulle part. */
+    public function scopeNotCancelled($query)
+    {
+        return $query->where('status', '!=', 'cancelled');
     }
 
     /** Montant disponible pour retrait (séjour commencé, pas encore versé). */

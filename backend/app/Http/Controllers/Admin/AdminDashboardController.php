@@ -84,9 +84,9 @@ class AdminDashboardController extends Controller
         $modifiedBookings = $inPeriod(Booking::whereRaw('updated_at > DATE_ADD(created_at, INTERVAL 1 MINUTE)'))->count();
 
         // Comptabilité : commissions et reversements
-        $commissionsDue = (float) $inPeriod(Commission::where('status', 'pending'))->sum('host_amount');
-        $commissionsReversed = (float) $inPeriod(Commission::where('status', 'paid'))->sum('host_amount');
-        $platformCommissionsTotal = (float) $inPeriod(Commission::query())->sum('commission_amount');
+        $commissionsDue = Commission::sumRemaining($inPeriod(Commission::query()));
+        $commissionsReversed = (float) $inPeriod(Commission::notCancelled())->sum('paid_amount');
+        $platformCommissionsTotal = (float) $inPeriod(Commission::notCancelled())->sum('commission_amount');
         $platformCommissionsPending = (float) $inPeriod(Commission::where('status', 'pending'))->sum('commission_amount');
         $platformCommissionsPaid = (float) $inPeriod(Commission::where('status', 'paid'))->sum('commission_amount');
 
@@ -476,7 +476,7 @@ class AdminDashboardController extends Controller
             ->groupBy('month')
             ->pluck('revenue', 'month');
 
-        $commissionsByMonth = Commission::whereBetween('created_at', [$startDate, $endDate])
+        $commissionsByMonth = Commission::notCancelled()->whereBetween('created_at', [$startDate, $endDate])
             ->select(DB::raw('DATE_FORMAT(created_at, "%Y-%m") as month'), DB::raw('SUM(commission_amount) as commissions'))
             ->groupBy('month')
             ->pluck('commissions', 'month');

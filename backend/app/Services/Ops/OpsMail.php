@@ -26,7 +26,7 @@ class OpsMail
     }
 
     /**
-     * @param array{tag:string,title:string,content:string,tagStyle?:string,subtitle?:string,preheader?:string,headerLabel?:string,button?:array{label:string,url:string},note?:string,orbUrl?:string} $data
+     * @param array{tag:string,title:string,content:string,tagStyle?:string,subtitle?:string,preheader?:string,footer?:string,headerLabel?:string,button?:array{label:string,url:string},note?:string,orbUrl?:string} $data
      *        « content » est du HTML déjà sûr (utiliser e() pour tout texte qui ne l'est pas).
      */
     public static function render(array $data): string

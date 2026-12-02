@@ -72,7 +72,7 @@
           </td>
         </tr>
       </table>
-      <p style="margin:14px 0 0;font-size:11px;color:#9ca3af;">Message automatique de l'espace Ops de boséjour.</p>
+      <p style="margin:14px 0 0;font-size:11px;color:#9ca3af;">{{ $footer ?? "Message automatique de l'espace Ops de boséjour." }}</p>
     </td></tr>
   </table>
 </body>

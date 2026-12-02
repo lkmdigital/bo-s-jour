@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import api from '@/lib/api';
 import LoadingSpinner from '@/components/common/LoadingSpinner';
 import Brand from '@/components/common/Brand';
@@ -18,6 +19,7 @@ interface Revenue {
   commission_rate: number;
   commission_amount: number;
   host_amount: number;
+  paid_amount?: number;
   status: string;
   created_at: string;
   booking: { id: number; accommodation: { name: string } };
@@ -205,8 +207,9 @@ export default function HostFinancesPage() {
             <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Chiffre d&apos;affaires</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Revenus nets</p>
                   <p className="text-2xl font-bold text-bosejour-red">{formatPrice(revenueData.statistics.total_revenue)} FCFA</p>
+                  <p className="text-xs text-gray-400 mt-1">Sur la période, commission <Brand /> déduite</p>
                 </div>
                 <DollarSign className="w-8 h-8 text-bosejour-red opacity-50" />
               </div>
@@ -214,8 +217,9 @@ export default function HostFinancesPage() {
             <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Revenus payés</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Déjà reversés</p>
                   <p className="text-2xl font-bold text-green-600">{formatPrice(revenueData.statistics.paid_revenue)} FCFA</p>
+                  <p className="text-xs text-gray-400 mt-1">Sur la période</p>
                 </div>
                 <TrendingUp className="w-8 h-8 text-green-600 opacity-50" />
               </div>
@@ -223,8 +227,9 @@ export default function HostFinancesPage() {
             <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">En attente</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Reste à reverser</p>
                   <p className="text-2xl font-bold text-yellow-600">{formatPrice(revenueData.statistics.pending_revenue)} FCFA</p>
+                  <p className="text-xs text-gray-400 mt-1">Sur la période, disponible ou non</p>
                 </div>
                 <Calendar className="w-8 h-8 text-yellow-600 opacity-50" />
               </div>
@@ -234,11 +239,24 @@ export default function HostFinancesPage() {
                 <div>
                   <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Solde disponible</p>
                   <p className="text-2xl font-bold text-bosejour-red">{formatPrice(available)} FCFA</p>
+                  <p className="text-xs text-gray-400 mt-1">Demandable maintenant</p>
                 </div>
                 <Wallet className="w-8 h-8 text-bosejour-red opacity-50" />
               </div>
             </div>
           </div>
+
+          {(revenueData.statistics.awaiting_checkin ?? 0) > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 p-4">
+              <p className="text-sm text-amber-900 dark:text-amber-300">
+                <strong>{formatPrice(revenueData.statistics.awaiting_checkin ?? 0)} FCFA</strong> attendent la validation de l&apos;arrivée de vos clients.
+                Saisissez leur code réservation pour les rendre disponibles.
+              </p>
+              <Link href="/dashboard/host/reservations" className="inline-flex items-center px-4 py-2 rounded-lg bg-bosejour-red text-white font-medium text-sm hover:opacity-90">
+                Voir mes réservations
+              </Link>
+            </div>
+          )}
 
           <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-5">
             <h2 className="text-lg font-bold mb-4 text-gray-900 dark:text-white">Historique des revenus</h2>
@@ -275,7 +293,7 @@ export default function HostFinancesPage() {
                                 : 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400'
                             }`}
                           >
-                            {r.status === 'paid' ? 'Payé' : r.status === 'pending' ? 'En attente' : 'Annulé'}
+                            {r.status === 'paid' ? 'Payé' : r.status === 'pending' ? (Number(r.paid_amount) > 0 ? `Reversé ${formatPrice(Number(r.paid_amount))} FCFA` : 'En attente') : 'Annulé'}
                           </span>
                         </td>
                       </tr>

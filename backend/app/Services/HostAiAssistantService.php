@@ -192,10 +192,7 @@ PROMPT;
     {
         $hostId = $this->host->hostScopeId();
 
-        $balance = (float) Commission::where('host_id', $hostId)
-            ->whereNotNull('released_at')
-            ->where('status', 'pending')
-            ->sum('host_amount');
+        $balance = Commission::sumRemaining(Commission::where('host_id', $hostId)->whereNotNull('released_at'));
 
         return json_encode([
             'available_balance_fcfa' => $balance,

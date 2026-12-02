@@ -26,9 +26,10 @@ class HostNewBooking extends Mailable
      */
     public function build()
     {
-        $code = $this->booking->confirmation_code ?? '#' . $this->booking->id;
+        // Jamais le code d'arrivée ici : le partenaire doit le recevoir du voyageur.
+        $reference = $this->booking->booking_number ?: '#' . $this->booking->id;
 
-        return $this->subject('Nouvelle réservation reçue — ' . $code)
+        return $this->subject('Nouvelle réservation reçue — ' . $reference)
                     ->view('emails.host-new-booking')
                     ->with([
                         'booking'       => $this->booking,

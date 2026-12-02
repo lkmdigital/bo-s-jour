@@ -38,7 +38,7 @@ class HostCheckInController extends Controller
         $booking->checked_in_at = now();
         $booking->save();
 
-        $commission = Commission::where('booking_id', $booking->id)->first();
+        $commission = Commission::notCancelled()->where('booking_id', $booking->id)->first();
         if ($commission) {
             $commission->released_at = now();
             $commission->save();

@@ -44,6 +44,7 @@ interface BookingRequest {
   payment_status: 'pending' | 'paid' | 'failed' | 'refunded';
   expires_at?: string;
   deposit_paid_at?: string;
+  checked_in_at?: string | null;
   created_at: string;
   payment_type?: 'full' | 'guarantee';
   accommodation: { id: number; name: string; city: string; establishment_code?: string | null };
@@ -405,11 +406,24 @@ export default function HostReservationsPage() {
                       </div>
                     )}
 
+                    {booking.status === 'confirmed' && booking.payment_status === 'paid' && !booking.checked_in_at && new Date(booking.check_in) <= new Date() && (
+                      <div className="p-3 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20">
+                        <p className="text-xs font-medium text-amber-900 dark:text-amber-300">Arrivée à valider</p>
+                        <p className="text-xs mt-1 text-amber-800 dark:text-amber-400">Votre reversement reste bloqué tant que l&apos;arrivée n&apos;est pas enregistrée.</p>
+                        <Link
+                          href={`/dashboard/host/bookings/${booking.id}#arrivee`}
+                          className="mt-2 w-full inline-flex items-center justify-center px-3 py-2 rounded-lg bg-bosejour-red text-white font-medium text-sm hover:opacity-90"
+                        >
+                          Valider l&apos;arrivée
+                        </Link>
+                      </div>
+                    )}
+
                     {booking.status === 'confirmed' && (
                       <div className="p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
                         <p className="text-xs text-green-800 dark:text-green-400 font-medium">Réservation confirmée</p>
                         <p className={`text-xs mt-1 ${booking.payment_status === 'paid' ? 'text-green-700 dark:text-green-500' : 'text-orange-700 dark:text-orange-500'}`}>
-                          {booking.payment_status === 'paid' ? 'Paiement complet reçu' : 'En attente de paiement complet'}
+                          {booking.payment_status === 'paid' ? (booking.checked_in_at ? 'Paiement complet reçu · arrivée validée' : 'Paiement complet reçu') : 'En attente de paiement complet'}
                         </p>
                       </div>
                     )}

@@ -327,6 +327,9 @@ class BookingService
                 'payment_status' => $refund > 0 ? 'refunded' : $booking->payment_status,
             ]);
 
+            // Un refus rembourse toujours le voyageur : le partenaire n'a rien à recevoir, quel que soit le tarif.
+            app(CommissionPayoutService::class)->onBookingCancelled($booking, $actorId, force: true);
+
             if ($refund > 0) {
                 // Remboursement automatique (≤ 24h) via la passerelle : hook (dépend du client).
                 Log::info('Auto refund to process (host refusal)', ['booking_id' => $booking->id, 'amount' => $refund]);

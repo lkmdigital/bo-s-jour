@@ -213,8 +213,8 @@ class AnalyticsController extends Controller
         })->whereRaw('updated_at > DATE_ADD(created_at, INTERVAL 1 MINUTE)'))->count();
 
         // Comptabilité hôte : montants dus et déjà reversés
-        $hostCommissionsDue = (float) $byPeriod(Commission::where('host_id', $hostId)->where('status', 'pending'))->sum('host_amount');
-        $hostCommissionsReversed = (float) $byPeriod(Commission::where('host_id', $hostId)->where('status', 'paid'))->sum('host_amount');
+        $hostCommissionsDue = Commission::sumRemaining($byPeriod(Commission::where('host_id', $hostId)));
+        $hostCommissionsReversed = (float) $byPeriod(Commission::notCancelled()->where('host_id', $hostId))->sum('paid_amount');
 
         // Promotions actives (hébergements de l'hôte)
         $today = Carbon::today();

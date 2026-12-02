@@ -46,7 +46,8 @@ final class BookingCsvExport
     public static function host(Collection $bookings, string $filename): StreamedResponse
     {
         return self::stream($filename, self::HOST_HEADERS, $bookings->map(fn (Booking $b) => [
-            $b->booking_number ?: '#' . $b->id, $b->confirmation_code, self::date($b->created_at, 'd/m/Y H:i'),
+            // Le code n'est rendu au partenaire qu'une fois l'arrivée enregistrée (voir BookingCodeVisibility).
+            $b->booking_number ?: '#' . $b->id, $b->checked_in_at ? $b->confirmation_code : '', self::date($b->created_at, 'd/m/Y H:i'),
             $b->user?->name, $b->user?->email, $b->user?->phone,
             $b->accommodation?->name, $b->accommodation?->city, $b->room?->name, max(1, (int) $b->rooms_quantity), $b->assigned_room_number,
             self::date($b->check_in), self::date($b->check_out), self::nights($b), $b->guests,

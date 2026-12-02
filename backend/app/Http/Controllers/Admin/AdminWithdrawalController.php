@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Commission;
 use App\Models\User;
 use App\Models\WithdrawalRequest;
+use App\Services\CommissionPayoutService;
+use App\Services\WithdrawalNotifier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -91,12 +92,14 @@ class AdminWithdrawalController extends Controller
                 'processed_by' => $request->user()->id,
             ]);
 
-            // Reversement à l'initiative de l'admin : override volontaire, pas conditionné à
-            // la couverture par des commissions "pending" (contrairement à approve() ci-dessous).
-            $this->markCommissionsPaid($withdrawal);
+            // Reversement à l'initiative de l'admin : override volontaire, pas conditionné à la couverture par des
+            // parts débloquées (contrairement à approve() ci-dessous) ; ce qui est couvert est tout de même imputé.
+            app(CommissionPayoutService::class)->allocate($withdrawal, allowPartial: true);
 
             return $withdrawal;
         });
+
+        app(WithdrawalNotifier::class)->decided($withdrawal->load('host'));
 
         return response()->json($withdrawal->load('host'), 201);
     }
@@ -118,7 +121,7 @@ class AdminWithdrawalController extends Controller
             // pouvait être approuvée alors que la première avait déjà consommé tout le solde
             // de commissions disponible, sans qu'aucune vérification ne le signale (double
             // reversement possible côté virement bancaire manuel).
-            if (!$this->markCommissionsPaid($withdrawal)) {
+            if (!app(CommissionPayoutService::class)->allocate($withdrawal)) {
                 return ['error' => "Solde de commissions disponible insuffisant pour couvrir ce montant (probablement déjà consommé par une autre demande approuvée) — vérifiez avant d'approuver."];
             }
 
@@ -135,6 +138,8 @@ class AdminWithdrawalController extends Controller
         if (isset($result['error'])) {
             return response()->json(['message' => $result['error']], 422);
         }
+
+        app(WithdrawalNotifier::class)->decided($result['withdrawal']->load('host'));
 
         return response()->json($result['withdrawal']->load('host'));
     }
@@ -155,40 +160,8 @@ class AdminWithdrawalController extends Controller
             'processed_by' => $request->user()->id,
         ]);
 
+        app(WithdrawalNotifier::class)->decided($withdrawal->load('host'));
+
         return response()->json($withdrawal->load('host'));
-    }
-
-    /**
-     * Marque les commissions dues (FIFO par released_at) comme payées jusqu'à couvrir le
-     * montant du reversement. Verrouillées (lockForUpdate) pour empêcher qu'une même
-     * commission soit consommée deux fois par deux approbations concurrentes.
-     *
-     * @return bool false si les commissions "pending" disponibles ne couvrent pas le
-     *              montant demandé — rien n'est marqué payé dans ce cas, à l'appelant de
-     *              décider (approve() refuse l'approbation ; store() l'ignore sciemment).
-     */
-    private function markCommissionsPaid(WithdrawalRequest $withdrawal): bool
-    {
-        $remaining = (float) $withdrawal->amount;
-        $commissions = Commission::where('host_id', $withdrawal->host_id)
-            ->whereNotNull('released_at')
-            ->where('status', 'pending')
-            ->orderBy('released_at')
-            ->lockForUpdate()
-            ->get();
-
-        if ((float) $commissions->sum('host_amount') + 0.01 < $remaining) {
-            return false;
-        }
-
-        foreach ($commissions as $c) {
-            if ($remaining <= 0) {
-                break;
-            }
-            $c->update(['status' => 'paid', 'paid_at' => now()]);
-            $remaining -= (float) $c->host_amount;
-        }
-
-        return true;
     }
 }

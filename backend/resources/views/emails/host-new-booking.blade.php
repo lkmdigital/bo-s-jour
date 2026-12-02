@@ -42,15 +42,16 @@
           </tr>
           @endif
 
-          {{-- Code réservation --}}
+          {{-- Référence ; le code d'arrivée n'est connu que du voyageur --}}
           <tr>
             <td style="padding:24px 40px;">
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td align="center">
                     <div style="background:#fef2f2;border:2px solid #FF0000;border-radius:12px;padding:20px 40px;display:inline-block;">
-                      <p style="margin:0 0 4px;font-size:12px;color:#6b7280;letter-spacing:1px;text-transform:uppercase;text-align:center;">Code de vérification à l'arrivée</p>
-                      <p style="margin:0;font-size:36px;font-weight:800;color:#FF0000;letter-spacing:8px;font-family:'Courier New',monospace;text-align:center;">{{ $booking->confirmation_code ?? '#'.$booking->id }}</p>
+                      <p style="margin:0 0 4px;font-size:12px;color:#6b7280;letter-spacing:1px;text-transform:uppercase;text-align:center;">N° de réservation</p>
+                      <p style="margin:0;font-size:24px;font-weight:800;color:#FF0000;font-family:'Courier New',monospace;text-align:center;">{{ $booking->booking_number ?: '#'.$booking->id }}</p>
+                      <p style="margin:10px 0 0;font-size:13px;color:#374151;text-align:center;">À son arrivée, demandez au client son code boséjour et saisissez-le dans votre espace partenaire : c'est ce qui débloque votre reversement.</p>
                     </div>
                   </td>
                 </tr>
