@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Booking;
 use App\Models\Setting;
+use App\Services\Ops\WhatsApp\MessageJournal;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -143,15 +144,18 @@ class WhatsAppService
 
             if (!$res->successful()) {
                 Log::warning('WhatsApp send failed', ['status' => $res->status(), 'body' => $res->body(), 'to' => $to]);
+                $this->journal()->rejected('text', null, $to, $res->status(), $res->body());
                 return false;
             }
             // Meta répond 200 dès qu'il accepte le message ; la livraison réelle (fenêtre de 24 h
-            // dépassée, numéro injoignable…) est confirmée plus tard par webhook, que le site
-            // n'écoute pas. On garde l'identifiant pour pouvoir le retrouver côté Meta.
+            // dépassée, numéro injoignable…) est confirmée plus tard par le webhook : l'identifiant
+            // gardé au journal permet de rapprocher cet accusé de l'envoi.
             Log::info('WhatsApp message accepté par Meta', ['type' => 'text', 'to' => $to, 'wamid' => $res->json('messages.0.id')]);
+            $this->journal()->accepted('text', null, $to, $res->json('messages.0.id'));
             return true;
         } catch (\Throwable $e) {
             Log::warning('WhatsApp send exception', ['error' => $e->getMessage(), 'to' => $to]);
+            $this->journal()->rejected('text', null, $to, null, $e->getMessage());
             return false;
         }
     }
@@ -221,12 +225,15 @@ class WhatsAppService
 
             if (!$res->successful()) {
                 Log::warning('WhatsApp template send failed', ['template' => $template, 'status' => $res->status(), 'body' => $res->body(), 'to' => $to]);
+                $this->journal()->rejected('template', $template, $to, $res->status(), $res->body());
                 return false;
             }
             Log::info('WhatsApp message accepté par Meta', ['type' => 'template', 'template' => $template, 'to' => $to, 'wamid' => $res->json('messages.0.id')]);
+            $this->journal()->accepted('template', $template, $to, $res->json('messages.0.id'));
             return true;
         } catch (\Throwable $e) {
             Log::warning('WhatsApp template send exception', ['template' => $template, 'error' => $e->getMessage(), 'to' => $to]);
+            $this->journal()->rejected('template', $template, $to, null, $e->getMessage());
             return false;
         }
     }
@@ -242,6 +249,11 @@ class WhatsAppService
             return true;
         }
         return $this->sendText($to, $fallbackText);
+    }
+
+    private function journal(): MessageJournal
+    {
+        return app(MessageJournal::class);
     }
 
     /** Meta refuse les retours à la ligne, tabulations et suites de 4 espaces dans une variable. */

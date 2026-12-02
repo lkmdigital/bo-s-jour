@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Setting;
+use App\Services\Ops\WhatsApp\MessageJournal;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -48,10 +50,13 @@ class WhatsAppWebhookController extends Controller
 
                 foreach ((array) ($value['statuses'] ?? []) as $status) {
                     $this->logStatus($status);
+                    app(MessageJournal::class)->status($status);
                 }
                 // Messages entrants : ils ouvrent la fenêtre de 24 h côté Meta, rien à faire ici.
             }
         }
+
+        Cache::forever('ops.whatsapp.last_webhook', now()->toIso8601String());
 
         // Meta relance tout appel qui ne répond pas 200 : on acquitte toujours une fois la signature validée.
         return response()->json(['status' => 'ok']);

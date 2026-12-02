@@ -24,6 +24,10 @@ return [
     // Compte WhatsApp Business (WABA) de boséjour chez Meta : sert à lire l'état des modèles et du compte.
     'whatsapp_waba_id' => env('OPS_WHATSAPP_WABA_ID', '4153153764818499'),
 
+    // Francs CFA pour une unité de la monnaie de ce compte (dirham des Émirats) : conversion indicative de la page WhatsApp,
+    // modifiable sur la page elle-même.
+    'whatsapp_fcfa_rate' => env('OPS_WHATSAPP_FCFA_RATE', 160),
+
     // Numéros factices : les messages WhatsApp/SMS vers ces préfixes sont ignorés (jamais envoyés).
     'synthetic_phone_prefix' => '2250000',
 

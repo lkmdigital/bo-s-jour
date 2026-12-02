@@ -38,6 +38,9 @@
                 <a href="{{ route('ops.monitoring.settings') }}" class="ops-nav-link {{ request()->routeIs('ops.monitoring.settings') ? 'is-active' : '' }}">
                     <span>Alertes</span>
                 </a>
+                <a href="{{ route('ops.whatsapp.index') }}" class="ops-nav-link {{ request()->routeIs('ops.whatsapp.*') ? 'is-active' : '' }}">
+                    <span>WhatsApp</span>
+                </a>
                 <a href="{{ route('ops.payments.index') }}" class="ops-nav-link {{ request()->routeIs('ops.payments.*') ? 'is-active' : '' }}">
                     <span>Paiements</span>
                 </a>
