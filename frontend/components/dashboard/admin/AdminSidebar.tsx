@@ -55,6 +55,7 @@ interface Counts {
   reservations?: number;
   reviews?: number;
   compliance?: number;
+  withdrawals?: number;
 }
 
 const NAV_GROUPS: NavGroup[] = [
@@ -88,7 +89,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: 'Finance',
     items: [
       { href: '/dashboard/admin/comptabilite', label: 'Comptabilité', icon: Wallet },
-      { href: '/dashboard/admin/paiements', label: 'Paiements', icon: CreditCard },
+      { href: '/dashboard/admin/paiements', label: 'Paiements et reversements', icon: CreditCard, badgeKey: 'withdrawals' },
     ],
   },
   {
@@ -143,13 +144,18 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       .then((res) => {
         const data = res.data?.data;
         if (!data) return;
-        setCounts({
+        setCounts((current) => ({
+          ...current,
           accommodations: data.accommodations?.total,
           hosts: data.hosts?.pending,
           reservations: data.bookings?.pending,
           compliance: data.accommodations?.pending,
-        });
+        }));
       })
+      .catch(() => {});
+    api
+      .get('/admin/withdrawal-requests', { params: { status: 'pending', per_page: 1 } })
+      .then((res) => setCounts((current) => ({ ...current, withdrawals: res.data?.pagination?.total ?? res.data?.total ?? 0 })))
       .catch(() => {});
   }, []);
 

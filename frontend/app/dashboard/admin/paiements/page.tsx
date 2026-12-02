@@ -198,6 +198,18 @@ export default function AdminPaiementsPage() {
     }
   }, [isAuthenticated, user, tab]);
 
+  // Les demandes sont lues dès l'ouverture : sans cela, rien ne signale qu'il y en a tant qu'on n'ouvre pas l'onglet.
+  useEffect(() => {
+    if (isAuthenticated && isAdminOrController(user)) {
+      fetchWithdrawals();
+    }
+  }, [isAuthenticated, user]);
+
+  // Lien direct (menu, cloche) vers les demandes : /dashboard/admin/paiements?tab=withdrawals
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('tab') === 'withdrawals') setTab('withdrawals');
+  }, []);
+
   useEffect(() => {
     if (isAuthenticated && isAdminOrController(user) && tab === 'credits') {
       fetchCredits();
@@ -377,6 +389,17 @@ export default function AdminPaiementsPage() {
           </p>
         </div>
 
+        {pendingWithdrawals > 0 && tab !== 'withdrawals' && (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 p-4">
+            <p className="text-sm font-medium text-amber-900 dark:text-amber-300">
+              {pendingWithdrawals} demande{pendingWithdrawals > 1 ? 's' : ''} de reversement à traiter
+            </p>
+            <button type="button" onClick={() => setTab('withdrawals')} className="btn-primary text-sm py-2 px-4">
+              Voir les demandes
+            </button>
+          </div>
+        )}
+
         {summary && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
             <button type="button" onClick={() => applyStatusCard('completed')} className={cardCls(tab === 'transactions' && statusFilter === 'completed')}>
@@ -437,7 +460,7 @@ export default function AdminPaiementsPage() {
             }`}
           >
             <Wallet className="w-4 h-4" />
-            Demandes de retrait
+            Demandes de reversement
             {pendingWithdrawals > 0 && (
               <span className="ml-1 px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-xs font-bold">{pendingWithdrawals}</span>
             )}
@@ -611,7 +634,7 @@ export default function AdminPaiementsPage() {
               {loadingWithdrawals ? (
                 <div className="py-12"><LoadingSpinner /></div>
               ) : withdrawals.length === 0 ? (
-                <p className="text-gray-600 dark:text-gray-400 p-4">Aucune demande de retrait</p>
+                <p className="text-gray-600 dark:text-gray-400 p-4">Aucune demande de reversement pour le moment. Un partenaire ne peut en faire une qu&apos;avec un solde disponible (arrivée du client validée) et ses coordonnées bancaires enregistrées.</p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full">

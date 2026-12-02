@@ -246,6 +246,20 @@ export default function HostFinancesPage() {
             </div>
           </div>
 
+          {available >= 1000 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-green-300 dark:border-green-700 bg-green-50 dark:bg-green-900/20 p-4">
+              <p className="text-sm text-green-900 dark:text-green-300">
+                <strong>{formatPrice(available)} FCFA</strong> disponibles.
+                {hasBankDetails
+                  ? ' Votre reversement n\'est demandé qu\'après envoi de votre demande.'
+                  : ' Enregistrez d\'abord vos coordonnées bancaires, puis envoyez votre demande.'}
+              </p>
+              <button type="button" onClick={() => setTab('retraits')} className="inline-flex items-center px-4 py-2 rounded-lg bg-bosejour-red text-white font-medium text-sm hover:opacity-90">
+                Demander mon reversement
+              </button>
+            </div>
+          )}
+
           {(revenueData.statistics.awaiting_checkin ?? 0) > 0 && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 p-4">
               <p className="text-sm text-amber-900 dark:text-amber-300">
@@ -370,6 +384,7 @@ export default function HostFinancesPage() {
               <Send className="w-5 h-5" />
               Nouvelle demande de retrait
             </h2>
+            <p className="text-sm text-gray-500 dark:text-gray-400 -mt-2 mb-4">Enregistrer vos coordonnées bancaires n&apos;envoie aucune demande : elle part seulement avec le bouton « Demander un retrait ».</p>
             {available <= 0 ? (
               <p className="text-gray-500 dark:text-gray-400">
                 Votre solde disponible est de 0 FCFA. Les montants sont débloqués après l&apos;enregistrement de l&apos;arrivée du client (code réservation).

@@ -8,6 +8,7 @@ use App\Http\Controllers\Ops\MegaBoController as OpsMegaBoController;
 use App\Http\Controllers\Ops\MonitoringController as OpsMonitoringController;
 use App\Http\Controllers\Ops\PaymentsController as OpsPaymentsController;
 use App\Http\Controllers\Ops\WhatsAppController as OpsWhatsAppController;
+use App\Http\Controllers\Ops\WithdrawalsController as OpsWithdrawalsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -60,6 +61,12 @@ Route::prefix('ops')->name('ops.')->group(function () {
             Route::get('/export', [OpsWhatsAppController::class, 'export'])->name('export');
             Route::post('/actualiser', [OpsWhatsAppController::class, 'refresh'])->middleware('throttle:10,1')->name('refresh');
             Route::post('/taux', [OpsWhatsAppController::class, 'rate'])->name('rate');
+        });
+
+        Route::prefix('reversements')->name('withdrawals.')->group(function () {
+            Route::get('/', [OpsWithdrawalsController::class, 'index'])->name('index');
+            Route::post('/{withdrawal}/valider', [OpsWithdrawalsController::class, 'approve'])->whereNumber('withdrawal')->name('approve');
+            Route::post('/{withdrawal}/refuser', [OpsWithdrawalsController::class, 'reject'])->whereNumber('withdrawal')->name('reject');
         });
 
         Route::prefix('logs')->name('logs.')->group(function () {

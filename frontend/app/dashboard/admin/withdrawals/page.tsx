@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 export default function AdminWithdrawalsRedirect() {
   const router = useRouter();
   useEffect(() => {
-    router.replace('/dashboard/admin/paiements');
+    router.replace('/dashboard/admin/paiements?tab=withdrawals');
   }, [router]);
   return null;
 }

@@ -27,7 +27,7 @@ export default function AdminNotificationBell() {
       const tm = testimonials.status === 'fulfilled' ? testimonials.value.data?.data ?? [] : [];
       push(list, 'testimonials', tm.filter((t: { is_published: boolean }) => !t.is_published).length, '1 avis boséjour à valider', '{n} avis boséjour à valider', '/dashboard/admin/decouvertes');
       const wd = withdrawals.status === 'fulfilled' ? withdrawals.value.data : null;
-      push(list, 'withdrawals', wd?.pagination?.total ?? wd?.total ?? 0, '1 demande de retrait', '{n} demandes de retrait', '/dashboard/admin/paiements');
+      push(list, 'withdrawals', wd?.pagination?.total ?? wd?.total ?? 0, '1 demande de reversement', '{n} demandes de reversement', '/dashboard/admin/paiements?tab=withdrawals');
       setItems(list);
     });
   };

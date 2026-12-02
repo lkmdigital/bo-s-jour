@@ -41,6 +41,11 @@
                 <a href="{{ route('ops.whatsapp.index') }}" class="ops-nav-link {{ request()->routeIs('ops.whatsapp.*') ? 'is-active' : '' }}">
                     <span>WhatsApp</span>
                 </a>
+                @php $pendingWithdrawals = \App\Models\WithdrawalRequest::where('status', 'pending')->count(); @endphp
+                <a href="{{ route('ops.withdrawals.index') }}" class="ops-nav-link {{ request()->routeIs('ops.withdrawals.*') ? 'is-active' : '' }}">
+                    <span>Reversements</span>
+                    @if ($pendingWithdrawals > 0)<span class="ml-auto ops-badge ops-badge-red">{{ $pendingWithdrawals }}</span>@endif
+                </a>
                 <a href="{{ route('ops.payments.index') }}" class="ops-nav-link {{ request()->routeIs('ops.payments.*') ? 'is-active' : '' }}">
                     <span>Paiements</span>
                 </a>

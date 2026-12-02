@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\WithdrawalRequest;
 use App\Services\CommissionPayoutService;
+use App\Services\WithdrawalDecisionService;
 use App\Services\WithdrawalNotifier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -108,60 +109,20 @@ class AdminWithdrawalController extends Controller
     {
         $request->validate(['admin_note' => 'nullable|string|max:500']);
 
-        $result = DB::transaction(function () use ($request, $id) {
-            // Verrou sur la demande elle-même : empêche une double approbation si deux
-            // requêtes admin arrivent en parallèle sur la même demande "pending".
-            $withdrawal = WithdrawalRequest::with('host')->lockForUpdate()->findOrFail($id);
-            if ($withdrawal->status !== 'pending') {
-                return ['error' => 'Cette demande a déjà été traitée.'];
-            }
-
-            // Ne marque "approuvé" que si les commissions "pending" du host couvrent
-            // réellement le montant — avant ce correctif, une deuxième demande de retrait
-            // pouvait être approuvée alors que la première avait déjà consommé tout le solde
-            // de commissions disponible, sans qu'aucune vérification ne le signale (double
-            // reversement possible côté virement bancaire manuel).
-            if (!app(CommissionPayoutService::class)->allocate($withdrawal)) {
-                return ['error' => "Solde de commissions disponible insuffisant pour couvrir ce montant (probablement déjà consommé par une autre demande approuvée) — vérifiez avant d'approuver."];
-            }
-
-            $withdrawal->update([
-                'status' => 'approved',
-                'admin_note' => $request->admin_note,
-                'processed_at' => now(),
-                'processed_by' => $request->user()->id,
-            ]);
-
-            return ['withdrawal' => $withdrawal];
-        });
-
-        if (isset($result['error'])) {
-            return response()->json(['message' => $result['error']], 422);
-        }
-
-        app(WithdrawalNotifier::class)->decided($result['withdrawal']->load('host'));
-
-        return response()->json($result['withdrawal']->load('host'));
+        return $this->answer(app(WithdrawalDecisionService::class)->approve($id, $request->user()->id, $request->admin_note));
     }
 
     public function reject(Request $request, int $id)
     {
         $request->validate(['admin_note' => 'nullable|string|max:500']);
 
-        $withdrawal = WithdrawalRequest::findOrFail($id);
-        if ($withdrawal->status !== 'pending') {
-            return response()->json(['message' => 'Cette demande a déjà été traitée.'], 422);
-        }
+        return $this->answer(app(WithdrawalDecisionService::class)->reject($id, $request->user()->id, $request->admin_note));
+    }
 
-        $withdrawal->update([
-            'status' => 'rejected',
-            'admin_note' => $request->admin_note,
-            'processed_at' => now(),
-            'processed_by' => $request->user()->id,
-        ]);
-
-        app(WithdrawalNotifier::class)->decided($withdrawal->load('host'));
-
-        return response()->json($withdrawal->load('host'));
+    private function answer(array $result)
+    {
+        return $result['error']
+            ? response()->json(['message' => $result['error']], 422)
+            : response()->json($result['withdrawal']->load('host'));
     }
 }
