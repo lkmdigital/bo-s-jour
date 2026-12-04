@@ -13,18 +13,22 @@ class UserInboxController extends Controller
     public function index(Request $request)
     {
         $userId = $request->user()->id;
+        $hidden = \App\Services\MessagingSafety::hiddenSenderIds($request->user());
 
         $query = Message::with(['sender:id,name', 'recipient:id,name', 'booking:id,accommodation_id'])
             ->whereNull('parent_id')
             ->where(function ($q) use ($userId) {
                 $q->where('sender_id', $userId)->orWhere('recipient_id', $userId);
             })
+            ->when($hidden, fn ($q) => $q
+                ->where(fn ($s) => $s->whereNull('sender_id')->orWhereNotIn('sender_id', $hidden))
+                ->whereNotIn('recipient_id', $hidden))
             ->orderByDesc('created_at');
 
         $messages = $query->paginate($request->get('per_page', 20));
 
-        $messages->getCollection()->each(function (Message $msg) {
-            $msg->load('replies.sender:id,name');
+        $messages->getCollection()->each(function (Message $msg) use ($hidden) {
+            $msg->load(['replies' => fn ($q) => $q->when($hidden, fn ($r) => $r->whereNotIn('sender_id', $hidden)), 'replies.sender:id,name']);
         });
 
         return response()->json($messages);
@@ -35,7 +39,9 @@ class UserInboxController extends Controller
      */
     public function unreadCount(Request $request)
     {
+        $hidden = \App\Services\MessagingSafety::hiddenSenderIds($request->user());
         $count = Message::where('recipient_id', $request->user()->id)
+            ->when($hidden, fn ($q) => $q->where(fn ($s) => $s->whereNull('sender_id')->orWhereNotIn('sender_id', $hidden)))
             ->whereNull('read_at')
             ->whereNull('parent_id')
             ->count();

@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/page.dart';
 import '../auth/presentation/auth_controller.dart';
 import 'messages.dart';
+import 'safety.dart';
 
 class InboxScreen extends ConsumerWidget {
   const InboxScreen({super.key});
@@ -109,6 +110,23 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
     }
   }
 
+  /// La personne vient d'être bloquée : ses messages disparaissent et on revient à la liste.
+  void _afterBlock() {
+    if (!mounted) return;
+    if (widget.bookingId != null) ref.invalidate(bookingThreadProvider(widget.bookingId!));
+    ref.invalidate(conversationsProvider);
+    ref.invalidate(blockedUsersProvider);
+    context.canPop() ? context.pop() : context.go('/messages');
+  }
+
+  Future<void> _report(ChatMessage message) async {
+    if (await showReportSheet(context, ref, message)) _afterBlock();
+  }
+
+  Future<void> _block(ChatMessage message) async {
+    if (await confirmBlock(context, ref, message)) _afterBlock();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -119,8 +137,24 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
         ? ref.watch(bookingThreadProvider(widget.bookingId!))
         : ref.watch(conversationsProvider).whenData((list) => list.where((c) => c.rootId == widget.rootId).expand((c) => c.messages).toList());
 
+    // Dernier message reçu d'une personne (ceux de la plateforme n'ont pas d'auteur).
+    final received = messages.value?.where((m) => m.senderId != null && m.senderId != userId).lastOrNull;
+
     return AppPage(
       title: widget.bookingId != null ? l10n.messagesBooking(widget.bookingId!) : l10n.messagesTitle,
+      actions: [
+        if (received != null)
+          PopupMenuButton<String>(
+            key: const Key('thread-menu'),
+            tooltip: l10n.msgOptions,
+            icon: const Icon(Icons.flag_outlined),
+            onSelected: (choice) => choice == 'report' ? _report(received) : _block(received),
+            itemBuilder: (_) => [
+              PopupMenuItem(key: const Key('menu-report'), value: 'report', child: Text(l10n.msgReportLast)),
+              PopupMenuItem(key: const Key('menu-block'), value: 'block', child: Text(l10n.msgBlock)),
+            ],
+          ),
+      ],
       onRefresh: () => widget.bookingId != null ? ref.refresh(bookingThreadProvider(widget.bookingId!).future) : ref.refresh(conversationsProvider.future),
       bottom: Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
@@ -140,7 +174,10 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
               for (final m in list)
                 Align(
                   alignment: m.senderId == userId ? Alignment.centerRight : Alignment.centerLeft,
-                  child: Container(
+                  child: GestureDetector(
+                    // Appui long sur un message reçu : le signaler.
+                    onLongPress: m.senderId == null || m.senderId == userId ? null : () => _report(m),
+                    child: Container(
                     margin: const EdgeInsets.only(bottom: 10),
                     constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.78),
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -149,6 +186,7 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
                       Text(m.body, style: theme.textTheme.bodyMedium?.copyWith(color: m.senderId == userId ? Colors.white : Brand.black)),
                       if (m.date != null) Text(DateFormat('d MMM, HH:mm', lang).format(m.date!), style: theme.textTheme.bodySmall?.copyWith(fontSize: 11, color: m.senderId == userId ? Colors.white60 : Brand.textMuted)),
                     ]),
+                  ),
                   ),
                 ),
             ];

@@ -121,6 +121,8 @@ class _Account extends ConsumerWidget {
               const Divider(),
             ],
             _Tile(icon: Icons.lock_outline_rounded, label: l10n.passwordTitle, onTap: () => context.push('/me/password')),
+            const Divider(),
+            _Tile(key: const Key('menu-blocked'), icon: Icons.block_rounded, label: l10n.blockedTitle, onTap: () => context.push('/me/blocked')),
           ]),
         ),
         const SizedBox(height: 16),

@@ -47,6 +47,9 @@ abstract class ReviewRepository {
   Future<MyReviews> mine();
 
   Future<void> submit(int accommodationId, int rating, String comment);
+
+  /// Signale un avis à l'équipe boséjour.
+  Future<void> report(int reviewId);
 }
 
 class ApiReviewRepository implements ReviewRepository {
@@ -61,6 +64,11 @@ class ApiReviewRepository implements ReviewRepository {
   @override
   Future<void> submit(int accommodationId, int rating, String comment) => guardApi(() async {
         await _dio.post<Object?>('/reviews', data: {'accommodation_id': accommodationId, 'rating': rating, 'comment': comment});
+      }, _l10n);
+
+  @override
+  Future<void> report(int reviewId) => guardApi(() async {
+        await _dio.post<Object?>('/reviews/$reviewId/report');
       }, _l10n);
 }
 

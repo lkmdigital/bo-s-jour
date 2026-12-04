@@ -157,6 +157,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.byKey(const Key('bo-launcher')));
       await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(); // l'accord enregistré vient d'être relu
 
       return bo;
     }

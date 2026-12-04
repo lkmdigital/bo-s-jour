@@ -11,7 +11,10 @@ import '../../../core/network/api_exception.dart';
 import '../../../core/theme/brand.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/common.dart';
+import '../../../shared/widgets/page.dart' show showMessage;
+import '../../auth/presentation/auth_controller.dart';
 import '../../favorites/favorites.dart';
+import '../../reviews/reviews.dart';
 import '../data/accommodation_repository.dart';
 import '../domain/accommodation_detail.dart';
 import 'accommodation_card.dart';
@@ -653,6 +656,50 @@ class _Reviews extends StatelessWidget {
   }
 }
 
+/// Signalement d'un avis, proposé aux personnes connectées.
+class _ReportReview extends ConsumerWidget {
+  const _ReportReview({required this.reviewId});
+
+  final int reviewId;
+
+  Future<void> _report(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        content: Text(l10n.reviewReportConfirm),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(dialog).pop(false), child: Text(l10n.msgDialogCancel)),
+          TextButton(key: const Key('review-report-confirm'), onPressed: () => Navigator.of(dialog).pop(true), child: Text(l10n.reviewReportSend)),
+        ],
+      ),
+    );
+    if (yes != true || !context.mounted) return;
+    try {
+      await ref.read(reviewRepositoryProvider).report(reviewId);
+      if (context.mounted) showMessage(context, l10n.reviewReported);
+    } catch (e) {
+      if (context.mounted) showMessage(context, errorText(e, l10n));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(authControllerProvider).value == null) return const SizedBox.shrink();
+
+    return Align(
+      alignment: Alignment.centerRight,
+      child: TextButton.icon(
+        key: Key('review-report-$reviewId'),
+        style: TextButton.styleFrom(foregroundColor: Brand.textMuted, visualDensity: VisualDensity.compact),
+        icon: const Icon(Icons.flag_outlined, size: 16),
+        label: Text(AppLocalizations.of(context).reviewReport),
+        onPressed: () => _report(context, ref),
+      ),
+    );
+  }
+}
+
 class _ReviewTile extends StatelessWidget {
   const _ReviewTile({required this.review});
 
@@ -725,6 +772,7 @@ class _ReviewTile extends StatelessWidget {
               ),
             ),
           ],
+          if (review.id != null) _ReportReview(reviewId: review.id!),
         ],
       ),
     );

@@ -1798,4 +1798,110 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bookingGuestCancelNote =>
       'Cette réservation est déjà réglée : pour l\'annuler, contactez l\'assistance.';
+
+  @override
+  String get boConsentTitle => 'Avant de discuter avec Bo';
+
+  @override
+  String get boConsentText =>
+      'Bo répond grâce à l\'intelligence artificielle d\'un prestataire extérieur, Anthropic (États-Unis).';
+
+  @override
+  String get boConsentShared =>
+      'Pour vous répondre, boséjour lui transmet vos messages et la conversation en cours. Si vous êtes connecté, il peut aussi recevoir vos réservations (références, établissements, dates, montants), votre programme Membre et vos préférences de séjour.';
+
+  @override
+  String get boConsentAdvice =>
+      'N\'écrivez ni mot de passe, ni numéro de carte, ni numéro de pièce d\'identité. Bo peut se tromper : vérifiez les informations importantes.';
+
+  @override
+  String get boConsentPrivacy => 'Lire la politique de confidentialité';
+
+  @override
+  String get boConsentAccept => 'J\'accepte et je discute avec Bo';
+
+  @override
+  String get boConsentDecline => 'Non merci';
+
+  @override
+  String get boPrivacy => 'Bo et vos données';
+
+  @override
+  String get boConsentRevoke => 'Retirer mon accord';
+
+  @override
+  String get msgOptions => 'Signaler ou bloquer';
+
+  @override
+  String get msgReportLast => 'Signaler le dernier message reçu';
+
+  @override
+  String get msgBlock => 'Bloquer cette personne';
+
+  @override
+  String msgBlockTitle(String name) {
+    return 'Bloquer $name ?';
+  }
+
+  @override
+  String get msgBlockText =>
+      'Vous ne pourrez plus échanger de messages et ses messages seront masqués. Vos réservations ne changent pas.';
+
+  @override
+  String get msgBlockConfirm => 'Bloquer';
+
+  @override
+  String get msgBlocked => 'Personne bloquée.';
+
+  @override
+  String get msgReportTitle => 'Pourquoi signalez-vous ce message ?';
+
+  @override
+  String get msgReasonHarassment => 'Harcèlement ou insultes';
+
+  @override
+  String get msgReasonScam => 'Tentative d\'arnaque';
+
+  @override
+  String get msgReasonSpam => 'Publicité ou spam';
+
+  @override
+  String get msgReasonInappropriate => 'Contenu inapproprié';
+
+  @override
+  String get msgReasonOther => 'Autre';
+
+  @override
+  String get msgReportAlsoBlock => 'Bloquer aussi cette personne';
+
+  @override
+  String get msgReportSend => 'Envoyer le signalement';
+
+  @override
+  String get msgReported =>
+      'Signalement envoyé. L\'équipe boséjour l\'examine.';
+
+  @override
+  String get msgDialogCancel => 'Annuler';
+
+  @override
+  String get blockedTitle => 'Personnes bloquées';
+
+  @override
+  String get blockedEmpty => 'Vous n\'avez bloqué personne.';
+
+  @override
+  String get blockedUnblock => 'Débloquer';
+
+  @override
+  String get reviewReport => 'Signaler cet avis';
+
+  @override
+  String get reviewReportConfirm => 'Signaler cet avis à l\'équipe boséjour ?';
+
+  @override
+  String get reviewReportSend => 'Signaler';
+
+  @override
+  String get reviewReported => 'Avis signalé. L\'équipe boséjour l\'examine.';
 }

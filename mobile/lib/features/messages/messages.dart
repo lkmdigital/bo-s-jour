@@ -26,6 +26,14 @@ class ChatMessage {
       read: j['read_at'] != null);
 }
 
+/// Personne dont les messages sont masqués.
+class BlockedUser {
+  const BlockedUser({required this.id, required this.name});
+
+  final int id;
+  final String name;
+}
+
 /// Une conversation : soit le fil d'une réservation, soit un fil ouvert depuis la messagerie (message racine et réponses).
 class Conversation {
   const Conversation({required this.title, required this.messages, this.bookingId, this.rootId, this.with_, this.unread = 0});
@@ -80,6 +88,16 @@ abstract class MessageRepository {
   Future<void> reply(int rootId, String body, {required bool host});
 
   Future<void> markRead(int id, {required bool host});
+
+  /// Signale un message reçu à l'équipe boséjour ; [block] bloque aussi son auteur.
+  Future<void> report(int messageId, String reason, {bool block = false});
+
+  /// Bloque l'autre personne de ce message.
+  Future<void> block(int messageId);
+
+  Future<List<BlockedUser>> blocked();
+
+  Future<void> unblock(int userId);
 }
 
 class ApiMessageRepository implements MessageRepository {
@@ -111,9 +129,30 @@ class ApiMessageRepository implements MessageRepository {
   Future<void> markRead(int id, {required bool host}) => guardApi(() async {
         await _dio.patch<Object?>('${_base(host)}/$id/read');
       }, _l10n);
+
+  @override
+  Future<void> report(int messageId, String reason, {bool block = false}) => guardApi(() async {
+        await _dio.post<Object?>('/messages/$messageId/report', data: {'reason': reason, 'block': block});
+      }, _l10n);
+
+  @override
+  Future<void> block(int messageId) => guardApi(() async {
+        await _dio.post<Object?>('/me/blocked-users', data: {'message_id': messageId});
+      }, _l10n);
+
+  @override
+  Future<List<BlockedUser>> blocked() => guardApi(
+      () async => toMaps((await _dio.get<Map<String, dynamic>>('/me/blocked-users')).data?['data']).map((j) => BlockedUser(id: toInt(j['user_id']) ?? 0, name: toText(j['name']) ?? '…')).toList(), _l10n);
+
+  @override
+  Future<void> unblock(int userId) => guardApi(() async {
+        await _dio.delete<Object?>('/me/blocked-users/$userId');
+      }, _l10n);
 }
 
 final messageRepositoryProvider = Provider<MessageRepository>((ref) => ApiMessageRepository(ref.watch(dioProvider), ref.watch(l10nProvider)));
+
+final blockedUsersProvider = FutureProvider.autoDispose<List<BlockedUser>>((ref) => ref.watch(messageRepositoryProvider).blocked());
 
 final conversationsProvider = FutureProvider.autoDispose<List<Conversation>>((ref) async {
   final user = ref.watch(authControllerProvider).value;

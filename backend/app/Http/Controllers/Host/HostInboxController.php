@@ -13,8 +13,11 @@ class HostInboxController extends Controller
      */
     public function index(Request $request)
     {
+        $hidden = \App\Services\MessagingSafety::hiddenSenderIds($request->user());
+
         $query = Message::with(['sender:id,name,email'])
             ->where('recipient_id', $request->user()->id)
+            ->when($hidden, fn ($q) => $q->where(fn ($s) => $s->whereNull('sender_id')->orWhereNotIn('sender_id', $hidden)))
             ->whereNull('parent_id');
 
         // Retour client 2026-09-18 : filtre lu/non lu + recherche — absents
@@ -39,8 +42,8 @@ class HostInboxController extends Controller
         $messages = $query->orderByDesc('created_at')->paginate($request->get('per_page', 20));
 
         // Charger les réponses pour chaque message
-        $messages->getCollection()->each(function (Message $msg) {
-            $msg->load('replies.sender:id,name');
+        $messages->getCollection()->each(function (Message $msg) use ($hidden) {
+            $msg->load(['replies' => fn ($q) => $q->when($hidden, fn ($r) => $r->whereNotIn('sender_id', $hidden)), 'replies.sender:id,name']);
         });
 
         return response()->json($messages);

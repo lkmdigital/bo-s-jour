@@ -20,6 +20,7 @@ import 'package:bosejour/core/network/api_exception.dart';
 import 'package:bosejour/features/accommodations/domain/accommodation.dart';
 import 'package:bosejour/features/accommodations/domain/accommodation_detail.dart';
 import 'package:bosejour/features/assistant/data/assistant_repository.dart';
+import 'package:bosejour/features/assistant/data/bo_consent.dart';
 import 'package:bosejour/features/assistant/domain/bo_models.dart';
 import 'package:bosejour/features/auth/data/auth_repository.dart';
 import 'package:bosejour/features/payments/presentation/payment_flow_screen.dart';
@@ -268,6 +269,7 @@ Future<ProviderContainer> pumpApp(
   FakeSupportRepository? support,
   GuestBookingStore? guestStore,
   AppRemoteConfig remoteConfig = const AppRemoteConfig(),
+  BoConsentStore? boConsent,
   Size size = const Size(390, 844),
 }) async {
   await loadBrandFonts();
@@ -279,6 +281,8 @@ Future<ProviderContainer> pumpApp(
     authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository()),
     accommodationRepositoryProvider.overrideWithValue(accommodations ?? FakeAccommodationRepository(cities: sampleCities, accommodations: sampleAccommodations)),
     assistantRepositoryProvider.overrideWithValue(assistant ?? FakeAssistantRepository()),
+    // Accord pour Bo déjà donné, sauf dans les tests qui portent sur la demande elle-même.
+    boConsentStoreProvider.overrideWithValue(boConsent ?? MemoryBoConsentStore(true)),
     bookingRepositoryProvider.overrideWithValue(bookings ?? FakeBookingRepository()),
     paymentRepositoryProvider.overrideWithValue(payments ?? FakePaymentRepository()),
     accountRepositoryProvider.overrideWithValue(account ?? FakeAccountRepository()),
@@ -583,6 +587,26 @@ class FakeMessageRepository implements MessageRepository {
 
   @override
   Future<void> markRead(int id, {required bool host}) async => read.add(id);
+
+  final List<(int, String, bool)> reports = [];
+  final List<int> blockedFrom = [];
+  List<BlockedUser> blockedList = [];
+  final List<int> unblocked = [];
+
+  @override
+  Future<void> report(int messageId, String reason, {bool block = false}) async => reports.add((messageId, reason, block));
+
+  @override
+  Future<void> block(int messageId) async => blockedFrom.add(messageId);
+
+  @override
+  Future<List<BlockedUser>> blocked() async => blockedList;
+
+  @override
+  Future<void> unblock(int userId) async {
+    unblocked.add(userId);
+    blockedList = blockedList.where((u) => u.id != userId).toList();
+  }
 }
 
 class FakeReviewRepository implements ReviewRepository {
@@ -596,6 +620,11 @@ class FakeReviewRepository implements ReviewRepository {
 
   @override
   Future<void> submit(int accommodationId, int rating, String comment) async => sent.add((accommodationId, rating, comment));
+
+  final List<int> reported = [];
+
+  @override
+  Future<void> report(int reviewId) async => reported.add(reviewId);
 }
 
 class FakePartnerRepository implements PartnerRepository {

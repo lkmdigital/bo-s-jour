@@ -26,6 +26,17 @@ class Message extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        // Point unique : aucun message entre deux personnes dont l'une a bloqué l'autre.
+        static::creating(function (Message $message) {
+            if (!$message->is_from_platform && $message->sender_id && $message->recipient_id
+                && \App\Services\MessagingSafety::isBlockedBetween((int) $message->sender_id, (int) $message->recipient_id)) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['body' => 'Vous ne pouvez plus échanger avec cette personne.']);
+            }
+        });
+    }
+
     public function recipient(): BelongsTo
     {
         return $this->belongsTo(User::class, 'recipient_id');

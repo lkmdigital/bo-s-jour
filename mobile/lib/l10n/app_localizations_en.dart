@@ -1784,4 +1784,110 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bookingGuestCancelNote =>
       'This booking is already paid: contact support to cancel it.';
+
+  @override
+  String get boConsentTitle => 'Before you chat with Bo';
+
+  @override
+  String get boConsentText =>
+      'Bo answers using artificial intelligence provided by a third party, Anthropic (United States).';
+
+  @override
+  String get boConsentShared =>
+      'To answer you, boséjour sends it your messages and the current conversation. If you are signed in, it may also receive your bookings (references, places, dates, amounts), your Member programme and your stay preferences.';
+
+  @override
+  String get boConsentAdvice =>
+      'Never type a password, card number or ID number. Bo can make mistakes: check important information.';
+
+  @override
+  String get boConsentPrivacy => 'Read the privacy policy';
+
+  @override
+  String get boConsentAccept => 'I agree and chat with Bo';
+
+  @override
+  String get boConsentDecline => 'No thanks';
+
+  @override
+  String get boPrivacy => 'Bo and your data';
+
+  @override
+  String get boConsentRevoke => 'Withdraw my consent';
+
+  @override
+  String get msgOptions => 'Report or block';
+
+  @override
+  String get msgReportLast => 'Report the last message received';
+
+  @override
+  String get msgBlock => 'Block this person';
+
+  @override
+  String msgBlockTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String get msgBlockText =>
+      'You will no longer exchange messages and their messages will be hidden. Your bookings do not change.';
+
+  @override
+  String get msgBlockConfirm => 'Block';
+
+  @override
+  String get msgBlocked => 'Person blocked.';
+
+  @override
+  String get msgReportTitle => 'Why are you reporting this message?';
+
+  @override
+  String get msgReasonHarassment => 'Harassment or insults';
+
+  @override
+  String get msgReasonScam => 'Scam attempt';
+
+  @override
+  String get msgReasonSpam => 'Advertising or spam';
+
+  @override
+  String get msgReasonInappropriate => 'Inappropriate content';
+
+  @override
+  String get msgReasonOther => 'Other';
+
+  @override
+  String get msgReportAlsoBlock => 'Also block this person';
+
+  @override
+  String get msgReportSend => 'Send report';
+
+  @override
+  String get msgReported => 'Report sent. The boséjour team will review it.';
+
+  @override
+  String get msgDialogCancel => 'Cancel';
+
+  @override
+  String get blockedTitle => 'Blocked people';
+
+  @override
+  String get blockedEmpty => 'You have not blocked anyone.';
+
+  @override
+  String get blockedUnblock => 'Unblock';
+
+  @override
+  String get reviewReport => 'Report this review';
+
+  @override
+  String get reviewReportConfirm => 'Report this review to the boséjour team?';
+
+  @override
+  String get reviewReportSend => 'Report';
+
+  @override
+  String get reviewReported =>
+      'Review reported. The boséjour team will review it.';
 }

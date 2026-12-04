@@ -411,6 +411,12 @@ Route::get('/auth/{provider}/callback', [OAuthController::class, 'callback'])->w
         ->where('id', '[0-9]+')
         ->middleware('throttle:20,1,accommodation-contact');
 
+    // Signalement et blocage dans la messagerie (voyageurs et partenaires)
+    Route::post('/messages/{id}/report', [\App\Http\Controllers\MessageSafetyController::class, 'report'])->where('id', '[0-9]+')->middleware('throttle:20,1,message-report');
+    Route::get('/me/blocked-users', [\App\Http\Controllers\MessageSafetyController::class, 'index']);
+    Route::post('/me/blocked-users', [\App\Http\Controllers\MessageSafetyController::class, 'store'])->middleware('throttle:20,1,user-block');
+    Route::delete('/me/blocked-users/{userId}', [\App\Http\Controllers\MessageSafetyController::class, 'destroy'])->where('userId', '[0-9]+');
+
     // Boîte de réception voyageur
     Route::get('/user/inbox', [UserInboxController::class, 'index']);
     Route::get('/user/inbox/unread-count', [UserInboxController::class, 'unreadCount']);

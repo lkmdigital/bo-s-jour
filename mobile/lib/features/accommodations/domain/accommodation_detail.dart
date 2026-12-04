@@ -52,7 +52,9 @@ class RoomInfo {
 }
 
 class ReviewInfo {
-  const ReviewInfo({required this.author, required this.rating, this.comment, this.createdAt, this.reply});
+  const ReviewInfo({required this.author, required this.rating, this.id, this.comment, this.createdAt, this.reply});
+
+  final int? id;
 
   final String author; // jamais plus que le nom : le serveur ne renvoie aucune coordonnée d'un voyageur
   final double rating;
@@ -64,6 +66,7 @@ class ReviewInfo {
     final user = json['user'];
 
     return ReviewInfo(
+      id: toInt(json['id']),
       author: toText(user is Map ? user['name'] : null) ?? '',
       rating: toDouble(json['rating']) ?? 0,
       comment: toText(json['comment']),

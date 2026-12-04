@@ -32,6 +32,7 @@ import '../../features/account/presentation/profile_edit_screen.dart';
 import '../../features/account/presentation/security_screens.dart';
 import '../../features/account/presentation/wallet_screen.dart';
 import '../../features/favorites/favorites_screen.dart';
+import '../../features/messages/safety.dart';
 import '../../features/messages/messages_screens.dart';
 import '../../features/notifications/notifications_screen.dart';
 import '../../features/reviews/reviews_screen.dart';
@@ -80,6 +81,7 @@ final routerProvider = Provider<GoRouter>((ref) => GoRouter(
           ('/favorites', (_) => const FavoritesScreen()),
           ('/notifications', (_) => const NotificationsScreen()),
           ('/messages', (_) => const InboxScreen()),
+          ('/me/blocked', (_) => const BlockedScreen()),
           ('/messages/booking/:id', (s) => ThreadScreen(bookingId: int.tryParse(s.pathParameters['id'] ?? '') ?? 0)),
           ('/messages/thread/:id', (s) => ThreadScreen(rootId: int.tryParse(s.pathParameters['id'] ?? '') ?? 0)),
           ('/partner/check-in', (_) => const CheckInScreen()),

@@ -27,6 +27,8 @@ class AccommodationController extends Controller
     {
         foreach ($accommodation->reviews as $review) {
             PublicExposure::reviewer($review->user);
+            // Qui a signalé un avis, et pourquoi, ne regarde que l'équipe de modération.
+            $review->makeHidden(['reported_by', 'report_reason', 'report_count', 'is_reported']);
         }
     }
 

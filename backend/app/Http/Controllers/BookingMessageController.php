@@ -23,8 +23,11 @@ class BookingMessageController extends Controller
             return response()->json(['message' => 'Accès non autorisé.'], 403);
         }
 
+        $hidden = \App\Services\MessagingSafety::hiddenSenderIds($user);
+
         $messages = Message::with(['sender:id,name', 'recipient:id,name'])
             ->where('booking_id', $id)
+            ->when($hidden, fn ($q) => $q->where(fn ($s) => $s->whereNull('sender_id')->orWhereNotIn('sender_id', $hidden)))
             ->orderBy('created_at')
             ->get();
 

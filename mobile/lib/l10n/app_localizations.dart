@@ -3205,6 +3205,204 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Cette réservation est déjà réglée : pour l\'annuler, contactez l\'assistance.'**
   String get bookingGuestCancelNote;
+
+  /// No description provided for @boConsentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avant de discuter avec Bo'**
+  String get boConsentTitle;
+
+  /// No description provided for @boConsentText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bo répond grâce à l\'intelligence artificielle d\'un prestataire extérieur, Anthropic (États-Unis).'**
+  String get boConsentText;
+
+  /// No description provided for @boConsentShared.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour vous répondre, boséjour lui transmet vos messages et la conversation en cours. Si vous êtes connecté, il peut aussi recevoir vos réservations (références, établissements, dates, montants), votre programme Membre et vos préférences de séjour.'**
+  String get boConsentShared;
+
+  /// No description provided for @boConsentAdvice.
+  ///
+  /// In fr, this message translates to:
+  /// **'N\'écrivez ni mot de passe, ni numéro de carte, ni numéro de pièce d\'identité. Bo peut se tromper : vérifiez les informations importantes.'**
+  String get boConsentAdvice;
+
+  /// No description provided for @boConsentPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire la politique de confidentialité'**
+  String get boConsentPrivacy;
+
+  /// No description provided for @boConsentAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'accepte et je discute avec Bo'**
+  String get boConsentAccept;
+
+  /// No description provided for @boConsentDecline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non merci'**
+  String get boConsentDecline;
+
+  /// No description provided for @boPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bo et vos données'**
+  String get boPrivacy;
+
+  /// No description provided for @boConsentRevoke.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer mon accord'**
+  String get boConsentRevoke;
+
+  /// No description provided for @msgOptions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler ou bloquer'**
+  String get msgOptions;
+
+  /// No description provided for @msgReportLast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler le dernier message reçu'**
+  String get msgReportLast;
+
+  /// No description provided for @msgBlock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquer cette personne'**
+  String get msgBlock;
+
+  /// No description provided for @msgBlockTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquer {name} ?'**
+  String msgBlockTitle(String name);
+
+  /// No description provided for @msgBlockText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne pourrez plus échanger de messages et ses messages seront masqués. Vos réservations ne changent pas.'**
+  String get msgBlockText;
+
+  /// No description provided for @msgBlockConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquer'**
+  String get msgBlockConfirm;
+
+  /// No description provided for @msgBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne bloquée.'**
+  String get msgBlocked;
+
+  /// No description provided for @msgReportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourquoi signalez-vous ce message ?'**
+  String get msgReportTitle;
+
+  /// No description provided for @msgReasonHarassment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Harcèlement ou insultes'**
+  String get msgReasonHarassment;
+
+  /// No description provided for @msgReasonScam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tentative d\'arnaque'**
+  String get msgReasonScam;
+
+  /// No description provided for @msgReasonSpam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publicité ou spam'**
+  String get msgReasonSpam;
+
+  /// No description provided for @msgReasonInappropriate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu inapproprié'**
+  String get msgReasonInappropriate;
+
+  /// No description provided for @msgReasonOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get msgReasonOther;
+
+  /// No description provided for @msgReportAlsoBlock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquer aussi cette personne'**
+  String get msgReportAlsoBlock;
+
+  /// No description provided for @msgReportSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le signalement'**
+  String get msgReportSend;
+
+  /// No description provided for @msgReported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signalement envoyé. L\'équipe boséjour l\'examine.'**
+  String get msgReported;
+
+  /// No description provided for @msgDialogCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get msgDialogCancel;
+
+  /// No description provided for @blockedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnes bloquées'**
+  String get blockedTitle;
+
+  /// No description provided for @blockedEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous n\'avez bloqué personne.'**
+  String get blockedEmpty;
+
+  /// No description provided for @blockedUnblock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Débloquer'**
+  String get blockedUnblock;
+
+  /// No description provided for @reviewReport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler cet avis'**
+  String get reviewReport;
+
+  /// No description provided for @reviewReportConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler cet avis à l\'équipe boséjour ?'**
+  String get reviewReportConfirm;
+
+  /// No description provided for @reviewReportSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler'**
+  String get reviewReportSend;
+
+  /// No description provided for @reviewReported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avis signalé. L\'équipe boséjour l\'examine.'**
+  String get reviewReported;
 }
 
 class _AppLocalizationsDelegate

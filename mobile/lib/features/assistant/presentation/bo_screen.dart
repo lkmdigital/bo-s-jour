@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/format.dart';
 import '../../../core/theme/brand.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/bo_orb.dart';
 import '../../accommodations/presentation/accommodation_card.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../payments/presentation/payment_flow_screen.dart' show urlOpenerProvider;
 import '../data/assistant_repository.dart';
+import '../data/bo_consent.dart';
 import '../domain/bo_models.dart';
 import 'assistant_controller.dart';
 
@@ -42,6 +45,34 @@ class _BoScreenState extends ConsumerState<BoScreen> {
         if (_scroll.hasClients) _scroll.animateTo(_scroll.position.maxScrollExtent, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
       });
 
+  /// Rappel de ce que Bo transmet, avec la possibilité de retirer son accord.
+  void _privacy() {
+    final l10n = AppLocalizations.of(context);
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheet) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const _ConsentText(),
+            const SizedBox(height: 8),
+            TextButton(
+              key: const Key('bo-consent-revoke'),
+              onPressed: () {
+                Navigator.of(sheet).pop();
+                ref.read(boChatProvider.notifier).restart();
+                ref.read(boConsentProvider.notifier).set(false);
+              },
+              child: Text(l10n.boConsentRevoke, style: const TextStyle(color: Color(0xFFB42318))),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -52,6 +83,7 @@ class _BoScreenState extends ConsumerState<BoScreen> {
     final isTraveler = user?.isTraveler ?? false;
     final mustLogIn = !isTraveler && !settings.guestsAllowed;
     final state = chat.loading ? BoState.thinking : (chat.activeOffers.isNotEmpty ? BoState.found : BoState.idle);
+    final consent = ref.watch(boConsentProvider).value;
 
     ref.listen(boChatProvider, (_, _) => _scrollToEnd());
 
@@ -74,6 +106,7 @@ class _BoScreenState extends ConsumerState<BoScreen> {
           ),
         ]),
         actions: [
+          if (consent == true) IconButton(key: const Key('bo-privacy'), tooltip: l10n.boPrivacy, icon: const Icon(Icons.privacy_tip_outlined), onPressed: _privacy),
           if (chat.messages.isNotEmpty)
             IconButton(key: const Key('bo-restart'), tooltip: l10n.boNewChat, icon: const Icon(Icons.refresh_rounded), onPressed: chat.loading ? null : () => ref.read(boChatProvider.notifier).restart()),
         ],
@@ -81,7 +114,14 @@ class _BoScreenState extends ConsumerState<BoScreen> {
       ),
       body: mustLogIn
           ? _LoginRequired(onLogin: () => context.go('/account'))
-          : Column(children: [
+          : consent == null
+              ? const Center(child: CircularProgressIndicator(color: Brand.red))
+              : !consent
+                  ? _Consent(
+                      onAccept: () => ref.read(boConsentProvider.notifier).set(true),
+                      onDecline: () => context.canPop() ? context.pop() : context.go('/'),
+                    )
+                  : Column(children: [
               Expanded(
                 child: chat.messages.isEmpty
                     ? _Welcome(isTraveler: isTraveler, onAsk: _send, onLogin: () => context.go('/account'))
@@ -89,6 +129,60 @@ class _BoScreenState extends ConsumerState<BoScreen> {
               ),
               _Composer(controller: _input, busy: chat.loading, onSend: _send),
             ]),
+    );
+  }
+}
+
+/// Ce que Bo transmet, et à qui : même texte à l'accord et dans le rappel.
+class _ConsentText extends ConsumerWidget {
+  const _ConsentText();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(l10n.boConsentText, style: theme.textTheme.bodyLarge),
+      const SizedBox(height: 12),
+      Text(l10n.boConsentShared, style: theme.textTheme.bodyMedium),
+      const SizedBox(height: 12),
+      Text(l10n.boConsentAdvice, style: theme.textTheme.bodyMedium?.copyWith(color: Brand.textMuted)),
+      TextButton(
+        key: const Key('bo-consent-privacy'),
+        style: TextButton.styleFrom(padding: EdgeInsets.zero),
+        onPressed: () => ref.read(urlOpenerProvider)(AppConfig.sitePage('/confidentialite')),
+        child: Text(l10n.boConsentPrivacy),
+      ),
+    ]);
+  }
+}
+
+/// Demandé avant la première question : aucune donnée n'est envoyée sans « J'accepte ».
+class _Consent extends StatelessWidget {
+  const _Consent({required this.onAccept, required this.onDecline});
+
+  final VoidCallback onAccept;
+  final VoidCallback onDecline;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const Center(child: BoOrb(size: 96, shadow: true)),
+          const SizedBox(height: 16),
+          Text(l10n.boConsentTitle, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 16),
+          const _ConsentText(),
+          const SizedBox(height: 12),
+          FilledButton(key: const Key('bo-consent-accept'), onPressed: onAccept, child: Text(l10n.boConsentAccept)),
+          TextButton(key: const Key('bo-consent-decline'), onPressed: onDecline, child: Text(l10n.boConsentDecline)),
+        ]),
+      ),
     );
   }
 }
