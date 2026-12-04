@@ -18,7 +18,7 @@ Reprendre la description de `../app-store/fiche-app-store.md`.
 ### Éléments graphiques (dossier de ce fichier)
 - Icône : `icone-512.png`
 - Image de présentation : `banniere-1024x500.jpg`
-- Captures téléphone : `01-accueil.jpg` à `05-bo.jpg` (1206 × 2340)
+- Captures téléphone : `01-accueil.jpg` à `05-bo.jpg` (1314 × 2336, format 9:16)
 
 ### Paramètres
 - Catégorie : Voyages et infos locales
